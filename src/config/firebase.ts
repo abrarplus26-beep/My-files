@@ -1,5 +1,11 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  getAuth,
+  GoogleAuthProvider,
+  setPersistence,
+  type Auth,
+} from 'firebase/auth';
 import {
   doc,
   getDocFromServer,
@@ -57,11 +63,16 @@ if (isFirebaseConfigured()) {
   app = initializeApp(firebaseConfig);
   dbInstance = getFirestore(app, firebaseConfig.firestoreDatabaseId);
   authInstance = getAuth(app);
+  void setPersistence(authInstance, browserLocalPersistence).catch(() => {
+    // Fallback to default Firebase Auth persistence if localStorage is restricted
+  });
 }
 
 export const db = dbInstance as Firestore;
 export const auth = authInstance as Auth;
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.addScope('email');
+googleProvider.addScope('profile');
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export function handleFirestoreError(

@@ -87,7 +87,7 @@ export function ServicesSection() {
             className="font-[family-name:var(--font-display)] font-bold tracking-[-0.015em] text-[var(--text-primary)]"
             style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
           >
-            Our Services
+            What I Do
           </h2>
           <p className="mt-3 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-[16px]">
             Focused capabilities designed to sharpen your digital presence and book more qualified conversations.

@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
+import type { FirebaseError } from 'firebase/app';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import {
   ArrowLeft,
   Calendar,
@@ -77,6 +83,20 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
       return;
     }
 
+    void getRedirectResult(auth).catch((error: unknown) => {
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as FirebaseError).code ?? '')
+          : '';
+      if (code === 'auth/unauthorized-domain') {
+        setAccessDeniedMessage(
+          `Domain "${window.location.hostname}" is not authorized for Google Sign-In. Add it in Firebase Console → Authentication → Settings → Authorized domains.`,
+        );
+      } else if (code) {
+        setAccessDeniedMessage(`Redirect sign-in failed (${code}). Please try again.`);
+      }
+    });
+
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (!currentUser) {
         setUser(null);
@@ -86,10 +106,11 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
 
       const email = currentUser.email?.toLowerCase();
       if (!currentUser.emailVerified || email !== ADMIN_EMAIL.toLowerCase()) {
+        const rejectedEmail = currentUser.email ?? 'an unauthorized account';
         await signOut(auth);
         setUser(null);
         setAccessDeniedMessage(
-          'Access denied. Only the authorized admin account can open this panel.',
+          `Signed in as ${rejectedEmail}. Only the authorized portfolio owner Google account can open this panel.`,
         );
         setAuthReady(true);
         return;

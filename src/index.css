@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--white);
+    scroll-padding-top: 96px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-primary);
+    background: linear-gradient(
+      165deg,
+      var(--white) 0%,
+      var(--pale-blue) 52%,
+      var(--light-blue) 100%
+    );
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   GLASSMORPHISM SURFACES (with solid-white fallback for unsupported browsers)
+   ========================================================================== */
+
+.glass-surface {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-glass-md);
+}
+
+.glass-pill {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 9999px;
+}
+
+.glass-frame {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-glass-lg);
+}
+
+@supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
+  .glass-surface,
+  .glass-frame {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid var(--glass-border-inner);
+    box-shadow:
+      0 0 0 1px var(--border),
+      var(--glass-shadow),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .glass-pill {
+    background-color: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid var(--glass-border-inner);
+    box-shadow:
+      0 0 0 1px var(--border),
+      var(--glass-shadow),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.85);
+  }
+}
+
+.glass-interactive {
+  transition:
+    transform var(--duration-fast) var(--ease-calm),
+    box-shadow var(--duration-fast) var(--ease-calm),
+    border-color var(--duration-fast) var(--ease-calm);
+}
+
+.glass-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--sky);
+  box-shadow:
+    0 0 0 1px var(--sky),
+    var(--glass-shadow-hover),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Section spacing helper matching 8/16/24/40/64/96 scale */
+.section-pad {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   CALM MOTION KEYFRAMES & REDUCED MOTION
+   ========================================================================== */
+
+@keyframes blobFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes blobFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 26px, 0) scale(0.96);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-blob-a {
+  animation: blobFloatA 22s ease-in-out infinite;
+}
+
+.animate-blob-b {
+  animation: blobFloatB 26s ease-in-out infinite;
+}
+
+.animate-hero-float {
+  animation: heroFloat 7s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: revealUp 520ms var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blob-a,
+  .animate-blob-b,
+  .animate-hero-float,
+  .animate-reveal-up {
+    animation: none !important;
+  }
+
+  .glass-interactive,
+  .glass-interactive:hover {
+    transition: none;
+    transform: none;
+  }
+}

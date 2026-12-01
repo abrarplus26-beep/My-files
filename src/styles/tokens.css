@@ -1,0 +1,51 @@
+/* ==========================================================================
+   ABRAR PORTFOLIO — CENTRALIZED DESIGN SYSTEM TOKENS
+   Strict 60/30/10 Blue & White Palette + Glassmorphism Recipe + Spacing Scale
+   ========================================================================== */
+
+:root {
+  /* Palette (60% white, 30% sky/pale surfaces, 10% navy emphasis) */
+  --white: #ffffff;
+  --sky: #73b3d9;
+  --navy: #0d347a;
+  --navy-hover: #0a2861;
+  --light-blue: #eaf4fa;
+  --pale-blue: #f5fafd;
+  --text-primary: #142033;
+  --text-secondary: #64748b;
+  --border: #dce7ef;
+  --danger-muted: #b91c1c;
+
+  /* Typography */
+  --font-display: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Spacing scale (8, 16, 24, 40, 64, 96px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+
+  /* Radii */
+  --radius-input: 12px;
+  --radius-button: 13px;
+  --radius-glass-sm: 16px;
+  --radius-glass-md: 20px;
+  --radius-glass-lg: 24px;
+
+  /* Glassmorphism recipe */
+  --glass-bg: rgba(255, 255, 255, 0.64);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border-inner: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(13, 52, 122, 0.10);
+  --glass-shadow-hover: 0 14px 36px rgba(13, 52, 122, 0.14);
+  --glass-blur: 18px;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+}

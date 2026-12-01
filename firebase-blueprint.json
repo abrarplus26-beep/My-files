@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Contact Message",
+      "description": "Public inquiry submitted from the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Visitor full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Visitor email address"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional visitor phone number"
+        },
+        "service": {
+          "type": "string",
+          "enum": ["Web Design", "AI Automation", "Lead Generation", "Other"],
+          "description": "Requested service category"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Project inquiry details"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Read", "Replied"],
+          "description": "Workflow status managed by admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["name", "email", "phone", "service", "message", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Discovery Call Booking",
+      "description": "30-minute or 60-minute discovery call booking containing visitor details.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Visitor full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Visitor email address"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional meeting agenda or note"
+        },
+        "startUtc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC start timestamp of the booked slot"
+        },
+        "slotId": {
+          "type": "string",
+          "minLength": 17,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}Z$",
+          "description": "Deterministic UTC slot identifier"
+        },
+        "visitorTimeZone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "IANA timezone of the visitor"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Cancelled"],
+          "description": "Booking lifecycle status"
+        },
+        "meetingLink": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Video meeting URL added by admin on confirmation"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "note",
+        "startUtc",
+        "slotId",
+        "visitorTimeZone",
+        "status",
+        "meetingLink",
+        "createdAt"
+      ]
+    },
+    "BookedSlot": {
+      "title": "Public Booked Slot Lock",
+      "description": "PII-free slot reservation document preventing double bookings.",
+      "type": "object",
+      "properties": {
+        "startUtc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC start timestamp of the reserved slot"
+        }
+      },
+      "required": ["startUtc"]
+    },
+    "AvailabilitySettings": {
+      "title": "Admin Availability Settings",
+      "description": "Weekly working schedule, slot duration, buffers, and blocked dates in Asia/Dhaka.",
+      "type": "object",
+      "properties": {
+        "weekdays": {
+          "type": "array",
+          "description": "Working days of week (0=Sunday through 6=Saturday)"
+        },
+        "startTime": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "maxLength": 5,
+          "description": "Daily start time HH:mm in Asia/Dhaka"
+        },
+        "endTime": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "maxLength": 5,
+          "description": "Daily end time HH:mm in Asia/Dhaka"
+        },
+        "slotLength": {
+          "type": "number",
+          "description": "Meeting length in minutes (30 or 60)"
+        },
+        "buffer": {
+          "type": "number",
+          "description": "Buffer between meetings in minutes"
+        },
+        "minNotice": {
+          "type": "number",
+          "description": "Minimum notice required in hours"
+        },
+        "maxDaysAhead": {
+          "type": "number",
+          "description": "Maximum days ahead visitors can book"
+        },
+        "blockedDates": {
+          "type": "array",
+          "description": "List of YYYY-MM-DD blocked dates"
+        },
+        "timeZone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Owner base timezone (Asia/Dhaka)"
+        }
+      },
+      "required": [
+        "weekdays",
+        "startTime",
+        "endTime",
+        "slotLength",
+        "buffer",
+        "minNotice",
+        "maxDaysAhead",
+        "blockedDates",
+        "timeZone"
+      ]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Contact form messages (public create, admin read/update/delete)"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Discovery call bookings with visitor PII (public atomic create, admin read/update/delete)"
+    },
+    "/bookedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "PII-free slot reservation locks for double-booking prevention"
+    },
+    "/settings/availability": {
+      "schema": { "$ref": "#/entities/AvailabilitySettings" },
+      "description": "Owner meeting availability configuration"
+    }
+  }
+}

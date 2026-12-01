@@ -1,0 +1,6 @@
+{
+  "name": "ABRAR — Web Design, AI Automation & Lead Generation",
+  "description": "Portfolio website for Abrar featuring web design, AI automation, lead generation services, and a discovery call booking system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,8 +1,12 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { CalendarOff, Plus, Save, X } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { CalendarOff, Globe, Plus, Save, X } from 'lucide-react';
 import { saveAvailabilitySettings } from '../../services/adminService';
 import type { AvailabilitySettings } from '../../types/booking';
-import { OWNER_TIME_ZONE } from '../../utils/timezoneSlots';
+import {
+  getTimeZoneOptions,
+  getVisitorTimeZone,
+  OWNER_TIME_ZONE,
+} from '../../utils/timezoneSlots';
 import { Button } from '../ui/Button';
 import { GlassCard } from '../ui/GlassCard';
 
@@ -28,6 +32,13 @@ export function AdminAvailabilityTab({
   const [draft, setDraft] = useState<AvailabilitySettings>(availability);
   const [newBlockedDate, setNewBlockedDate] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+
+  const detectedZone = useMemo(() => getVisitorTimeZone(), []);
+  const activeZone = draft.timeZone || OWNER_TIME_ZONE;
+  const timeZoneOptions = useMemo(
+    () => getTimeZoneOptions([activeZone, detectedZone], 40),
+    [activeZone, detectedZone],
+  );
 
   useEffect(() => {
     setDraft(availability);
@@ -87,16 +98,55 @@ export function AdminAvailabilityTab({
           Availability
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Define your weekly schedule in {OWNER_TIME_ZONE}. Visitors always see slots automatically converted to their local time zone.
+          Define your weekly schedule in {activeZone}. Visitors always see slots automatically converted to their chosen destination time zone.
         </p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         <GlassCard className="p-6 space-y-6">
+          {/* Schedule Time Zone */}
+          <div className="pb-5 border-b border-[var(--border)]">
+            <label
+              htmlFor="avail-timezone"
+              className="flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
+            >
+              <Globe className="h-4 w-4 text-[var(--navy)]" aria-hidden="true" />
+              <span>Schedule Time Zone</span>
+            </label>
+            <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+              <select
+                id="avail-timezone"
+                value={activeZone}
+                onChange={(e) =>
+                  setDraft((prev) => ({ ...prev, timeZone: e.target.value }))
+                }
+                className="w-full sm:max-w-md rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+              >
+                {timeZoneOptions.map((tz) => (
+                  <option key={tz.value} value={tz.value}>
+                    {tz.label}
+                  </option>
+                ))}
+              </select>
+
+              {detectedZone.length <= 40 && activeZone !== detectedZone && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() =>
+                    setDraft((prev) => ({ ...prev, timeZone: detectedZone }))
+                  }
+                >
+                  Use my current zone ({detectedZone})
+                </Button>
+              )}
+            </div>
+          </div>
+
           {/* Working Weekdays */}
           <div>
             <span className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]">
-              Working Days ({OWNER_TIME_ZONE})
+              Working Days ({activeZone})
             </span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {WEEKDAYS.map((day) => {
@@ -127,7 +177,7 @@ export function AdminAvailabilityTab({
                 htmlFor="avail-start-time"
                 className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
               >
-                Start Time ({OWNER_TIME_ZONE})
+                Start Time ({activeZone})
               </label>
               <input
                 id="avail-start-time"
@@ -136,7 +186,7 @@ export function AdminAvailabilityTab({
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, startTime: e.target.value }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
 
@@ -145,7 +195,7 @@ export function AdminAvailabilityTab({
                 htmlFor="avail-end-time"
                 className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
               >
-                End Time ({OWNER_TIME_ZONE})
+                End Time ({activeZone})
               </label>
               <input
                 id="avail-end-time"
@@ -154,7 +204,7 @@ export function AdminAvailabilityTab({
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, endTime: e.target.value }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
 
@@ -174,7 +224,7 @@ export function AdminAvailabilityTab({
                     slotLength: Number(e.target.value) === 60 ? 60 : 30,
                   }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               >
                 <option value={30}>30 minutes</option>
                 <option value={60}>60 minutes</option>
@@ -203,7 +253,7 @@ export function AdminAvailabilityTab({
                     buffer: Number(e.target.value) || 0,
                   }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
 
@@ -226,7 +276,7 @@ export function AdminAvailabilityTab({
                     minNotice: Number(e.target.value) || 0,
                   }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
 
@@ -249,7 +299,7 @@ export function AdminAvailabilityTab({
                     maxDaysAhead: Math.max(1, Number(e.target.value) || 1),
                   }))
                 }
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] tabular-nums focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
           </div>
@@ -261,7 +311,7 @@ export function AdminAvailabilityTab({
               className="flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
               <CalendarOff className="h-4 w-4 text-[var(--navy)]" aria-hidden="true" />
-              <span>Blocked Dates ({OWNER_TIME_ZONE})</span>
+              <span>Blocked Dates ({activeZone})</span>
             </label>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
@@ -270,7 +320,7 @@ export function AdminAvailabilityTab({
                 type="date"
                 value={newBlockedDate}
                 onChange={(e) => setNewBlockedDate(e.target.value)}
-                className="rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2 text-[14px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
               <Button
                 type="button"

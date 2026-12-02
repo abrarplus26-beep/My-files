@@ -30,12 +30,17 @@ import { ConfirmDialog, StatusBadge } from './AdminUiPrimitives';
 
 interface AdminBookingsTabProps {
   bookings: BookingRecord[];
+  ownerTimeZone?: string;
   onNotify: (text: string, tone?: 'info' | 'success' | 'danger') => void;
 }
 
 const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) {
+export function AdminBookingsTab({
+  bookings,
+  ownerTimeZone = OWNER_TIME_ZONE,
+  onNotify,
+}: AdminBookingsTabProps) {
   const [timeframeFilter, setTimeframeFilter] = useState<
     'Upcoming' | 'Past' | 'All'
   >('Upcoming');
@@ -44,8 +49,8 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
     null,
   );
 
-  // Month calendar state (in Asia/Dhaka)
-  const initialDateKey = getDateKeyInZone(new Date(), OWNER_TIME_ZONE);
+  // Month calendar state (in configured owner time zone)
+  const initialDateKey = getDateKeyInZone(new Date(), ownerTimeZone);
   const [calYear, setCalYear] = useState(() => Number(initialDateKey.slice(0, 4)));
   const [calMonth, setCalMonth] = useState(
     () => Number(initialDateKey.slice(5, 7)) - 1,
@@ -70,11 +75,11 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
     const map = new Map<string, number>();
     for (const b of bookings) {
       if (b.status === 'Cancelled' || !b.startUtc) continue;
-      const key = getDateKeyInZone(b.startUtc.toDate(), OWNER_TIME_ZONE);
+      const key = getDateKeyInZone(b.startUtc.toDate(), ownerTimeZone);
       map.set(key, (map.get(key) ?? 0) + 1);
     }
     return map;
-  }, [bookings]);
+  }, [bookings, ownerTimeZone]);
 
   const calendarCells = useMemo(() => {
     const firstWeekday = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay();
@@ -112,7 +117,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
       const startMs = b.startUtc.toDate().getTime();
 
       if (selectedDayFilter) {
-        const key = getDateKeyInZone(b.startUtc.toDate(), OWNER_TIME_ZONE);
+        const key = getDateKeyInZone(b.startUtc.toDate(), ownerTimeZone);
         if (key !== selectedDayFilter) return false;
       } else {
         if (timeframeFilter === 'Upcoming' && startMs < nowMs) return false;
@@ -122,7 +127,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
       if (statusFilter !== 'All' && b.status !== statusFilter) return false;
       return true;
     });
-  }, [bookings, selectedDayFilter, timeframeFilter, statusFilter]);
+  }, [bookings, selectedDayFilter, timeframeFilter, statusFilter, ownerTimeZone]);
 
   const handleOpenConfirmModal = (booking: BookingRecord) => {
     setConfirmingBooking(booking);
@@ -197,7 +202,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
           Bookings
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Review scheduled discovery calls in both {OWNER_TIME_ZONE} and visitor local time. Cancelling or deleting frees the slot automatically.
+          Review scheduled discovery calls in both {ownerTimeZone} and visitor destination time. Cancelling or deleting frees the slot automatically.
         </p>
       </div>
 
@@ -269,7 +274,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
                     isSelected
                       ? 'bg-[var(--navy)] text-[var(--white)]'
                       : hasBookings
-                        ? 'bg-[var(--light-blue)] text-[var(--navy)] font-bold hover:bg-[var(--sky)]/40'
+                        ? 'bg-[var(--light-blue)] text-[var(--navy)] font-bold hover:bg-black/10'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--pale-blue)]'
                   }`}
                 >
@@ -353,8 +358,8 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
             <div className="space-y-4">
               {filteredBookings.map((booking) => {
                 const startDate = booking.startUtc.toDate();
-                const dhakaDate = formatDateInZone(startDate, OWNER_TIME_ZONE);
-                const dhakaTime = formatTimeInZone(startDate, OWNER_TIME_ZONE);
+                const ownerDate = formatDateInZone(startDate, ownerTimeZone);
+                const ownerTime = formatTimeInZone(startDate, ownerTimeZone);
                 const visitorDate = formatDateInZone(
                   startDate,
                   booking.visitorTimeZone,
@@ -394,10 +399,10 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
                         <div className="mt-2 grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 text-[12px]">
                           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-2">
                             <span className="block font-semibold text-[var(--navy)]">
-                              Your time ({OWNER_TIME_ZONE})
+                              Your time ({ownerTimeZone})
                             </span>
                             <span className="mt-0.5 block text-[var(--text-primary)] tabular-nums">
-                              {dhakaDate} · {dhakaTime}
+                              {ownerDate} · {ownerTime}
                             </span>
                           </div>
                           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2">
@@ -514,7 +519,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
           role="dialog"
           aria-modal="true"
           aria-labelledby="confirm-booking-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#142033]/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
           onClick={() => !isBusy && setConfirmingBooking(null)}
         >
           <div
@@ -550,7 +555,7 @@ export function AdminBookingsTab({ bookings, onNotify }: AdminBookingsTabProps) 
                 value={meetingLinkInput}
                 onChange={(e) => setMeetingLinkInput(e.target.value)}
                 placeholder="https://meet.google.com/xxx-xxxx-xxx"
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[13px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
 

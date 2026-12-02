@@ -228,17 +228,17 @@ For additional bot and abuse protection on public form and slot writes, you can 
 
 ---
 
-## Deploying to Vercel & Custom Domain (`abrarplus.site`)
+## Deploying to Vercel & Custom Domain (`abrar1.site`)
 
 1. Push this repository to GitHub/GitLab/Bitbucket and import it into **Vercel**.
 2. Framework preset: **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
    - `vercel.json` is included so direct refreshes on `/admin` rewrite cleanly to `index.html`.
-3. In **Vercel → Project → Settings → Domains**, add your custom domain `abrarplus.site` (and `www.abrarplus.site` if used) and follow Vercel's DNS instructions.
+3. In **Vercel → Project → Settings → Domains**, add your custom domain `abrar1.site` (and `www.abrar1.site` if used) and follow Vercel's DNS instructions.
 
 ### CRITICAL: Add Deployed Domains to Firebase Auth
 After deploying, go to **Firebase Console → Authentication → Settings → Authorized domains** and add:
 - Your Vercel deployment domain (e.g., `your-project.vercel.app`)
-- `abrarplus.site`
-- `www.abrarplus.site` (if configured)
+- `abrar1.site`
+- `www.abrar1.site` (if configured)
 
 **If you skip this step, Google Sign-In on `/admin` will fail on your live site.**

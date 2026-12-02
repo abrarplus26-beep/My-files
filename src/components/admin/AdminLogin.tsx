@@ -153,7 +153,11 @@ export function AdminLogin({
       <GlassCard className="w-full max-w-md p-7 sm:p-9">
         <div className="flex flex-col items-center text-center">
           <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[var(--white)] shadow-md bg-[var(--light-blue)]">
-            <PortraitImage eager className="h-full w-full" imgClassName="h-full w-full" />
+            <PortraitImage
+              eager
+              className="h-full w-full"
+              imgClassName="h-full w-full grayscale"
+            />
           </div>
 
           <div className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--navy)]">

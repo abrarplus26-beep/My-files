@@ -204,10 +204,14 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Mobile Header */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border)] bg-[#0d347a]/95 px-4 py-3 text-white backdrop-blur-lg lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#161617]/95 px-4 py-3 text-white backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-2.5">
-          <span className="h-8 w-8 overflow-hidden rounded-full border border-white/30">
-            <PortraitImage eager className="h-full w-full" imgClassName="h-full w-full" />
+          <span className="h-8 w-8 overflow-hidden rounded-full border border-white/25">
+            <PortraitImage
+              eager
+              className="h-full w-full"
+              imgClassName="h-full w-full grayscale"
+            />
           </span>
           <span className="font-[family-name:var(--font-display)] text-[15px] font-bold tracking-wide">
             {SITE_CONFIG.brandName} Admin
@@ -228,25 +232,29 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
         </button>
       </div>
 
-      {/* Navy-Tinted Glass Sidebar */}
+      {/* Apple-Style Carbon Glass Sidebar */}
       <aside
         aria-label="Admin navigation"
         className={`${
           mobileSidebarOpen ? 'fixed inset-y-0 left-0 z-40 flex' : 'hidden'
-        } w-72 shrink-0 flex-col justify-between bg-[#0d347a]/92 p-5 text-white backdrop-blur-xl border-r border-white/15 shadow-[0_8px_32px_rgba(13,52,122,0.28)] lg:sticky lg:top-0 lg:flex lg:h-screen`}
+        } w-72 shrink-0 flex-col justify-between bg-[#161617]/95 p-5 text-white backdrop-blur-2xl border-r border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.28)] lg:sticky lg:top-0 lg:flex lg:h-screen`}
       >
         <div>
           {/* Brand */}
-          <div className="flex items-center justify-between pb-5 border-b border-white/15">
+          <div className="flex items-center justify-between pb-5 border-b border-white/12">
             <div className="flex items-center gap-3">
-              <span className="h-10 w-10 overflow-hidden rounded-full border border-white/35 bg-[var(--light-blue)]">
-                <PortraitImage eager className="h-full w-full" imgClassName="h-full w-full" />
+              <span className="h-10 w-10 overflow-hidden rounded-full border border-white/25 bg-white/10">
+                <PortraitImage
+                  eager
+                  className="h-full w-full"
+                  imgClassName="h-full w-full grayscale"
+                />
               </span>
               <div>
                 <p className="font-[family-name:var(--font-display)] text-[16px] font-bold tracking-wide text-white">
                   {SITE_CONFIG.brandName}
                 </p>
-                <p className="text-[11px] text-[#cfe6f5]">Admin Control Panel</p>
+                <p className="text-[11px] text-[#a1a1a6]">Admin Control Panel</p>
               </div>
             </div>
 
@@ -284,8 +292,8 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
                     <span
                       className={`inline-flex min-w-[22px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${
                         isActive
-                          ? 'bg-[var(--navy)] text-white'
-                          : 'bg-[#73b3d9] text-[var(--navy)]'
+                          ? 'bg-[#1d1d1f] text-white'
+                          : 'bg-white/90 text-[#1d1d1f]'
                       }`}
                     >
                       {item.badge}
@@ -325,14 +333,23 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
           <AdminDashboardTab
             messages={messages}
             bookings={bookings}
+            ownerTimeZone={availability.timeZone}
             onSwitchTab={(tab) => setActiveTab(tab)}
           />
         )}
         {activeTab === 'messages' && (
-          <AdminMessagesTab messages={messages} onNotify={notify} />
+          <AdminMessagesTab
+            messages={messages}
+            ownerTimeZone={availability.timeZone}
+            onNotify={notify}
+          />
         )}
         {activeTab === 'bookings' && (
-          <AdminBookingsTab bookings={bookings} onNotify={notify} />
+          <AdminBookingsTab
+            bookings={bookings}
+            ownerTimeZone={availability.timeZone}
+            onNotify={notify}
+          />
         )}
         {activeTab === 'availability' && (
           <AdminAvailabilityTab availability={availability} onNotify={notify} />

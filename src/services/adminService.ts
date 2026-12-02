@@ -22,6 +22,7 @@ import {
   type MessageRecord,
   type MessageStatus,
 } from '../types/booking';
+import { isValidTimeZone, OWNER_TIME_ZONE } from '../utils/timezoneSlots';
 import { VALIDATION_LIMITS } from '../utils/validation';
 
 export function subscribeAdminMessages(
@@ -226,7 +227,12 @@ export async function saveAvailabilitySettings(
       .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
       .sort()
       .slice(0, 365),
-    timeZone: 'Asia/Dhaka',
+    timeZone:
+      settings.timeZone &&
+      settings.timeZone.length <= 40 &&
+      isValidTimeZone(settings.timeZone)
+        ? settings.timeZone
+        : OWNER_TIME_ZONE,
   };
 
   try {

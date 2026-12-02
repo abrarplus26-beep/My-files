@@ -35,14 +35,14 @@ export interface BookingRecord {
 
 export interface AvailabilitySettings {
   weekdays: number[]; // 0 = Sun ... 6 = Sat
-  startTime: string; // HH:mm in Asia/Dhaka
-  endTime: string; // HH:mm in Asia/Dhaka
+  startTime: string; // HH:mm in configured owner timeZone
+  endTime: string; // HH:mm in configured owner timeZone
   slotLength: 30 | 60;
   buffer: number; // minutes
   minNotice: number; // hours
   maxDaysAhead: number; // days
-  blockedDates: string[]; // YYYY-MM-DD in Asia/Dhaka
-  timeZone: string; // 'Asia/Dhaka'
+  blockedDates: string[]; // YYYY-MM-DD in configured owner timeZone
+  timeZone: string; // IANA time zone (default 'Asia/Dhaka')
 }
 
 export const DEFAULT_AVAILABILITY: AvailabilitySettings = {

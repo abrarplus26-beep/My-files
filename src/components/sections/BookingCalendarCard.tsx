@@ -26,6 +26,7 @@ import {
   formatDateKeyPretty,
   getAvailableSlotsForVisitorDate,
   getDateKeyInZone,
+  getTimeZoneOptions,
   getVisitorTimeZone,
   pad2,
 } from '../../utils/timezoneSlots';
@@ -39,10 +40,16 @@ interface ConfirmedBookingSummary {
   slot: AvailableSlot;
   visitorName: string;
   note: string;
+  timeZone: string;
 }
 
 export function BookingCalendarCard() {
-  const visitorTimeZone = useMemo(() => getVisitorTimeZone(), []);
+  const detectedTimeZone = useMemo(() => getVisitorTimeZone(), []);
+  const [visitorTimeZone, setVisitorTimeZone] = useState(detectedTimeZone);
+  const timeZoneOptions = useMemo(
+    () => getTimeZoneOptions([detectedTimeZone, visitorTimeZone], 80),
+    [detectedTimeZone, visitorTimeZone],
+  );
   const firebaseReady = isFirebaseConfigured();
 
   const [availability, setAvailability] =
@@ -260,6 +267,7 @@ export function BookingCalendarCard() {
         slot: selectedSlot,
         visitorName: visitorName.trim(),
         note: visitorNote.trim(),
+        timeZone: visitorTimeZone,
       });
       setSelectedSlot(null);
       setVisitorName('');
@@ -282,6 +290,18 @@ export function BookingCalendarCard() {
     void loadScheduleData();
   };
 
+  const handleTimeZoneChange = (nextZone: string) => {
+    setVisitorTimeZone(nextZone);
+    setSelectedSlot(null);
+    setSelectedDateKey(null);
+    setSlotTakenNotice(null);
+    setFormError(null);
+    const nextTodayKey = getDateKeyInZone(new Date(), nextZone);
+    const [y, m] = nextTodayKey.split('-').map(Number);
+    setViewYear(y);
+    setViewMonth(m - 1);
+  };
+
   return (
     <GlassCard className="p-6 sm:p-8">
       {/* Header */}
@@ -301,9 +321,34 @@ export function BookingCalendarCard() {
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-1.5 text-[12px] font-medium text-[var(--navy)] self-start">
-          <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Times shown in {visitorTimeZone}</span>
+        <div className="flex flex-col items-start sm:items-end gap-1 self-start sm:self-auto">
+          <div className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-1.5 text-[12px] font-medium text-[var(--navy)]">
+            <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <label htmlFor="booking-timezone-select" className="sr-only">
+              Select destination time zone
+            </label>
+            <select
+              id="booking-timezone-select"
+              value={visitorTimeZone}
+              onChange={(e) => handleTimeZoneChange(e.target.value)}
+              className="max-w-[230px] truncate bg-transparent text-[12px] font-medium text-[var(--navy)] focus:outline-none cursor-pointer"
+            >
+              {timeZoneOptions.map((tz) => (
+                <option key={tz.value} value={tz.value}>
+                  {tz.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          {visitorTimeZone !== detectedTimeZone && (
+            <button
+              type="button"
+              onClick={() => handleTimeZoneChange(detectedTimeZone)}
+              className="text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--navy)] underline cursor-pointer"
+            >
+              Reset to my local zone ({detectedTimeZone})
+            </button>
+          )}
         </div>
       </div>
 
@@ -329,7 +374,7 @@ export function BookingCalendarCard() {
       {slotTakenNotice && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-[var(--sky)] bg-[var(--light-blue)] p-3.5 text-[13px] font-medium text-[var(--navy)]"
+          className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-black/20 bg-[var(--light-blue)] p-3.5 text-[13px] font-medium text-[var(--navy)]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{slotTakenNotice}</span>
@@ -366,13 +411,13 @@ export function BookingCalendarCard() {
               <span className="mt-0.5 block font-[family-name:var(--font-display)] text-[15px] font-semibold text-[var(--text-primary)] tabular-nums">
                 {formatDateInZone(
                   confirmedBooking.slot.startUtc,
-                  visitorTimeZone,
+                  confirmedBooking.timeZone,
                 )}
               </span>
             </div>
             <div>
               <span className="block text-[12px] text-[var(--text-secondary)]">
-                Time ({visitorTimeZone})
+                Time ({confirmedBooking.timeZone})
               </span>
               <span className="mt-0.5 block font-[family-name:var(--font-display)] text-[15px] font-semibold text-[var(--navy)] tabular-nums">
                 {confirmedBooking.slot.visitorTimeLabel} ({availability.slotLength} min)
@@ -500,9 +545,9 @@ export function BookingCalendarCard() {
                                 isSelected
                                   ? 'bg-[var(--navy)] text-[var(--white)] shadow-sm cursor-pointer'
                                   : isAvailable
-                                    ? 'bg-[var(--light-blue)]/80 text-[var(--navy)] hover:bg-[var(--sky)]/45 cursor-pointer'
+                                    ? 'bg-[var(--light-blue)] text-[var(--navy)] hover:bg-black/10 cursor-pointer'
                                     : 'text-[var(--text-secondary)]/45 cursor-not-allowed'
-                              } ${cell.isToday && !isSelected ? 'ring-1 ring-[var(--sky)]' : ''}`}
+                              } ${cell.isToday && !isSelected ? 'ring-1 ring-black/35' : ''}`}
                             >
                               {cell.dayNum}
                             </button>
@@ -579,7 +624,7 @@ export function BookingCalendarCard() {
                         value={visitorName}
                         onChange={(e) => setVisitorName(e.target.value)}
                         placeholder="Your name"
-                        className="mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                        className="mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
                       />
                     </div>
 
@@ -598,7 +643,7 @@ export function BookingCalendarCard() {
                         value={visitorEmail}
                         onChange={(e) => setVisitorEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                        className="mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
                       />
                     </div>
 
@@ -619,7 +664,7 @@ export function BookingCalendarCard() {
                         value={visitorNote}
                         onChange={(e) => setVisitorNote(e.target.value)}
                         placeholder="Project goals or meeting topic..."
-                        className="mt-1 w-full resize-none rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                        className="mt-1 w-full resize-none rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -657,7 +702,7 @@ export function BookingCalendarCard() {
                           setSelectedSlot(slot);
                           setSlotTakenNotice(null);
                         }}
-                        className="flex min-h-[42px] items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--navy)] tabular-nums transition-all duration-150 hover:border-[var(--sky)] hover:bg-[var(--light-blue)] cursor-pointer"
+                        className="flex min-h-[42px] items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--navy)] tabular-nums transition-all duration-150 hover:border-black/35 hover:bg-[var(--light-blue)] cursor-pointer"
                       >
                         {slot.visitorTimeLabel}
                       </button>

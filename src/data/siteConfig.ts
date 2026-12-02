@@ -17,8 +17,6 @@ export const SITE_CONFIG = {
   fullName: 'Abrar',
   portraitSrc: '/assets/aistudio/Cool_Purple-Blue_Studio_Portrait_af9a85fe.png',
   portraitAlt: 'Studio portrait of Abrar, web designer and automation builder',
-  cvUrl: '/assets/Abrar-CV.pdf',
-  scriptTagline: 'Build Something Amazing',
   heroHeadline: 'Designing Digital Experiences.',
   heroSubline: 'Building better digital products.',
   heroDescription:

@@ -67,10 +67,10 @@ export function StatusBadge({
 }: {
   status: MessageStatus | BookingStatus;
 }) {
-  // Status colors strictly use blue/navy/grey tints plus muted red only for Cancelled
+  // Status colors strictly use monochrome carbon/platinum tints plus muted red only for Cancelled
   const styles: Record<MessageStatus | BookingStatus, string> = {
     New: 'bg-[var(--navy)] text-[var(--white)] border-transparent',
-    Pending: 'bg-[var(--light-blue)] text-[var(--navy)] border-[var(--sky)]',
+    Pending: 'bg-[var(--light-blue)] text-[var(--navy)] border-black/15',
     Confirmed: 'bg-[var(--navy)] text-[var(--white)] border-transparent',
     Read: 'bg-[var(--pale-blue)] text-[var(--text-primary)] border-[var(--border)]',
     Replied: 'bg-[var(--light-blue)] text-[var(--navy)] border-[var(--border)]',
@@ -130,7 +130,7 @@ export function ConfirmDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142033]/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
       onClick={() => !isBusy && onCancel()}
     >
       <div
@@ -162,7 +162,7 @@ export function ConfirmDialog({
               value={typedPhrase}
               onChange={(e) => setTypedPhrase(e.target.value)}
               placeholder={requiredPhrase}
-              className="mt-1.5 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[14px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+              className="mt-1.5 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
             />
           </div>
         )}
@@ -175,7 +175,7 @@ export function ConfirmDialog({
             type="button"
             disabled={!phraseSatisfied || isBusy}
             onClick={onConfirm}
-            className={`inline-flex min-h-[44px] items-center justify-center rounded-[13px] px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-medium text-white transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+            className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-medium text-white transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               destructive
                 ? 'bg-[var(--danger-muted)] hover:bg-[#991b1b]'
                 : 'bg-[var(--navy)] hover:bg-[var(--navy-hover)]'

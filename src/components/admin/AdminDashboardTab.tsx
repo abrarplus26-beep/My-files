@@ -13,17 +13,19 @@ import { StatusBadge } from './AdminUiPrimitives';
 interface AdminDashboardTabProps {
   messages: MessageRecord[];
   bookings: BookingRecord[];
+  ownerTimeZone?: string;
   onSwitchTab: (tab: 'messages' | 'bookings') => void;
 }
 
 export function AdminDashboardTab({
   messages,
   bookings,
+  ownerTimeZone = OWNER_TIME_ZONE,
   onSwitchTab,
 }: AdminDashboardTabProps) {
   const stats = useMemo(() => {
     const nowMs = Date.now();
-    const todayDhakaKey = getDateKeyInZone(new Date(), OWNER_TIME_ZONE);
+    const todayDhakaKey = getDateKeyInZone(new Date(), ownerTimeZone);
 
     const newMessagesCount = messages.filter((m) => m.status === 'New').length;
     const pendingBookingsCount = bookings.filter(
@@ -59,7 +61,7 @@ export function AdminDashboardTab({
       timestampMs: m.createdAt ? m.createdAt.toDate().getTime() : 0,
       status: m.status,
       dateLabel: m.createdAt
-        ? `${formatDateInZone(m.createdAt.toDate(), OWNER_TIME_ZONE)} · ${formatTimeInZone(m.createdAt.toDate(), OWNER_TIME_ZONE)}`
+        ? `${formatDateInZone(m.createdAt.toDate(), ownerTimeZone)} · ${formatTimeInZone(m.createdAt.toDate(), ownerTimeZone)}`
         : 'Just now',
     }));
 
@@ -67,18 +69,18 @@ export function AdminDashboardTab({
       id: `bk-${b.id}`,
       kind: 'booking' as const,
       title: `${b.name} booked a discovery call`,
-      subtitle: `Slot: ${formatDateInZone(b.startUtc.toDate(), OWNER_TIME_ZONE)} at ${formatTimeInZone(b.startUtc.toDate(), OWNER_TIME_ZONE)} (Dhaka)`,
+      subtitle: `Slot: ${formatDateInZone(b.startUtc.toDate(), ownerTimeZone)} at ${formatTimeInZone(b.startUtc.toDate(), ownerTimeZone)} (${ownerTimeZone})`,
       timestampMs: b.createdAt ? b.createdAt.toDate().getTime() : b.startUtc.toDate().getTime(),
       status: b.status,
       dateLabel: b.createdAt
-        ? `${formatDateInZone(b.createdAt.toDate(), OWNER_TIME_ZONE)} · ${formatTimeInZone(b.createdAt.toDate(), OWNER_TIME_ZONE)}`
+        ? `${formatDateInZone(b.createdAt.toDate(), ownerTimeZone)} · ${formatTimeInZone(b.createdAt.toDate(), ownerTimeZone)}`
         : 'Recent',
     }));
 
     return [...messageItems, ...bookingItems]
       .sort((a, b) => b.timestampMs - a.timestampMs)
       .slice(0, 8);
-  }, [messages, bookings]);
+  }, [messages, bookings, ownerTimeZone]);
 
   const kpis = [
     {
@@ -114,7 +116,7 @@ export function AdminDashboardTab({
           Dashboard
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Live overview across incoming messages and discovery calls (times in {OWNER_TIME_ZONE}).
+          Live overview across incoming messages and discovery calls (times in {ownerTimeZone}).
         </p>
       </div>
 

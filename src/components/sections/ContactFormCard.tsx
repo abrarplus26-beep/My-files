@@ -205,7 +205,7 @@ export function ContactFormCard() {
               placeholder="Your full name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
-              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
             />
             {errors.name && (
               <p
@@ -238,7 +238,7 @@ export function ContactFormCard() {
                 placeholder="you@company.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
               {errors.email && (
                 <p
@@ -264,7 +264,7 @@ export function ContactFormCard() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+44 7700 900077"
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               />
             </div>
           </div>
@@ -280,7 +280,7 @@ export function ContactFormCard() {
               id="contact-service"
               value={service}
               onChange={(e) => setService(e.target.value as ServiceCategory)}
-              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
             >
               {SERVICE_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -310,7 +310,7 @@ export function ContactFormCard() {
               placeholder="Tell me about your website, automation workflow, or timeline..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              className="mt-1.5 w-full resize-y rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+              className="mt-1.5 w-full resize-y rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
             />
             {errors.message && (
               <p

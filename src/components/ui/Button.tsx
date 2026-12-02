@@ -23,19 +23,19 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Primary: navy fill, white text
+  // Primary: Apple carbon black fill, pure white text
   primary:
-    'bg-[var(--navy)] text-[var(--white)] border border-transparent hover:bg-[var(--navy-hover)] shadow-[0_6px_20px_rgba(13,52,122,0.22)] hover:shadow-[0_10px_26px_rgba(13,52,122,0.28)]',
-  // Secondary: sky fill, NAVY text (never white text on --sky)
+    'bg-[#1d1d1f] text-white border border-transparent hover:bg-black shadow-[0_6px_18px_rgba(0,0,0,0.14)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)]',
+  // Secondary: Apple soft platinum surface, carbon black text
   secondary:
-    'bg-[var(--sky)] text-[var(--navy)] border border-transparent hover:bg-[#64a7cf] shadow-[0_6px_18px_rgba(115,179,217,0.28)] hover:shadow-[0_10px_24px_rgba(115,179,217,0.36)]',
-  // Outline: white fill, navy 1.5px border, navy text
+    'bg-[#f5f5f7] text-[#1d1d1f] border border-black/10 hover:bg-[#e8e8ed] shadow-[0_2px_10px_rgba(0,0,0,0.04)]',
+  // Outline: pure white fill, crisp dark border, carbon black text
   outline:
-    'bg-[var(--white)] text-[var(--navy)] border-[1.5px] border-[var(--navy)] hover:bg-[var(--pale-blue)] shadow-[0_4px_14px_rgba(13,52,122,0.06)] hover:shadow-[0_8px_20px_rgba(13,52,122,0.12)]',
+    'bg-white text-[#1d1d1f] border border-black/20 hover:border-black/40 hover:bg-[#f5f5f7] shadow-[0_2px_10px_rgba(0,0,0,0.03)]',
 };
 
 const BASE_CLASSES =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-[13px] px-6 py-3 text-[15px] font-medium font-[family-name:var(--font-display)] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy)] cursor-pointer select-none min-h-[44px]';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-medium font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f] cursor-pointer select-none min-h-[44px]';
 
 export function Button({
   variant = 'primary',

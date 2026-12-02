@@ -17,6 +17,7 @@ import { ConfirmDialog, StatusBadge } from './AdminUiPrimitives';
 
 interface AdminMessagesTabProps {
   messages: MessageRecord[];
+  ownerTimeZone?: string;
   onNotify: (text: string, tone?: 'info' | 'success' | 'danger') => void;
 }
 
@@ -27,7 +28,11 @@ const STATUS_FILTERS: Array<'All' | MessageStatus> = [
   'Replied',
 ];
 
-export function AdminMessagesTab({ messages, onNotify }: AdminMessagesTabProps) {
+export function AdminMessagesTab({
+  messages,
+  ownerTimeZone = OWNER_TIME_ZONE,
+  onNotify,
+}: AdminMessagesTabProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | MessageStatus>('All');
   const [selectedMessage, setSelectedMessage] = useState<MessageRecord | null>(
@@ -122,7 +127,7 @@ export function AdminMessagesTab({ messages, onNotify }: AdminMessagesTabProps) 
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email, service, or keyword..."
             aria-label="Search messages"
-            className="w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] py-2 pl-9 pr-3 text-[13px] text-[var(--text-primary)] focus:border-[var(--sky)] focus:ring-2 focus:ring-[var(--sky)]/40 focus:outline-none"
+            className="w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)] py-2 pl-9 pr-3 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
           />
         </div>
 
@@ -194,7 +199,7 @@ export function AdminMessagesTab({ messages, onNotify }: AdminMessagesTabProps) 
                       {msg.createdAt
                         ? formatDateInZone(
                             msg.createdAt.toDate(),
-                            OWNER_TIME_ZONE,
+                            ownerTimeZone,
                           )
                         : 'Recent'}
                     </td>
@@ -237,7 +242,7 @@ export function AdminMessagesTab({ messages, onNotify }: AdminMessagesTabProps) 
           role="dialog"
           aria-modal="true"
           aria-labelledby="message-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#142033]/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
           onClick={() => setSelectedMessage(null)}
         >
           <div
@@ -280,14 +285,14 @@ export function AdminMessagesTab({ messages, onNotify }: AdminMessagesTabProps) 
                 Received:{' '}
                 {formatDateInZone(
                   selectedMessage.createdAt.toDate(),
-                  OWNER_TIME_ZONE,
+                  ownerTimeZone,
                 )}{' '}
                 at{' '}
                 {formatTimeInZone(
                   selectedMessage.createdAt.toDate(),
-                  OWNER_TIME_ZONE,
+                  ownerTimeZone,
                 )}{' '}
-                ({OWNER_TIME_ZONE})
+                ({ownerTimeZone})
               </p>
             )}
 

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Download } from 'lucide-react';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { Button } from '../ui/Button';
 import { PortraitImage } from '../ui/PortraitImage';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenBook: () => void;
+}
+
+export function HeroSection({ onOpenBook }: HeroSectionProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -46,75 +49,77 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="section-pad relative px-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Intro, Fluid Headline, Sub-line & Actions */}
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* Left Column: Clean Apple-style Typographic Hierarchy & CTAs */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Script Tagline (used once in the hero as specified) */}
+          {/* Quiet Kicker */}
           <p
-            className="animate-reveal-up font-[family-name:var(--font-script)] text-[28px] leading-none text-[var(--navy)] sm:text-[32px]"
-            style={{ animationDelay: '40ms' }}
+            className="animate-reveal-up font-[family-name:var(--font-display)] text-[14px] font-medium tracking-[-0.01em] text-[#6e6e73] sm:text-[15px]"
+            style={{ animationDelay: '60ms' }}
           >
-            {SITE_CONFIG.scriptTagline}
-          </p>
-
-          {/* Animated Intro + Rotating Role */}
-          <p
-            className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] text-[18px] font-medium text-[var(--text-primary)] sm:text-[20px]"
-            style={{ animationDelay: '100ms' }}
-          >
-            <span>Hi! I&apos;m </span>
-            <span className="font-bold text-[var(--navy)]">
-              {SITE_CONFIG.brandName}
+            <span>Hi, I&apos;m </span>
+            <span className="font-semibold text-[#1d1d1f]">
+              {SITE_CONFIG.fullName}
             </span>
-            <span>, a </span>
+            <span> — </span>
             <span
-              className="inline-block font-semibold text-[var(--navy)] underline decoration-[var(--sky)] decoration-2 underline-offset-4 transition-all duration-200"
+              className="inline-block font-semibold text-[#1d1d1f] transition-all duration-200"
               style={{
                 opacity: isVisible ? 1 : 0,
-                transform: isVisible ? 'translateY(0)' : 'translateY(4px)',
+                transform: isVisible ? 'translateY(0)' : 'translateY(3px)',
               }}
             >
               {SITE_CONFIG.rotatingRoles[roleIndex]}
             </span>
-            <span>.</span>
           </p>
 
           {/* Main Fluid Headline */}
           <h1
             id="hero-heading"
-            className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] font-bold tracking-[-0.02em] text-[var(--text-primary)] leading-[1.08]"
+            className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#1d1d1f] leading-[1.04]"
             style={{
-              fontSize: 'clamp(2.25rem, 4.4vw, 3.75rem)',
-              animationDelay: '160ms',
+              fontSize: 'clamp(2.5rem, 5vw, 4.25rem)',
+              animationDelay: '120ms',
             }}
           >
-            Designing{' '}
-            <span className="text-[var(--navy)]">Digital Experiences.</span>
+            Designing Digital Experiences.
           </h1>
 
           {/* Sub-line + Concise Freelance Copy */}
           <p
-            className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] font-medium text-[var(--navy)] leading-[1.35]"
+            className="animate-reveal-up mt-5 font-[family-name:var(--font-display)] font-medium tracking-[-0.015em] text-[#1d1d1f] leading-[1.35]"
             style={{
-              fontSize: 'clamp(1.125rem, 1.8vw, 1.375rem)',
-              animationDelay: '220ms',
+              fontSize: 'clamp(1.125rem, 1.9vw, 1.5rem)',
+              animationDelay: '180ms',
             }}
           >
             {SITE_CONFIG.heroSubline}
           </p>
 
           <p
-            className="animate-reveal-up mt-3 max-w-[54ch] text-[15px] leading-[1.7] text-[var(--text-secondary)] sm:text-[16px]"
-            style={{ animationDelay: '260ms' }}
+            className="animate-reveal-up mt-3 max-w-[52ch] text-[15px] leading-[1.7] text-[#6e6e73] sm:text-[17px]"
+            style={{ animationDelay: '220ms' }}
           >
             {SITE_CONFIG.heroDescription}
           </p>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons (Download CV removed) */}
           <div
-            className="animate-reveal-up mt-8 flex flex-wrap items-center gap-4"
-            style={{ animationDelay: '320ms' }}
+            className="animate-reveal-up mt-8 flex flex-wrap items-center gap-3.5"
+            style={{ animationDelay: '280ms' }}
           >
+            <Button
+              variant="primary"
+              withArrow
+              href="/book"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenBook();
+              }}
+            >
+              Book a Meeting
+            </Button>
+
             <Button
               variant="secondary"
               href="#work"
@@ -125,52 +130,30 @@ export function HeroSection() {
             >
               View Projects
             </Button>
-
-            <Button
-              variant="primary"
-              withArrow
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('contact');
-              }}
-            >
-              Let&apos;s Talk
-            </Button>
-
-            <Button
-              variant="outline"
-              href={SITE_CONFIG.cvUrl}
-              download="Abrar-CV.pdf"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
-            </Button>
           </div>
         </div>
 
-        {/* Right Column: Large Rounded Glass Portrait Frame with Soft Sky Glow */}
+        {/* Right Column: Large Monochrome Hardware-Inspired Portrait Frame */}
         <div
           className="animate-reveal-up lg:col-span-5 flex justify-center lg:justify-end"
-          style={{ animationDelay: '200ms' }}
+          style={{ animationDelay: '180ms' }}
         >
           <div className="relative w-full max-w-[420px]">
-            {/* Soft Sky-Blue Glow Behind Glass Frame */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-5 -z-10 rounded-[36px] opacity-65 blur-2xl"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] opacity-65 blur-2xl"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 45%, rgba(115, 179, 217, 0.58), rgba(234, 244, 250, 0.25) 65%, transparent 100%)',
+                  'radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.12), rgba(245, 245, 247, 0.4) 65%, transparent 100%)',
               }}
             />
 
             <div className="glass-frame animate-hero-float p-3 sm:p-4">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[var(--light-blue)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#f5f5f7]">
                 <PortraitImage
                   eager
                   className="h-full w-full"
-                  imgClassName="h-full w-full"
+                  imgClassName="h-full w-full grayscale contrast-[1.06]"
                 />
               </div>
             </div>
@@ -180,3 +163,4 @@ export function HeroSection() {
     </section>
   );
 }
+

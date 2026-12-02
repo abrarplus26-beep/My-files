@@ -1,17 +1,16 @@
 import { ArrowRight } from 'lucide-react';
 import { SERVICES_DATA, type ServiceItem } from '../../data/portfolioData';
-import { GlassCard } from '../ui/GlassCard';
 
 function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
   if (icon === 'web-design') {
     return (
       <svg
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -26,12 +25,12 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
   if (icon === 'ai-automation') {
     return (
       <svg
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -46,12 +45,12 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
 
   return (
     <svg
-      width="24"
-      height="24"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -66,14 +65,11 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
   );
 }
 
-export function ServicesSection() {
-  const scrollToContact = () => {
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+interface ServicesSectionProps {
+  onOpenBook: () => void;
+}
 
+export function ServicesSection({ onOpenBook }: ServicesSectionProps) {
   return (
     <section
       id="services"
@@ -84,60 +80,59 @@ export function ServicesSection() {
         <div className="max-w-2xl">
           <h2
             id="services-heading"
-            className="font-[family-name:var(--font-display)] font-bold tracking-[-0.015em] text-[var(--text-primary)]"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
+            className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#1d1d1f]"
+            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
           >
             What I Do
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.65] text-[var(--text-secondary)] sm:text-[16px]">
+          <p className="mt-3 text-[15px] leading-[1.65] text-[#6e6e73] sm:text-[17px]">
             Focused capabilities designed to sharpen your digital presence and book more qualified conversations.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {SERVICES_DATA.map((service, index) => (
-            <GlassCard
+            <article
               key={service.id}
               id={service.id}
-              interactive
-              as="article"
               style={{ animationDelay: `${index * 90}ms` }}
-              className="animate-reveal-up scroll-mt-28 flex flex-col justify-between p-6 sm:p-7"
+              className="animate-reveal-up scroll-mt-28 flex flex-col justify-between rounded-[24px] border border-black/[0.08] bg-white p-7 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-black/20 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)] sm:p-8"
             >
               <div>
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--light-blue)] text-[var(--navy)]">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f5f5f7] text-[#1d1d1f] border border-black/[0.05]">
                   <ServiceIcon icon={service.icon} />
                 </div>
 
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-[20px] font-bold text-[var(--text-primary)]">
+                <h3 className="mt-6 font-[family-name:var(--font-display)] text-[21px] font-bold tracking-[-0.015em] text-[#1d1d1f]">
                   {service.title}
                 </h3>
 
-                <p className="mt-2.5 text-[14px] leading-[1.65] text-[var(--text-secondary)] sm:text-[15px]">
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#6e6e73] sm:text-[15px]">
                   {service.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-2">
+              <div className="mt-7 pt-2">
                 <a
-                  href="#contact"
+                  href="/book"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToContact();
+                    onOpenBook();
                   }}
-                  className="group inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--navy)] hover:text-[var(--navy-hover)] transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[#1d1d1f] hover:opacity-75 transition-opacity whitespace-nowrap"
                 >
-                  <span>Let&apos;s talk</span>
+                  <span>Book a meeting</span>
                   <ArrowRight
                     aria-hidden="true"
                     className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-calm)] group-hover:translate-x-1"
                   />
                 </a>
               </div>
-            </GlassCard>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

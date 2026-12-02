@@ -2,9 +2,58 @@ import type { AvailabilitySettings, AvailableSlot } from '../types/booking';
 
 export const OWNER_TIME_ZONE = 'Asia/Dhaka';
 
+const FALLBACK_TIME_ZONES = [
+  'UTC',
+  'Pacific/Honolulu',
+  'America/Anchorage',
+  'America/Los_Angeles',
+  'America/Denver',
+  'America/Chicago',
+  'America/New_York',
+  'America/Toronto',
+  'America/Sao_Paulo',
+  'Europe/London',
+  'Europe/Dublin',
+  'Europe/Paris',
+  'Europe/Berlin',
+  'Europe/Amsterdam',
+  'Europe/Madrid',
+  'Europe/Rome',
+  'Europe/Stockholm',
+  'Europe/Athens',
+  'Africa/Cairo',
+  'Africa/Johannesburg',
+  'Asia/Dubai',
+  'Asia/Riyadh',
+  'Asia/Karachi',
+  'Asia/Kolkata',
+  'Asia/Dhaka',
+  'Asia/Bangkok',
+  'Asia/Singapore',
+  'Asia/Hong_Kong',
+  'Asia/Tokyo',
+  'Asia/Seoul',
+  'Australia/Sydney',
+  'Pacific/Auckland',
+] as const;
+
+export function isValidTimeZone(timeZone: string): boolean {
+  if (!timeZone || typeof timeZone !== 'string') return false;
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function getVisitorTimeZone(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (resolved && isValidTimeZone(resolved)) {
+      return resolved;
+    }
+    return 'UTC';
   } catch {
     return 'UTC';
   }
@@ -27,8 +76,9 @@ export function toSlotId(date: Date): string {
  * Formats a Date into YYYY-MM-DD in the specified IANA time zone.
  */
 export function getDateKeyInZone(date: Date, timeZone: string): string {
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
+    timeZone: safeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -48,19 +98,52 @@ export function getWeekdayFromDateKey(dateKey: string): number {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 }
 
+function getWallClockUtcMs(utcMs: number, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(new Date(utcMs));
+
+  const getNum = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+
+  const year = getNum('year');
+  const month = getNum('month');
+  const day = getNum('day');
+  const rawHour = getNum('hour');
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = getNum('minute');
+  const second = getNum('second');
+
+  return Date.UTC(year, month - 1, day, hour, minute, second, 0);
+}
+
 /**
- * Converts an Asia/Dhaka (UTC+6, no DST) dateKey (YYYY-MM-DD) + minutes-from-midnight
- * into an exact UTC Date object, using Intl offset resolution for accuracy.
+ * Converts a wall-clock dateKey (YYYY-MM-DD) + minutes-from-midnight in any IANA
+ * time zone into an exact UTC Date object, handling DST transitions accurately.
  */
-export function dhakaWallTimeToUtc(
-  dhakaDateKey: string,
+export function wallTimeToUtc(
+  dateKey: string,
   totalMinutes: number,
+  timeZone: string,
 ): Date {
-  const [y, m, d] = dhakaDateKey.split('-').map(Number);
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : OWNER_TIME_ZONE;
+  const [y, m, d] = dateKey.split('-').map(Number);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  // Asia/Dhaka is permanently UTC+06:00 (no DST)
-  return new Date(Date.UTC(y, m - 1, d, hours - 6, minutes, 0, 0));
+
+  const targetWallMs = Date.UTC(y, m - 1, d, hours, minutes, 0, 0);
+  const offset1 = getWallClockUtcMs(targetWallMs, safeZone) - targetWallMs;
+  const candidate = targetWallMs - offset1;
+  const offset2 = getWallClockUtcMs(candidate, safeZone) - candidate;
+
+  return new Date(offset2 !== offset1 ? targetWallMs - offset2 : candidate);
 }
 
 export function parseHhMmToMinutes(hhmm: string): number {
@@ -76,8 +159,9 @@ export function addDaysToDateKey(dateKey: string, deltaDays: number): string {
 }
 
 export function formatTimeInZone(date: Date, timeZone: string): string {
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
   return new Intl.DateTimeFormat('en-US', {
-    timeZone,
+    timeZone: safeZone,
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,
@@ -85,8 +169,9 @@ export function formatTimeInZone(date: Date, timeZone: string): string {
 }
 
 export function formatDateInZone(date: Date, timeZone: string): string {
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
   return new Intl.DateTimeFormat('en-US', {
-    timeZone,
+    timeZone: safeZone,
     weekday: 'short',
     month: 'short',
     day: 'numeric',
@@ -105,9 +190,59 @@ export function formatDateKeyPretty(dateKey: string): string {
   }).format(dt);
 }
 
+export function getUtcOffsetLabel(timeZone: string, refDate = new Date()): string {
+  if (!isValidTimeZone(timeZone)) return 'UTC';
+  const offsetMinutes = Math.round(
+    (getWallClockUtcMs(refDate.getTime(), timeZone) - refDate.getTime()) /
+      60000,
+  );
+  if (offsetMinutes === 0) return 'UTC+00:00';
+  const sign = offsetMinutes >= 0 ? '+' : '-';
+  const abs = Math.abs(offsetMinutes);
+  return `UTC${sign}${pad2(Math.floor(abs / 60))}:${pad2(abs % 60)}`;
+}
+
+export interface TimeZoneOption {
+  value: string;
+  label: string;
+}
+
+export function getTimeZoneOptions(
+  ensureZones: string[] = [],
+  maxLength = 80,
+): TimeZoneOption[] {
+  const intlWithSupported = Intl as unknown as {
+    supportedValuesOf?: (key: string) => string[];
+  };
+
+  let rawZones: string[] = [];
+  try {
+    const supported = intlWithSupported.supportedValuesOf?.('timeZone');
+    if (Array.isArray(supported) && supported.length > 0) {
+      rawZones = supported;
+    }
+  } catch {
+    rawZones = [];
+  }
+
+  const combined = new Set<string>([
+    ...ensureZones.filter((z) => isValidTimeZone(z)),
+    ...(rawZones.length > 0 ? rawZones : FALLBACK_TIME_ZONES),
+  ]);
+
+  const refDate = new Date();
+  return Array.from(combined)
+    .filter((tz) => tz.length >= 1 && tz.length <= maxLength && isValidTimeZone(tz))
+    .sort((a, b) => a.localeCompare(b))
+    .map((tz) => ({
+      value: tz,
+      label: `${tz.replace(/_/g, ' ')} (${getUtcOffsetLabel(tz, refDate)})`,
+    }));
+}
+
 /**
  * Generates all currently bookable slots that fall on `visitorDateKey` in `visitorTimeZone`,
- * derived from Abrar's Asia/Dhaka availability settings and excluding already-booked slots.
+ * derived from the owner's configured availability settings and excluding already-booked slots.
  */
 export function getAvailableSlotsForVisitorDate(
   visitorDateKey: string,
@@ -124,6 +259,13 @@ export function getAvailableSlotsForVisitorDate(
     return [];
   }
 
+  const ownerTimeZone = isValidTimeZone(availability.timeZone)
+    ? availability.timeZone
+    : OWNER_TIME_ZONE;
+  const safeVisitorZone = isValidTimeZone(visitorTimeZone)
+    ? visitorTimeZone
+    : 'UTC';
+
   const minNoticeMs = availability.minNotice * 3600 * 1000;
   const maxAheadMs = availability.maxDaysAhead * 86400 * 1000;
   const earliestAllowed = now.getTime() + minNoticeMs;
@@ -132,18 +274,20 @@ export function getAvailableSlotsForVisitorDate(
   const blockedSet = new Set(availability.blockedDates);
   const weekdaySet = new Set(availability.weekdays);
 
-  // Check adjacent Asia/Dhaka calendar days because time-zone shifts can cross midnight
-  const candidateDhakaKeys = [
+  // Check +/- 2 calendar days in owner zone to cover maximum global timezone offset spread
+  const candidateOwnerKeys = [
+    addDaysToDateKey(visitorDateKey, -2),
     addDaysToDateKey(visitorDateKey, -1),
     visitorDateKey,
     addDaysToDateKey(visitorDateKey, 1),
+    addDaysToDateKey(visitorDateKey, 2),
   ];
 
   const slots: AvailableSlot[] = [];
 
-  for (const dhakaKey of candidateDhakaKeys) {
-    if (blockedSet.has(dhakaKey)) continue;
-    const weekday = getWeekdayFromDateKey(dhakaKey);
+  for (const ownerKey of candidateOwnerKeys) {
+    if (blockedSet.has(ownerKey)) continue;
+    const weekday = getWeekdayFromDateKey(ownerKey);
     if (!weekdaySet.has(weekday)) continue;
 
     for (
@@ -151,12 +295,12 @@ export function getAvailableSlotsForVisitorDate(
       m + availability.slotLength <= endMin;
       m += step
     ) {
-      const startUtc = dhakaWallTimeToUtc(dhakaKey, m);
+      const startUtc = wallTimeToUtc(ownerKey, m, ownerTimeZone);
       const startMs = startUtc.getTime();
 
       if (startMs < earliestAllowed || startMs > latestAllowed) continue;
 
-      const vDateKey = getDateKeyInZone(startUtc, visitorTimeZone);
+      const vDateKey = getDateKeyInZone(startUtc, safeVisitorZone);
       if (vDateKey !== visitorDateKey) continue;
 
       const slotId = toSlotId(startUtc);
@@ -168,8 +312,8 @@ export function getAvailableSlotsForVisitorDate(
         startUtc,
         endUtc,
         visitorDateKey: vDateKey,
-        visitorTimeLabel: formatTimeInZone(startUtc, visitorTimeZone),
-        dhakaTimeLabel: formatTimeInZone(startUtc, OWNER_TIME_ZONE),
+        visitorTimeLabel: formatTimeInZone(startUtc, safeVisitorZone),
+        dhakaTimeLabel: formatTimeInZone(startUtc, ownerTimeZone),
       });
     }
   }
@@ -213,7 +357,7 @@ export function downloadBookingIcs({
     `DTEND:${formatIcsUtc(endUtc)}`,
     'SUMMARY:Discovery Call with Abrar',
     `DESCRIPTION:${escapeText(
-      `30-minute discovery call booked by ${visitorName}.${note ? ` Note: ${note}` : ''}`,
+      `Discovery call booked by ${visitorName}.${note ? ` Note: ${note}` : ''}`,
     )}`,
     'STATUS:TENTATIVE',
     'END:VEVENT',

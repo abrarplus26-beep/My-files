@@ -21,14 +21,16 @@ import {
   type AvailableSlot,
 } from '../../types/booking';
 import {
+  DEFAULT_US_CITY_ID,
   downloadBookingIcs,
   formatDateInZone,
   formatDateKeyPretty,
   getAvailableSlotsForVisitorDate,
   getDateKeyInZone,
-  getTimeZoneOptions,
-  getVisitorTimeZone,
+  getUsCityById,
+  getZoneBadgeLabel,
   pad2,
+  US_CITY_OPTIONS,
 } from '../../utils/timezoneSlots';
 import { isValidEmailFormat, VALIDATION_LIMITS } from '../../utils/validation';
 import { Button } from '../ui/Button';
@@ -40,15 +42,20 @@ interface ConfirmedBookingSummary {
   slot: AvailableSlot;
   visitorName: string;
   note: string;
+  cityLabel: string;
   timeZone: string;
 }
 
 export function BookingCalendarCard() {
-  const detectedTimeZone = useMemo(() => getVisitorTimeZone(), []);
-  const [visitorTimeZone, setVisitorTimeZone] = useState(detectedTimeZone);
-  const timeZoneOptions = useMemo(
-    () => getTimeZoneOptions([detectedTimeZone, visitorTimeZone], 80),
-    [detectedTimeZone, visitorTimeZone],
+  const [selectedCityId, setSelectedCityId] = useState(DEFAULT_US_CITY_ID);
+  const selectedCity = useMemo(
+    () => getUsCityById(selectedCityId),
+    [selectedCityId],
+  );
+  const visitorTimeZone = selectedCity.timeZone;
+  const activeZoneBadge = useMemo(
+    () => getZoneBadgeLabel(visitorTimeZone),
+    [visitorTimeZone],
   );
   const firebaseReady = isFirebaseConfigured();
 
@@ -267,6 +274,7 @@ export function BookingCalendarCard() {
         slot: selectedSlot,
         visitorName: visitorName.trim(),
         note: visitorNote.trim(),
+        cityLabel: selectedCity.label,
         timeZone: visitorTimeZone,
       });
       setSelectedSlot(null);
@@ -290,13 +298,14 @@ export function BookingCalendarCard() {
     void loadScheduleData();
   };
 
-  const handleTimeZoneChange = (nextZone: string) => {
-    setVisitorTimeZone(nextZone);
+  const handleCityChange = (nextCityId: string) => {
+    const nextCity = getUsCityById(nextCityId);
+    setSelectedCityId(nextCity.id);
     setSelectedSlot(null);
     setSelectedDateKey(null);
     setSlotTakenNotice(null);
     setFormError(null);
-    const nextTodayKey = getDateKeyInZone(new Date(), nextZone);
+    const nextTodayKey = getDateKeyInZone(new Date(), nextCity.timeZone);
     const [y, m] = nextTodayKey.split('-').map(Number);
     setViewYear(y);
     setViewMonth(m - 1);
@@ -324,29 +333,32 @@ export function BookingCalendarCard() {
         <div className="flex flex-col items-start sm:items-end gap-1 self-start sm:self-auto">
           <div className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-1.5 text-[12px] font-medium text-[var(--navy)]">
             <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <label htmlFor="booking-timezone-select" className="sr-only">
-              Select destination time zone
+            <label htmlFor="booking-city-select" className="sr-only">
+              Select US city
             </label>
             <select
-              id="booking-timezone-select"
-              value={visitorTimeZone}
-              onChange={(e) => handleTimeZoneChange(e.target.value)}
-              className="max-w-[230px] truncate bg-transparent text-[12px] font-medium text-[var(--navy)] focus:outline-none cursor-pointer"
+              id="booking-city-select"
+              value={selectedCity.id}
+              onChange={(e) => handleCityChange(e.target.value)}
+              className="max-w-[180px] truncate bg-transparent text-[12px] font-semibold text-[var(--navy)] focus:outline-none cursor-pointer"
             >
-              {timeZoneOptions.map((tz) => (
-                <option key={tz.value} value={tz.value}>
-                  {tz.label}
+              {US_CITY_OPTIONS.map((city) => (
+                <option key={city.id} value={city.id}>
+                  {city.label}
                 </option>
               ))}
             </select>
+            <span className="shrink-0 text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
+              ({activeZoneBadge})
+            </span>
           </div>
-          {visitorTimeZone !== detectedTimeZone && (
+          {selectedCity.id !== DEFAULT_US_CITY_ID && (
             <button
               type="button"
-              onClick={() => handleTimeZoneChange(detectedTimeZone)}
+              onClick={() => handleCityChange(DEFAULT_US_CITY_ID)}
               className="text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--navy)] underline cursor-pointer"
             >
-              Reset to my local zone ({detectedTimeZone})
+              Reset to New York, NY (EST, UTC-5)
             </button>
           )}
         </div>
@@ -417,7 +429,7 @@ export function BookingCalendarCard() {
             </div>
             <div>
               <span className="block text-[12px] text-[var(--text-secondary)]">
-                Time ({confirmedBooking.timeZone})
+                Time ({confirmedBooking.cityLabel} · {getZoneBadgeLabel(confirmedBooking.timeZone)})
               </span>
               <span className="mt-0.5 block font-[family-name:var(--font-display)] text-[15px] font-semibold text-[var(--navy)] tabular-nums">
                 {confirmedBooking.slot.visitorTimeLabel} ({availability.slotLength} min)

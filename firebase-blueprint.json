@@ -133,7 +133,7 @@
     },
     "AvailabilitySettings": {
       "title": "Admin Availability Settings",
-      "description": "Weekly working schedule, slot duration, buffers, and blocked dates in Asia/Dhaka.",
+      "description": "Weekly working schedule, slot duration, buffers, and blocked dates in the configured owner time zone (default America/New_York).",
       "type": "object",
       "properties": {
         "weekdays": {
@@ -144,13 +144,13 @@
           "type": "string",
           "pattern": "^[0-2][0-9]:[0-5][0-9]$",
           "maxLength": 5,
-          "description": "Daily start time HH:mm in Asia/Dhaka"
+          "description": "Daily start time HH:mm in owner time zone"
         },
         "endTime": {
           "type": "string",
           "pattern": "^[0-2][0-9]:[0-5][0-9]$",
           "maxLength": 5,
-          "description": "Daily end time HH:mm in Asia/Dhaka"
+          "description": "Daily end time HH:mm in owner time zone"
         },
         "slotLength": {
           "type": "number",
@@ -175,7 +175,7 @@
         "timeZone": {
           "type": "string",
           "maxLength": 40,
-          "description": "Owner base timezone (Asia/Dhaka)"
+          "description": "Owner base IANA timezone (default America/New_York / EST, UTC-5)"
         }
       },
       "required": [

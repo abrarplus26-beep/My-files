@@ -1,41 +1,52 @@
 import type { AvailabilitySettings, AvailableSlot } from '../types/booking';
 
-export const OWNER_TIME_ZONE = 'Asia/Dhaka';
+export const OWNER_TIME_ZONE = 'America/New_York';
+export const DEFAULT_US_CITY_ID = 'new-york';
 
-const FALLBACK_TIME_ZONES = [
-  'UTC',
-  'Pacific/Honolulu',
-  'America/Anchorage',
-  'America/Los_Angeles',
-  'America/Denver',
-  'America/Chicago',
-  'America/New_York',
-  'America/Toronto',
-  'America/Sao_Paulo',
-  'Europe/London',
-  'Europe/Dublin',
-  'Europe/Paris',
-  'Europe/Berlin',
-  'Europe/Amsterdam',
-  'Europe/Madrid',
-  'Europe/Rome',
-  'Europe/Stockholm',
-  'Europe/Athens',
-  'Africa/Cairo',
-  'Africa/Johannesburg',
-  'Asia/Dubai',
-  'Asia/Riyadh',
-  'Asia/Karachi',
-  'Asia/Kolkata',
-  'Asia/Dhaka',
-  'Asia/Bangkok',
-  'Asia/Singapore',
-  'Asia/Hong_Kong',
-  'Asia/Tokyo',
-  'Asia/Seoul',
-  'Australia/Sydney',
-  'Pacific/Auckland',
-] as const;
+export interface UsCityOption {
+  id: string;
+  label: string;
+  timeZone: string;
+}
+
+export const US_CITY_OPTIONS: readonly UsCityOption[] = [
+  { id: 'new-york', label: 'New York, NY', timeZone: 'America/New_York' },
+  { id: 'anchorage', label: 'Anchorage, AK', timeZone: 'America/Anchorage' },
+  { id: 'atlanta', label: 'Atlanta, GA', timeZone: 'America/New_York' },
+  { id: 'austin', label: 'Austin, TX', timeZone: 'America/Chicago' },
+  { id: 'boston', label: 'Boston, MA', timeZone: 'America/New_York' },
+  { id: 'charlotte', label: 'Charlotte, NC', timeZone: 'America/New_York' },
+  { id: 'chicago', label: 'Chicago, IL', timeZone: 'America/Chicago' },
+  { id: 'dallas', label: 'Dallas, TX', timeZone: 'America/Chicago' },
+  { id: 'denver', label: 'Denver, CO', timeZone: 'America/Denver' },
+  { id: 'honolulu', label: 'Honolulu, HI', timeZone: 'Pacific/Honolulu' },
+  { id: 'houston', label: 'Houston, TX', timeZone: 'America/Chicago' },
+  { id: 'las-vegas', label: 'Las Vegas, NV', timeZone: 'America/Los_Angeles' },
+  { id: 'los-angeles', label: 'Los Angeles, CA', timeZone: 'America/Los_Angeles' },
+  { id: 'miami', label: 'Miami, FL', timeZone: 'America/New_York' },
+  { id: 'minneapolis', label: 'Minneapolis, MN', timeZone: 'America/Chicago' },
+  { id: 'nashville', label: 'Nashville, TN', timeZone: 'America/Chicago' },
+  { id: 'new-orleans', label: 'New Orleans, LA', timeZone: 'America/Chicago' },
+  { id: 'orlando', label: 'Orlando, FL', timeZone: 'America/New_York' },
+  { id: 'philadelphia', label: 'Philadelphia, PA', timeZone: 'America/New_York' },
+  { id: 'phoenix', label: 'Phoenix, AZ', timeZone: 'America/Phoenix' },
+  { id: 'portland', label: 'Portland, OR', timeZone: 'America/Los_Angeles' },
+  { id: 'salt-lake-city', label: 'Salt Lake City, UT', timeZone: 'America/Denver' },
+  { id: 'san-diego', label: 'San Diego, CA', timeZone: 'America/Los_Angeles' },
+  { id: 'san-francisco', label: 'San Francisco, CA', timeZone: 'America/Los_Angeles' },
+  { id: 'seattle', label: 'Seattle, WA', timeZone: 'America/Los_Angeles' },
+  { id: 'washington-dc', label: 'Washington, D.C.', timeZone: 'America/New_York' },
+];
+
+export function getUsCityById(id: string): UsCityOption {
+  return (
+    US_CITY_OPTIONS.find((city) => city.id === id) ?? US_CITY_OPTIONS[0]
+  );
+}
+
+export function getUsCityByTimeZone(timeZone: string): UsCityOption | undefined {
+  return US_CITY_OPTIONS.find((city) => city.timeZone === timeZone);
+}
 
 export function isValidTimeZone(timeZone: string): boolean {
   if (!timeZone || typeof timeZone !== 'string') return false;
@@ -48,15 +59,7 @@ export function isValidTimeZone(timeZone: string): boolean {
 }
 
 export function getVisitorTimeZone(): string {
-  try {
-    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (resolved && isValidTimeZone(resolved)) {
-      return resolved;
-    }
-    return 'UTC';
-  } catch {
-    return 'UTC';
-  }
+  return OWNER_TIME_ZONE;
 }
 
 export function pad2(n: number): string {
@@ -76,7 +79,7 @@ export function toSlotId(date: Date): string {
  * Formats a Date into YYYY-MM-DD in the specified IANA time zone.
  */
 export function getDateKeyInZone(date: Date, timeZone: string): string {
-  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : OWNER_TIME_ZONE;
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: safeZone,
     year: 'numeric',
@@ -159,7 +162,7 @@ export function addDaysToDateKey(dateKey: string, deltaDays: number): string {
 }
 
 export function formatTimeInZone(date: Date, timeZone: string): string {
-  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : OWNER_TIME_ZONE;
   return new Intl.DateTimeFormat('en-US', {
     timeZone: safeZone,
     hour: 'numeric',
@@ -169,7 +172,7 @@ export function formatTimeInZone(date: Date, timeZone: string): string {
 }
 
 export function formatDateInZone(date: Date, timeZone: string): string {
-  const safeZone = isValidTimeZone(timeZone) ? timeZone : 'UTC';
+  const safeZone = isValidTimeZone(timeZone) ? timeZone : OWNER_TIME_ZONE;
   return new Intl.DateTimeFormat('en-US', {
     timeZone: safeZone,
     weekday: 'short',
@@ -190,54 +193,47 @@ export function formatDateKeyPretty(dateKey: string): string {
   }).format(dt);
 }
 
-export function getUtcOffsetLabel(timeZone: string, refDate = new Date()): string {
+export function getShortUtcOffsetLabel(
+  timeZone: string,
+  refDate = new Date(),
+): string {
   if (!isValidTimeZone(timeZone)) return 'UTC';
   const offsetMinutes = Math.round(
     (getWallClockUtcMs(refDate.getTime(), timeZone) - refDate.getTime()) /
       60000,
   );
-  if (offsetMinutes === 0) return 'UTC+00:00';
+  if (offsetMinutes === 0) return 'UTC+0';
   const sign = offsetMinutes >= 0 ? '+' : '-';
   const abs = Math.abs(offsetMinutes);
-  return `UTC${sign}${pad2(Math.floor(abs / 60))}:${pad2(abs % 60)}`;
+  const hrs = Math.floor(abs / 60);
+  const mins = abs % 60;
+  return mins === 0 ? `UTC${sign}${hrs}` : `UTC${sign}${hrs}:${pad2(mins)}`;
 }
 
-export interface TimeZoneOption {
-  value: string;
-  label: string;
-}
-
-export function getTimeZoneOptions(
-  ensureZones: string[] = [],
-  maxLength = 80,
-): TimeZoneOption[] {
-  const intlWithSupported = Intl as unknown as {
-    supportedValuesOf?: (key: string) => string[];
-  };
-
-  let rawZones: string[] = [];
-  try {
-    const supported = intlWithSupported.supportedValuesOf?.('timeZone');
-    if (Array.isArray(supported) && supported.length > 0) {
-      rawZones = supported;
-    }
-  } catch {
-    rawZones = [];
+export function getZoneBadgeLabel(
+  timeZone: string,
+  refDate = new Date(),
+): string {
+  if (!isValidTimeZone(timeZone)) return 'EST, UTC-5';
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    timeZoneName: 'short',
+  }).formatToParts(refDate);
+  const abbr = parts.find((p) => p.type === 'timeZoneName')?.value;
+  const offset = getShortUtcOffsetLabel(timeZone, refDate);
+  if (!abbr || abbr === offset || abbr.startsWith('GMT')) {
+    return offset;
   }
+  return `${abbr}, ${offset}`;
+}
 
-  const combined = new Set<string>([
-    ...ensureZones.filter((z) => isValidTimeZone(z)),
-    ...(rawZones.length > 0 ? rawZones : FALLBACK_TIME_ZONES),
-  ]);
-
-  const refDate = new Date();
-  return Array.from(combined)
-    .filter((tz) => tz.length >= 1 && tz.length <= maxLength && isValidTimeZone(tz))
-    .sort((a, b) => a.localeCompare(b))
-    .map((tz) => ({
-      value: tz,
-      label: `${tz.replace(/_/g, ' ')} (${getUtcOffsetLabel(tz, refDate)})`,
-    }));
+export function formatZoneDisplayLabel(
+  timeZone: string,
+  refDate = new Date(),
+): string {
+  const matchedCity = getUsCityByTimeZone(timeZone);
+  const badge = getZoneBadgeLabel(timeZone, refDate);
+  return matchedCity ? `${matchedCity.label} (${badge})` : `${timeZone} (${badge})`;
 }
 
 /**
@@ -264,7 +260,7 @@ export function getAvailableSlotsForVisitorDate(
     : OWNER_TIME_ZONE;
   const safeVisitorZone = isValidTimeZone(visitorTimeZone)
     ? visitorTimeZone
-    : 'UTC';
+    : OWNER_TIME_ZONE;
 
   const minNoticeMs = availability.minNotice * 3600 * 1000;
   const maxAheadMs = availability.maxDaysAhead * 86400 * 1000;
@@ -313,7 +309,7 @@ export function getAvailableSlotsForVisitorDate(
         endUtc,
         visitorDateKey: vDateKey,
         visitorTimeLabel: formatTimeInZone(startUtc, safeVisitorZone),
-        dhakaTimeLabel: formatTimeInZone(startUtc, ownerTimeZone),
+        ownerTimeLabel: formatTimeInZone(startUtc, ownerTimeZone),
       });
     }
   }

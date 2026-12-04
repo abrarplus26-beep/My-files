@@ -4,7 +4,9 @@ import type { BookingRecord, MessageRecord } from '../../types/booking';
 import {
   formatDateInZone,
   formatTimeInZone,
+  formatZoneDisplayLabel,
   getDateKeyInZone,
+  getZoneBadgeLabel,
   OWNER_TIME_ZONE,
 } from '../../utils/timezoneSlots';
 import { GlassCard } from '../ui/GlassCard';
@@ -25,7 +27,7 @@ export function AdminDashboardTab({
 }: AdminDashboardTabProps) {
   const stats = useMemo(() => {
     const nowMs = Date.now();
-    const todayDhakaKey = getDateKeyInZone(new Date(), ownerTimeZone);
+    const todayOwnerKey = getDateKeyInZone(new Date(), ownerTimeZone);
 
     const newMessagesCount = messages.filter((m) => m.status === 'New').length;
     const pendingBookingsCount = bookings.filter(
@@ -41,7 +43,7 @@ export function AdminDashboardTab({
       (b) =>
         b.status !== 'Cancelled' &&
         b.startUtc &&
-        getDateKeyInZone(b.startUtc.toDate(), OWNER_TIME_ZONE) === todayDhakaKey,
+        getDateKeyInZone(b.startUtc.toDate(), ownerTimeZone) === todayOwnerKey,
     ).length;
 
     return {
@@ -69,7 +71,7 @@ export function AdminDashboardTab({
       id: `bk-${b.id}`,
       kind: 'booking' as const,
       title: `${b.name} booked a discovery call`,
-      subtitle: `Slot: ${formatDateInZone(b.startUtc.toDate(), ownerTimeZone)} at ${formatTimeInZone(b.startUtc.toDate(), ownerTimeZone)} (${ownerTimeZone})`,
+      subtitle: `Slot: ${formatDateInZone(b.startUtc.toDate(), ownerTimeZone)} at ${formatTimeInZone(b.startUtc.toDate(), ownerTimeZone)} (${getZoneBadgeLabel(ownerTimeZone)})`,
       timestampMs: b.createdAt ? b.createdAt.toDate().getTime() : b.startUtc.toDate().getTime(),
       status: b.status,
       dateLabel: b.createdAt
@@ -116,7 +118,7 @@ export function AdminDashboardTab({
           Dashboard
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Live overview across incoming messages and discovery calls (times in {ownerTimeZone}).
+          Live overview across incoming messages and discovery calls ({formatZoneDisplayLabel(ownerTimeZone)}).
         </p>
       </div>
 

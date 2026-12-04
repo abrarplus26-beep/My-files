@@ -3,9 +3,12 @@ import { CalendarOff, Globe, Plus, Save, X } from 'lucide-react';
 import { saveAvailabilitySettings } from '../../services/adminService';
 import type { AvailabilitySettings } from '../../types/booking';
 import {
-  getTimeZoneOptions,
-  getVisitorTimeZone,
+  DEFAULT_US_CITY_ID,
+  getUsCityById,
+  getUsCityByTimeZone,
+  getZoneBadgeLabel,
   OWNER_TIME_ZONE,
+  US_CITY_OPTIONS,
 } from '../../utils/timezoneSlots';
 import { Button } from '../ui/Button';
 import { GlassCard } from '../ui/GlassCard';
@@ -30,18 +33,27 @@ export function AdminAvailabilityTab({
   onNotify,
 }: AdminAvailabilityTabProps) {
   const [draft, setDraft] = useState<AvailabilitySettings>(availability);
+  const [selectedCityId, setSelectedCityId] = useState<string>(() => {
+    const matched = getUsCityByTimeZone(availability.timeZone || OWNER_TIME_ZONE);
+    return matched ? matched.id : '';
+  });
   const [newBlockedDate, setNewBlockedDate] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
-  const detectedZone = useMemo(() => getVisitorTimeZone(), []);
   const activeZone = draft.timeZone || OWNER_TIME_ZONE;
-  const timeZoneOptions = useMemo(
-    () => getTimeZoneOptions([activeZone, detectedZone], 40),
-    [activeZone, detectedZone],
+  const activeZoneBadge = useMemo(
+    () => getZoneBadgeLabel(activeZone),
+    [activeZone],
+  );
+  const matchedCity = useMemo(
+    () => (selectedCityId ? getUsCityById(selectedCityId) : undefined),
+    [selectedCityId],
   );
 
   useEffect(() => {
     setDraft(availability);
+    const matched = getUsCityByTimeZone(availability.timeZone || OWNER_TIME_ZONE);
+    setSelectedCityId(matched ? matched.id : '');
   }, [availability]);
 
   const toggleWeekday = (day: number) => {
@@ -98,46 +110,54 @@ export function AdminAvailabilityTab({
           Availability
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Define your weekly schedule in {activeZone}. Visitors always see slots automatically converted to their chosen destination time zone.
+          Define your weekly schedule in {matchedCity ? `${matchedCity.label} (${activeZoneBadge})` : `${activeZone} (${activeZoneBadge})`}. Visitors see slots starting in EST (UTC-5) and can switch between major US cities.
         </p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         <GlassCard className="p-6 space-y-6">
-          {/* Schedule Time Zone */}
+          {/* Schedule City (EST Default) */}
           <div className="pb-5 border-b border-[var(--border)]">
             <label
-              htmlFor="avail-timezone"
+              htmlFor="avail-city"
               className="flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
               <Globe className="h-4 w-4 text-[var(--navy)]" aria-hidden="true" />
-              <span>Schedule Time Zone</span>
+              <span>Schedule Location ({activeZoneBadge})</span>
             </label>
             <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <select
-                id="avail-timezone"
-                value={activeZone}
-                onChange={(e) =>
-                  setDraft((prev) => ({ ...prev, timeZone: e.target.value }))
-                }
+                id="avail-city"
+                value={selectedCityId}
+                onChange={(e) => {
+                  const city = getUsCityById(e.target.value);
+                  setSelectedCityId(city.id);
+                  setDraft((prev) => ({ ...prev, timeZone: city.timeZone }));
+                }}
                 className="w-full sm:max-w-md rounded-[12px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
               >
-                {timeZoneOptions.map((tz) => (
-                  <option key={tz.value} value={tz.value}>
-                    {tz.label}
+                {!selectedCityId && (
+                  <option value="" disabled>
+                    Current saved zone: {activeZone} — choose a US city
+                  </option>
+                )}
+                {US_CITY_OPTIONS.map((city) => (
+                  <option key={city.id} value={city.id}>
+                    {city.label}
                   </option>
                 ))}
               </select>
 
-              {detectedZone.length <= 40 && activeZone !== detectedZone && (
+              {activeZone !== OWNER_TIME_ZONE && (
                 <Button
                   type="button"
                   variant="secondary"
-                  onClick={() =>
-                    setDraft((prev) => ({ ...prev, timeZone: detectedZone }))
-                  }
+                  onClick={() => {
+                    setSelectedCityId(DEFAULT_US_CITY_ID);
+                    setDraft((prev) => ({ ...prev, timeZone: OWNER_TIME_ZONE }));
+                  }}
                 >
-                  Use my current zone ({detectedZone})
+                  Use New York, NY (EST, UTC-5)
                 </Button>
               )}
             </div>
@@ -146,7 +166,7 @@ export function AdminAvailabilityTab({
           {/* Working Weekdays */}
           <div>
             <span className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]">
-              Working Days ({activeZone})
+              Working Days ({activeZoneBadge})
             </span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {WEEKDAYS.map((day) => {
@@ -177,7 +197,7 @@ export function AdminAvailabilityTab({
                 htmlFor="avail-start-time"
                 className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
               >
-                Start Time ({activeZone})
+                Start Time ({activeZoneBadge})
               </label>
               <input
                 id="avail-start-time"
@@ -195,7 +215,7 @@ export function AdminAvailabilityTab({
                 htmlFor="avail-end-time"
                 className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
               >
-                End Time ({activeZone})
+                End Time ({activeZoneBadge})
               </label>
               <input
                 id="avail-end-time"
@@ -311,7 +331,7 @@ export function AdminAvailabilityTab({
               className="flex items-center gap-1.5 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
               <CalendarOff className="h-4 w-4 text-[var(--navy)]" aria-hidden="true" />
-              <span>Blocked Dates ({activeZone})</span>
+              <span>Blocked Dates ({activeZoneBadge})</span>
             </label>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-2.5">

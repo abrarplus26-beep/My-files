@@ -53,7 +53,7 @@ export function BookMeetingPage({
             Book a Meeting.
           </h1>
           <p className="mt-4 text-[15px] leading-[1.7] text-[#6e6e73] sm:text-[17px]">
-            Select an available date and time below. Every slot adjusts to your local clock or any destination time zone you choose.
+            Select an available date and time below. Every slot defaults to Eastern Time (EST, UTC-5) and updates instantly for any US city you pick.
           </p>
         </div>
 
@@ -75,11 +75,11 @@ export function BookMeetingPage({
             <div className="flex items-center gap-2.5 text-[#1d1d1f]">
               <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="font-[family-name:var(--font-display)] text-[14px] font-semibold">
-                Destination Time Zone
+                US Cities &amp; EST Default
               </span>
             </div>
             <p className="mt-1.5 text-[13px] leading-[1.55] text-[#6e6e73]">
-              Auto-detects your local time zone or switches cleanly to any destination worldwide.
+              Starts in EST (UTC-5) and adjusts cleanly when you select any major US city.
             </p>
           </div>
 

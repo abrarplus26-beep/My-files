@@ -42,7 +42,7 @@ export interface AvailabilitySettings {
   minNotice: number; // hours
   maxDaysAhead: number; // days
   blockedDates: string[]; // YYYY-MM-DD in configured owner timeZone
-  timeZone: string; // IANA time zone (default 'Asia/Dhaka')
+  timeZone: string; // IANA time zone (default 'America/New_York')
 }
 
 export const DEFAULT_AVAILABILITY: AvailabilitySettings = {
@@ -54,7 +54,7 @@ export const DEFAULT_AVAILABILITY: AvailabilitySettings = {
   minNotice: 12,
   maxDaysAhead: 60,
   blockedDates: [],
-  timeZone: 'Asia/Dhaka',
+  timeZone: 'America/New_York',
 };
 
 export interface AvailableSlot {
@@ -63,5 +63,5 @@ export interface AvailableSlot {
   endUtc: Date;
   visitorDateKey: string;
   visitorTimeLabel: string;
-  dhakaTimeLabel: string;
+  ownerTimeLabel: string;
 }

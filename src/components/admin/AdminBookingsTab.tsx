@@ -18,6 +18,7 @@ import type { BookingRecord, BookingStatus } from '../../types/booking';
 import {
   formatDateInZone,
   formatTimeInZone,
+  formatZoneDisplayLabel,
   getDateKeyInZone,
   OWNER_TIME_ZONE,
   pad2,
@@ -202,7 +203,7 @@ export function AdminBookingsTab({
           Bookings
         </h2>
         <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-          Review scheduled discovery calls in both {ownerTimeZone} and visitor destination time. Cancelling or deleting frees the slot automatically.
+          Review scheduled discovery calls in both {formatZoneDisplayLabel(ownerTimeZone)} and visitor destination time. Cancelling or deleting frees the slot automatically.
         </p>
       </div>
 
@@ -399,7 +400,7 @@ export function AdminBookingsTab({
                         <div className="mt-2 grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 text-[12px]">
                           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-2">
                             <span className="block font-semibold text-[var(--navy)]">
-                              Your time ({ownerTimeZone})
+                              Your time ({formatZoneDisplayLabel(ownerTimeZone)})
                             </span>
                             <span className="mt-0.5 block text-[var(--text-primary)] tabular-nums">
                               {ownerDate} · {ownerTime}
@@ -407,7 +408,7 @@ export function AdminBookingsTab({
                           </div>
                           <div className="rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2">
                             <span className="block font-semibold text-[var(--text-secondary)]">
-                              Visitor ({booking.visitorTimeZone})
+                              Visitor ({formatZoneDisplayLabel(booking.visitorTimeZone)})
                             </span>
                             <span className="mt-0.5 block text-[var(--text-primary)] tabular-nums">
                               {visitorDate} · {visitorTime}

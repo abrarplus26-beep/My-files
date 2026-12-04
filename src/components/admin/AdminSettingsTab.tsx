@@ -100,7 +100,7 @@ export function AdminSettingsTab({
         'Booking',
         csvEscape(b.name),
         csvEscape(b.email),
-        csvEscape(b.visitorTimeZone),
+        csvEscape(b.phone ? `${b.phone} (${b.visitorTimeZone})` : b.visitorTimeZone),
         csvEscape(b.slotId),
         csvEscape(b.status),
         csvEscape(b.note || b.meetingLink),

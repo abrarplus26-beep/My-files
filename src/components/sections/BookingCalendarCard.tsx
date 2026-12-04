@@ -21,6 +21,11 @@ import {
   type AvailableSlot,
 } from '../../types/booking';
 import {
+  COUNTRY_CODES,
+  DEFAULT_COUNTRY_ISO,
+  getCountryByIso,
+} from '../../data/countryCodes';
+import {
   DEFAULT_US_CITY_ID,
   downloadBookingIcs,
   formatDateInZone,
@@ -83,6 +88,8 @@ export function BookingCalendarCard() {
   // Booking form state
   const [visitorName, setVisitorName] = useState('');
   const [visitorEmail, setVisitorEmail] = useState('');
+  const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY_ISO);
+  const [visitorPhone, setVisitorPhone] = useState('');
   const [visitorNote, setVisitorNote] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [slotTakenNotice, setSlotTakenNotice] = useState<string | null>(null);
@@ -243,11 +250,21 @@ export function BookingCalendarCard() {
       return;
     }
 
+    const trimmedPhone = visitorPhone.trim();
+    const selectedCountry = getCountryByIso(countryIso);
+    const fullPhone = trimmedPhone
+      ? `${selectedCountry.dialCode} ${trimmedPhone}`.slice(
+          0,
+          VALIDATION_LIMITS.phoneMax,
+        )
+      : '';
+
     setIsSubmitting(true);
     try {
       const result = await createAtomicBooking({
         name: visitorName,
         email: visitorEmail,
+        phone: fullPhone,
         note: visitorNote,
         startUtc: selectedSlot.startUtc,
         slotId: selectedSlot.slotId,
@@ -280,6 +297,7 @@ export function BookingCalendarCard() {
       setSelectedSlot(null);
       setVisitorName('');
       setVisitorEmail('');
+      setVisitorPhone('');
       setVisitorNote('');
     } catch {
       setFormError(
@@ -657,6 +675,44 @@ export function BookingCalendarCard() {
                         placeholder="you@company.com"
                         className="mt-1 w-full rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
                       />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="booking-phone"
+                        className="block font-[family-name:var(--font-display)] text-[12px] font-semibold text-[var(--text-primary)]"
+                      >
+                        Phone{' '}
+                        <span className="font-normal text-[var(--text-secondary)]">
+                          (optional)
+                        </span>
+                      </label>
+                      <div className="mt-1 flex items-stretch gap-2">
+                        <label htmlFor="booking-country-code" className="sr-only">
+                          Country code
+                        </label>
+                        <select
+                          id="booking-country-code"
+                          value={countryIso}
+                          onChange={(e) => setCountryIso(e.target.value)}
+                          className="w-[138px] shrink-0 rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-2.5 py-2 text-[12px] font-medium text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none cursor-pointer"
+                        >
+                          {COUNTRY_CODES.map((country) => (
+                            <option key={country.iso} value={country.iso}>
+                              {country.name} ({country.dialCode})
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          id="booking-phone"
+                          type="tel"
+                          maxLength={28}
+                          value={visitorPhone}
+                          onChange={(e) => setVisitorPhone(e.target.value)}
+                          placeholder="(555) 019-2834"
+                          className="min-w-0 flex-1 rounded-[10px] border border-[var(--border)] bg-[var(--white)] px-3 py-2 text-[13px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+                        />
+                      </div>
                     </div>
 
                     <div>

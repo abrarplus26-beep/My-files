@@ -67,9 +67,10 @@ service cloud.firestore {
 
     function isValidBooking(data) {
       return data.keys().hasAll(['name', 'email', 'note', 'startUtc', 'slotId', 'visitorTimeZone', 'status', 'meetingLink', 'createdAt'])
-        && data.keys().hasOnly(['name', 'email', 'note', 'startUtc', 'slotId', 'visitorTimeZone', 'status', 'meetingLink', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'phone', 'note', 'startUtc', 'slotId', 'visitorTimeZone', 'status', 'meetingLink', 'createdAt'])
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
         && isValidEmail(data.email)
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
         && data.note is string && data.note.size() <= 1000
         && data.startUtc is timestamp
         && isValidSlotId(data.slotId)
@@ -127,6 +128,7 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(bookingId)
         && isValidBooking(incoming())
+        && 'phone' in incoming()
         && incoming().status == 'Pending'
         && incoming().meetingLink == ''
         && incoming().createdAt == request.time

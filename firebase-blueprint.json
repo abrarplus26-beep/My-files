@@ -67,6 +67,11 @@
           "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
           "description": "Visitor email address"
         },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional visitor phone number with country dial code"
+        },
         "note": {
           "type": "string",
           "maxLength": 1000,
@@ -109,6 +114,7 @@
       "required": [
         "name",
         "email",
+        "phone",
         "note",
         "startUtc",
         "slotId",

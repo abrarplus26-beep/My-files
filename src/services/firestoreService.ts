@@ -128,6 +128,7 @@ export async function fetchBookedSlotIds(): Promise<Set<string>> {
 export interface CreateBookingInput {
   name: string;
   email: string;
+  phone: string;
   note: string;
   startUtc: Date;
   slotId: string;
@@ -158,6 +159,7 @@ export async function createAtomicBooking(
   batch.set(bookingRef, {
     name: input.name.trim().slice(0, VALIDATION_LIMITS.nameMax),
     email: input.email.trim().slice(0, VALIDATION_LIMITS.emailMax),
+    phone: input.phone.trim().slice(0, VALIDATION_LIMITS.phoneMax),
     note: input.note.trim().slice(0, VALIDATION_LIMITS.noteMax),
     startUtc: startTimestamp,
     slotId: input.slotId,

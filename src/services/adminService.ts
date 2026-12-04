@@ -69,6 +69,7 @@ export function subscribeAdminBookings(
           id: docSnap.id,
           name: String(d.name ?? ''),
           email: String(d.email ?? ''),
+          phone: String(d.phone ?? ''),
           note: String(d.note ?? ''),
           startUtc: d.startUtc,
           slotId: String(d.slotId ?? ''),

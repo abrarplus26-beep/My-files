@@ -24,6 +24,7 @@ export interface BookingRecord {
   id: string;
   name: string;
   email: string;
+  phone: string;
   note: string;
   startUtc: Timestamp;
   slotId: string;

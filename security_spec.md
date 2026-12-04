@@ -11,7 +11,7 @@
 
 ## 2. Adversarial "Dirty Dozen" Payloads (All Must Return PERMISSION_DENIED)
 1. **Shadow Field on Message Create**: `{ name: "A", email: "a@b.com", phone: "", service: "Web Design", message: "Hello there", status: "New", createdAt: serverTimestamp, isAdmin: true }`
-2. **Pre-Confirmed Booking Create**: `{ name: "A", email: "a@b.com", note: "", startUtc: ts, slotId: "2026-12-15T09-00Z", visitorTimeZone: "UTC", status: "Confirmed", meetingLink: "", createdAt: serverTimestamp }`
+2. **Pre-Confirmed Booking Create**: `{ name: "A", email: "a@b.com", phone: "+1 5550100", note: "", startUtc: ts, slotId: "2026-12-15T09-00Z", visitorTimeZone: "America/New_York", status: "Confirmed", meetingLink: "", createdAt: serverTimestamp }`
 3. **Orphan Booking Without Slot Lock**: Creating `bookings/abc` without batching `bookedSlots/2026-12-15T09-00Z` in the same commit.
 4. **Overwrite Existing Booked Slot**: Sending `update` or `create` to an already-existing `bookedSlots/2026-12-15T09-00Z`.
 5. **PII Leak via Booked Slot Shadow Field**: Creating `bookedSlots/2026-12-15T09-00Z` with `{ startUtc: ts, email: "leak@test.com" }`.

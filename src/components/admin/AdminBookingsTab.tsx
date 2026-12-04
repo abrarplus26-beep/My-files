@@ -395,6 +395,7 @@ export function AdminBookingsTab({
                         </div>
                         <p className="text-[13px] text-[var(--text-secondary)]">
                           {booking.email}
+                          {booking.phone ? ` · ${booking.phone}` : ''}
                         </p>
 
                         <div className="mt-2 grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 text-[12px]">

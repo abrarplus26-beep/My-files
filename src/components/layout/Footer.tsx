@@ -20,10 +20,16 @@ function SocialIcon({
 interface FooterProps {
   onOpenAdmin?: () => void;
   onOpenBook?: () => void;
+  onOpenRealEstate?: () => void;
   onNavigate?: (sectionId: string) => void;
 }
 
-export function Footer({ onOpenAdmin, onOpenBook, onNavigate }: FooterProps) {
+export function Footer({
+  onOpenAdmin,
+  onOpenBook,
+  onOpenRealEstate,
+  onNavigate,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const scrollToSection = (href: string) => {
@@ -89,6 +95,18 @@ export function Footer({ onOpenAdmin, onOpenBook, onNavigate }: FooterProps) {
                 {item.label}
               </a>
             ))}
+            <a
+              href="/portfolio/real-estate"
+              onClick={(e) => {
+                if (onOpenRealEstate) {
+                  e.preventDefault();
+                  onOpenRealEstate();
+                }
+              }}
+              className="text-[13px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-colors whitespace-nowrap"
+            >
+              Real Estate
+            </a>
             <a
               href="/book"
               onClick={(e) => {

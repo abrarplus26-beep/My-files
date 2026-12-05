@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { BookMeetingPage } from './components/pages/BookMeetingPage';
+import { RealEstatePortfolioPage } from './components/pages/RealEstatePortfolioPage';
 import { AboutSection } from './components/sections/AboutSection';
 import { ContactBookingSection } from './components/sections/ContactBookingSection';
 import { HeroSection } from './components/sections/HeroSection';
@@ -19,12 +20,13 @@ const AdminPanel = lazy(() =>
 
 const SECTION_IDS = ['home', 'about', 'services', 'work', 'contact'] as const;
 
-type AppRoute = 'home' | 'book' | 'admin';
+type AppRoute = 'home' | 'book' | 'real-estate' | 'admin';
 
 function resolveRouteFromPath(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   if (normalized === '/admin') return 'admin';
   if (normalized === '/book') return 'book';
+  if (normalized === '/portfolio/real-estate') return 'real-estate';
   return 'home';
 }
 
@@ -87,6 +89,12 @@ export default function App() {
   const openBook = () => {
     window.history.pushState({}, '', '/book');
     setRoute('book');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openRealEstate = () => {
+    window.history.pushState({}, '', '/portfolio/real-estate');
+    setRoute('real-estate');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -154,6 +162,7 @@ export default function App() {
         <Navbar
           activeSection={activeSection}
           isBookPage={route === 'book'}
+          isRealEstatePage={route === 'real-estate'}
           onNavigate={(id) => openPublic(id)}
           onOpenBook={openBook}
         />
@@ -174,12 +183,21 @@ export default function App() {
             onBackToPortfolio={() => openPublic()}
             onGoToContact={() => openPublic('contact')}
           />
+        ) : route === 'real-estate' ? (
+          <RealEstatePortfolioPage
+            onBackToPortfolio={() => openPublic()}
+            onOpenBook={openBook}
+            onGoToContact={() => openPublic('contact')}
+          />
         ) : (
           <main id="main-content" className="flex-1">
             <HeroSection onOpenBook={openBook} />
             <AboutSection />
             <ServicesSection onOpenBook={openBook} />
-            <WorkSection onOpenBook={openBook} />
+            <WorkSection
+              onOpenBook={openBook}
+              onOpenRealEstate={openRealEstate}
+            />
             <ContactBookingSection onOpenBook={openBook} />
           </main>
         )}
@@ -187,6 +205,7 @@ export default function App() {
         <Footer
           onOpenAdmin={openAdmin}
           onOpenBook={openBook}
+          onOpenRealEstate={openRealEstate}
           onNavigate={(id) => openPublic(id)}
         />
       </div>

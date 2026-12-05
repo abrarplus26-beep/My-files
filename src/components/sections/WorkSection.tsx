@@ -129,9 +129,10 @@ function ProjectCard({
 
 interface WorkSectionProps {
   onOpenBook: () => void;
+  onOpenRealEstate?: () => void;
 }
 
-export function WorkSection({ onOpenBook }: WorkSectionProps) {
+export function WorkSection({ onOpenBook, onOpenRealEstate }: WorkSectionProps) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
@@ -145,17 +146,33 @@ export function WorkSection({ onOpenBook }: WorkSectionProps) {
       className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-2xl">
-          <h2
-            id="work-heading"
-            className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#1d1d1f]"
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <h2
+              id="work-heading"
+              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#1d1d1f]"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+            >
+              Selected Work
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.65] text-[#6e6e73] sm:text-[17px]">
+              Recent websites and booking experiences built for clarity, responsiveness, and real client conversion.
+            </p>
+          </div>
+
+          <a
+            href="/portfolio/real-estate"
+            onClick={(e) => {
+              if (onOpenRealEstate) {
+                e.preventDefault();
+                onOpenRealEstate();
+              }
+            }}
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-black/15 bg-white px-4 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7] whitespace-nowrap shrink-0"
           >
-            Selected Work
-          </h2>
-          <p className="mt-3 text-[15px] leading-[1.65] text-[#6e6e73] sm:text-[17px]">
-            Recent websites and booking experiences built for clarity, responsiveness, and real client conversion.
-          </p>
+            <span>Real Estate Video Portfolio</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
 
         {/* Staggered Layout: Project 1 large on the left, Projects 2 & 3 stacked on the right */}

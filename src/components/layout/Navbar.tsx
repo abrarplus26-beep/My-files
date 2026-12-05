@@ -11,6 +11,7 @@ import { PortraitImage } from '../ui/PortraitImage';
 interface NavbarProps {
   activeSection: string;
   isBookPage?: boolean;
+  isRealEstatePage?: boolean;
   onNavigate?: (sectionId: string) => void;
   onOpenBook?: () => void;
 }
@@ -18,6 +19,7 @@ interface NavbarProps {
 export function Navbar({
   activeSection,
   isBookPage = false,
+  isRealEstatePage = false,
   onNavigate,
   onOpenBook,
 }: NavbarProps) {
@@ -124,7 +126,9 @@ export function Navbar({
           className="hidden items-center gap-7 md:flex"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = !isBookPage && activeSection === item.id;
+            const isActive = isRealEstatePage
+              ? item.id === 'work'
+              : !isBookPage && activeSection === item.id;
 
             if (item.hasDropdown) {
               return (
@@ -268,7 +272,9 @@ export function Navbar({
         >
           <div className="mx-auto flex max-w-[1200px] flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const isActive = !isBookPage && activeSection === item.id;
+              const isActive = isRealEstatePage
+                ? item.id === 'work'
+                : !isBookPage && activeSection === item.id;
 
               if (item.hasDropdown) {
                 return (

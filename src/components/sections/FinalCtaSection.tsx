@@ -44,7 +44,7 @@ export function FinalCtaSection({ onOpenBook }: FinalCtaSectionProps) {
               </Button>
 
               <a
-                href="mailto:abrarplus@outlook.com"
+                href="mailto:abrarplus26@gmail.com"
                 className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-medium text-white hover:bg-white/20 transition-colors whitespace-nowrap"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />

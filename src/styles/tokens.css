@@ -1,32 +1,32 @@
 /* ==========================================================================
    ABRAR — SALON & MED SPA BOOKING AUTOMATION DESIGN TOKENS
-   Strict 60/30/10 Palette:
-   - Base 60%: #121313
-   - Primary 30%: #6A00F4 (feature panels, section blocks, gradients, glows)
-   - Accent 10%: #B6FF2E (main buttons & key highlights)
+   Strict 60/30/10 Palette with Light (:root) and Default Dark (.dark) support:
+   - Accent 10%: #B6FF2E (main buttons & key highlights, text on lime is #121313)
+   - Primary 30%: #6A00F4 (feature panels, section blocks, gradients, glows, text on violet is white)
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* 60/30/10 Color System */
-  --bg-base: #121313;
+  /* Light Mode 60/30/10 Tokens */
+  --bg-base: #f9fafb;
   --primary-violet: #6a00f4;
   --primary-violet-hover: #7a18fa;
   --accent-lime: #b6ff2e;
   --accent-lime-hover: #c6ff57;
+  --focus-ring: #6a00f4;
 
   /* Mapped surface & accent tokens (keeps booking & admin components consistent) */
-  --white: #191a1f;
-  --sky: #2d214a;
-  --navy: #b6ff2e;
-  --navy-hover: #c6ff57;
-  --light-blue: #251a40;
-  --pale-blue: #202127;
-  --text-primary: #f4f4f5;
-  --text-secondary: #b4b4bd;
-  --border: rgba(255, 255, 255, 0.12);
-  --danger-muted: #f87171;
+  --white: #ffffff;
+  --sky: #e4d6ff;
+  --navy: #5b00d6;
+  --navy-hover: #6a00f4;
+  --light-blue: #efe8ff;
+  --pale-blue: #f4f4f7;
+  --text-primary: #121313;
+  --text-secondary: #52525b;
+  --border: rgba(18, 19, 19, 0.12);
+  --danger-muted: #dc2626;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
@@ -47,16 +47,41 @@
   --radius-glass-md: 22px;
   --radius-glass-lg: 28px;
 
-  /* Dark Glass & Elevated Surfaces */
-  --glass-bg: rgba(25, 26, 31, 0.88);
-  --glass-bg-strong: rgba(25, 26, 31, 0.94);
-  --glass-border-inner: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-  --glass-shadow-hover: 0 20px 44px rgba(106, 0, 244, 0.18);
+  /* Light Glass & Elevated Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border-inner: rgba(18, 19, 19, 0.08);
+  --glass-shadow: 0 10px 28px rgba(18, 19, 19, 0.06);
+  --glass-shadow-hover: 0 18px 40px rgba(106, 0, 244, 0.12);
   --glass-blur: 20px;
 
   /* Motion */
   --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 160ms;
   --duration-base: 320ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark Mode 60/30/10 Tokens (Default) */
+  --bg-base: #121313;
+  --focus-ring: #b6ff2e;
+
+  --white: #191a1f;
+  --sky: #2d214a;
+  --navy: #b6ff2e;
+  --navy-hover: #c6ff57;
+  --light-blue: #251a40;
+  --pale-blue: #202127;
+  --text-primary: #f4f4f5;
+  --text-secondary: #b4b4bd;
+  --border: rgba(255, 255, 255, 0.12);
+  --danger-muted: #f87171;
+
+  --glass-bg: rgba(25, 26, 31, 0.88);
+  --glass-bg-strong: rgba(25, 26, 31, 0.94);
+  --glass-border-inner: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --glass-shadow-hover: 0 20px 44px rgba(106, 0, 244, 0.18);
 }

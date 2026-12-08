@@ -1,13 +1,24 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import {
   AlertCircle,
   Calendar,
   CalendarPlus,
+  Check,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
   Globe,
+  Search,
+  X,
 } from 'lucide-react';
 import { isFirebaseConfigured } from '../../config/firebase';
 import {
@@ -26,16 +37,16 @@ import {
   getCountryByIso,
 } from '../../data/countryCodes';
 import {
+  BOOKING_CITY_OPTIONS,
   DEFAULT_US_CITY_ID,
   downloadBookingIcs,
   formatDateInZone,
   formatDateKeyPretty,
   getAvailableSlotsForVisitorDate,
+  getBookingCityById,
   getDateKeyInZone,
-  getUsCityById,
   getZoneBadgeLabel,
   pad2,
-  US_CITY_OPTIONS,
 } from '../../utils/timezoneSlots';
 import { isValidEmailFormat, VALIDATION_LIMITS } from '../../utils/validation';
 import { Button } from '../ui/Button';
@@ -54,7 +65,7 @@ interface ConfirmedBookingSummary {
 export function BookingCalendarCard() {
   const [selectedCityId, setSelectedCityId] = useState(DEFAULT_US_CITY_ID);
   const selectedCity = useMemo(
-    () => getUsCityById(selectedCityId),
+    () => getBookingCityById(selectedCityId),
     [selectedCityId],
   );
   const visitorTimeZone = selectedCity.timeZone;
@@ -62,6 +73,73 @@ export function BookingCalendarCard() {
     () => getZoneBadgeLabel(visitorTimeZone),
     [visitorTimeZone],
   );
+  const [isCityPickerOpen, setIsCityPickerOpen] = useState(false);
+  const [citySearchQuery, setCitySearchQuery] = useState('');
+  const cityPickerRef = useRef<HTMLDivElement | null>(null);
+  const citySearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const cityOptionsWithBadges = useMemo(
+    () =>
+      BOOKING_CITY_OPTIONS.map((city) => ({
+        ...city,
+        zoneBadge: getZoneBadgeLabel(city.timeZone),
+      })),
+    [],
+  );
+
+  const { filteredUsCities, filteredUkCities } = useMemo(() => {
+    const q = citySearchQuery.trim().toLowerCase();
+    const matches = (city: (typeof cityOptionsWithBadges)[number]) => {
+      if (!q) return true;
+      const regionKeywords =
+        city.region === 'UK'
+          ? 'united kingdom uk britain england scotland wales'
+          : 'united states us usa america';
+      return (
+        city.label.toLowerCase().includes(q) ||
+        city.zoneBadge.toLowerCase().includes(q) ||
+        city.timeZone.toLowerCase().includes(q) ||
+        regionKeywords.includes(q)
+      );
+    };
+
+    const matched = cityOptionsWithBadges.filter(matches);
+    return {
+      filteredUsCities: matched.filter((city) => city.region !== 'UK'),
+      filteredUkCities: matched.filter((city) => city.region === 'UK'),
+    };
+  }, [cityOptionsWithBadges, citySearchQuery]);
+
+  useEffect(() => {
+    if (!isCityPickerOpen) return;
+
+    const timer = window.setTimeout(() => {
+      citySearchInputRef.current?.focus();
+    }, 10);
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        cityPickerRef.current &&
+        !cityPickerRef.current.contains(event.target as Node)
+      ) {
+        setIsCityPickerOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsCityPickerOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCityPickerOpen]);
   const firebaseReady = isFirebaseConfigured();
 
   const [availability, setAvailability] =
@@ -317,8 +395,10 @@ export function BookingCalendarCard() {
   };
 
   const handleCityChange = (nextCityId: string) => {
-    const nextCity = getUsCityById(nextCityId);
+    const nextCity = getBookingCityById(nextCityId);
     setSelectedCityId(nextCity.id);
+    setIsCityPickerOpen(false);
+    setCitySearchQuery('');
     setSelectedSlot(null);
     setSelectedDateKey(null);
     setSlotTakenNotice(null);
@@ -348,28 +428,157 @@ export function BookingCalendarCard() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start sm:items-end gap-1 self-start sm:self-auto">
-          <div className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-1.5 text-[12px] font-medium text-[var(--navy)]">
+        <div
+          ref={cityPickerRef}
+          className="relative flex flex-col items-start sm:items-end gap-1 self-start sm:self-auto"
+        >
+          <button
+            id="booking-city-select"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={isCityPickerOpen}
+            aria-label={`Select city timezone, currently ${selectedCity.label} (${activeZoneBadge})`}
+            onClick={() => setIsCityPickerOpen((prev) => !prev)}
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] px-3 py-1.5 text-[12px] font-medium text-[var(--navy)] hover:border-black/25 dark:hover:border-white/25 transition-colors cursor-pointer"
+          >
             <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <label htmlFor="booking-city-select" className="sr-only">
-              Select US city
-            </label>
-            <select
-              id="booking-city-select"
-              value={selectedCity.id}
-              onChange={(e) => handleCityChange(e.target.value)}
-              className="max-w-[180px] truncate bg-transparent text-[12px] font-semibold text-[var(--navy)] focus:outline-none cursor-pointer"
-            >
-              {US_CITY_OPTIONS.map((city) => (
-                <option key={city.id} value={city.id}>
-                  {city.label}
-                </option>
-              ))}
-            </select>
+            <span className="max-w-[165px] truncate font-semibold">
+              {selectedCity.label}
+            </span>
             <span className="shrink-0 text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
               ({activeZoneBadge})
             </span>
-          </div>
+            <ChevronDown
+              className={`h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ${
+                isCityPickerOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {isCityPickerOpen && (
+            <div className="absolute left-0 sm:left-auto sm:right-0 top-full z-40 mt-2 w-[min(320px,calc(100vw-3rem))] overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--white)] shadow-xl animate-reveal-up">
+              <div className="flex items-center gap-2 border-b border-[var(--border)] px-3 py-2.5">
+                <Search
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={citySearchInputRef}
+                  type="text"
+                  value={citySearchQuery}
+                  onChange={(e) => setCitySearchQuery(e.target.value)}
+                  placeholder="Search US or UK city..."
+                  aria-label="Search US or UK city"
+                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none"
+                />
+                {citySearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCitySearchQuery('');
+                      citySearchInputRef.current?.focus();
+                    }}
+                    aria-label="Clear city search"
+                    className="rounded-full p-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              <div
+                role="listbox"
+                aria-label="US and UK cities"
+                className="max-h-[260px] overflow-y-auto p-1.5"
+              >
+                {filteredUsCities.length === 0 && filteredUkCities.length === 0 ? (
+                  <p className="px-3 py-6 text-center text-[12px] text-[var(--text-secondary)]">
+                    No matching US or UK city found.
+                  </p>
+                ) : (
+                  <>
+                    {filteredUsCities.length > 0 && (
+                      <div>
+                        <p className="px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[var(--text-secondary)]">
+                          United States
+                        </p>
+                        <div className="space-y-0.5">
+                          {filteredUsCities.map((city) => {
+                            const isSelected = city.id === selectedCity.id;
+                            return (
+                              <button
+                                key={city.id}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => handleCityChange(city.id)}
+                                className={`flex w-full items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[var(--light-blue)] font-semibold text-[var(--navy)]'
+                                    : 'text-[var(--text-primary)] hover:bg-[var(--pale-blue)]'
+                                }`}
+                              >
+                                <span className="truncate">{city.label}</span>
+                                <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[var(--text-secondary)] tabular-nums">
+                                  <span>{city.zoneBadge}</span>
+                                  {isSelected && (
+                                    <Check
+                                      className="h-3.5 w-3.5 text-[var(--navy)]"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {filteredUkCities.length > 0 && (
+                      <div className={filteredUsCities.length > 0 ? 'mt-2 pt-2 border-t border-[var(--border)]' : ''}>
+                        <p className="px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[var(--text-secondary)]">
+                          United Kingdom
+                        </p>
+                        <div className="space-y-0.5">
+                          {filteredUkCities.map((city) => {
+                            const isSelected = city.id === selectedCity.id;
+                            return (
+                              <button
+                                key={city.id}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => handleCityChange(city.id)}
+                                className={`flex w-full items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[var(--light-blue)] font-semibold text-[var(--navy)]'
+                                    : 'text-[var(--text-primary)] hover:bg-[var(--pale-blue)]'
+                                }`}
+                              >
+                                <span className="truncate">{city.label}</span>
+                                <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[var(--text-secondary)] tabular-nums">
+                                  <span>{city.zoneBadge}</span>
+                                  {isSelected && (
+                                    <Check
+                                      className="h-3.5 w-3.5 text-[var(--navy)]"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
           {selectedCity.id !== DEFAULT_US_CITY_ID && (
             <button
               type="button"

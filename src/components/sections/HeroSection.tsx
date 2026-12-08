@@ -52,13 +52,13 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Headline, Subtext & CTAs */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <p className="animate-reveal-up text-[13px] font-medium tracking-[0.01em] text-[#B4B4BD] sm:text-[14px]">
+          <p className="animate-reveal-up text-[13px] font-medium tracking-[0.01em] text-[#52525B] dark:text-[#B4B4BD] sm:text-[14px]">
             For US beauty salons &amp; med spas
           </p>
 
           <h1
             id="hero-heading"
-            className="animate-reveal-up mt-3 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#F4F4F5] leading-[1.06]"
+            className="animate-reveal-up mt-3 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#121313] dark:text-[#F4F4F5] leading-[1.06]"
             style={{
               fontSize: 'clamp(2.25rem, 4.7vw, 3.85rem)',
               animationDelay: '70ms',
@@ -68,7 +68,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
           </h1>
 
           <p
-            className="animate-reveal-up mt-5 max-w-[54ch] text-[16px] leading-[1.65] text-[#B4B4BD] sm:text-[18px]"
+            className="animate-reveal-up mt-5 max-w-[54ch] text-[16px] leading-[1.65] text-[#52525B] dark:text-[#B4B4BD] sm:text-[18px]"
             style={{ animationDelay: '130ms' }}
           >
             {HERO_DATA.subtext}
@@ -110,9 +110,9 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
           className="animate-reveal-up lg:col-span-5"
           style={{ animationDelay: '160ms' }}
         >
-          <div className="relative overflow-hidden rounded-[26px] border border-[#6A00F4]/45 bg-gradient-to-br from-[#231144] via-[#191822] to-[#16171C] p-5 sm:p-7 shadow-[0_24px_60px_rgba(106,0,244,0.22)]">
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-              <p className="text-[12px] font-medium text-[#F4F4F5]">
+          <div className="relative overflow-hidden rounded-[26px] border border-[#6A00F4]/25 dark:border-[#6A00F4]/45 bg-[#F3EEFF] dark:bg-gradient-to-br dark:from-[#231144] dark:via-[#191822] dark:to-[#16171C] p-5 sm:p-7 shadow-[0_18px_48px_rgba(106,0,244,0.12)] dark:shadow-[0_24px_60px_rgba(106,0,244,0.22)]">
+            <div className="flex items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-4">
+              <p className="text-[12px] font-medium text-[#121313] dark:text-[#F4F4F5]">
                 {HERO_DATA.flowCaption}
               </p>
             </div>
@@ -129,9 +129,9 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                       className={`w-full rounded-[18px] border p-4 text-left transition-all duration-200 cursor-pointer ${
                         isActive
                           ? isBookedStep
-                            ? 'border-[#B6FF2E]/70 bg-[#B6FF2E] text-[#121313] shadow-[0_12px_30px_rgba(182,255,46,0.2)]'
-                            : 'border-white/25 bg-[#6A00F4] text-white shadow-[0_12px_28px_rgba(106,0,244,0.35)]'
-                          : 'border-white/10 bg-[#121313]/75 text-[#F4F4F5] hover:border-white/25'
+                            ? 'border-[#B6FF2E]/80 bg-[#B6FF2E] text-[#121313] shadow-[0_12px_30px_rgba(182,255,46,0.22)]'
+                            : 'border-white/25 bg-[#6A00F4] text-white shadow-[0_12px_28px_rgba(106,0,244,0.3)]'
+                          : 'border-black/10 dark:border-white/10 bg-white dark:bg-[#121313]/75 text-[#121313] dark:text-[#F4F4F5] hover:border-black/25 dark:hover:border-white/25'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3">
@@ -142,7 +142,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                                 ? isBookedStep
                                   ? 'bg-[#121313] text-[#B6FF2E]'
                                   : 'bg-white/20 text-white'
-                                : 'bg-white/[0.08] text-[#F4F4F5]'
+                                : 'bg-black/[0.06] dark:bg-white/[0.08] text-[#121313] dark:text-[#F4F4F5]'
                             }`}
                           >
                             <FlowIcon index={index} />
@@ -154,7 +154,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                                   ? isBookedStep
                                     ? 'text-[#121313]/75'
                                     : 'text-white/80'
-                                  : 'text-[#B4B4BD]'
+                                  : 'text-[#52525B] dark:text-[#B4B4BD]'
                               }`}
                             >
                               {step.stepNumber} · {step.channel}
@@ -165,7 +165,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                                   ? isBookedStep
                                     ? 'text-[#121313]'
                                     : 'text-white'
-                                  : 'text-[#F4F4F5]'
+                                  : 'text-[#121313] dark:text-[#F4F4F5]'
                               }`}
                             >
                               {step.title}
@@ -187,7 +187,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                             ? isBookedStep
                               ? 'text-[#121313]/90'
                               : 'text-white/90'
-                            : 'text-[#B4B4BD]'
+                            : 'text-[#52525B] dark:text-[#B4B4BD]'
                         }`}
                       >
                         {step.detail}
@@ -197,7 +197,7 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                     {index < HERO_DATA.flowSteps.length - 1 && (
                       <div
                         aria-hidden="true"
-                        className="ml-7 h-3 w-px bg-white/20"
+                        className="ml-7 h-3 w-px bg-black/15 dark:bg-white/20"
                       />
                     )}
                   </div>

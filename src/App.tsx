@@ -30,6 +30,21 @@ const SECTION_IDS = [
 ] as const;
 
 type AppRoute = 'home' | 'book' | 'admin';
+export type ThemeMode = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'abrar-theme';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 'dark';
+}
 
 function resolveRouteFromPath(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
@@ -43,7 +58,26 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     resolveRouteFromPath(window.location.pathname),
   );
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [connectionOffline, setConnectionOffline] = useState<boolean>(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     void testFirestoreConnection().then((res) => {
@@ -137,7 +171,7 @@ export default function App() {
           <BackgroundBlobs />
           <Suspense
             fallback={
-              <div className="flex min-h-screen items-center justify-center p-6 text-[14px] text-[#B4B4BD]">
+              <div className="flex min-h-screen items-center justify-center p-6 text-[14px] text-[#52525B] dark:text-[#B4B4BD]">
                 Loading Admin Control Panel...
               </div>
             }
@@ -164,6 +198,8 @@ export default function App() {
         <Navbar
           activeSection={activeSection}
           isBookPage={route === 'book'}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           onNavigate={(id) => openPublic(id)}
           onOpenBook={openBook}
         />
@@ -173,7 +209,7 @@ export default function App() {
             role="alert"
             className="mx-auto mt-3 w-full max-w-[1200px] px-4 sm:px-6 lg:px-8"
           >
-            <div className="rounded-[12px] border border-white/15 bg-[#191A1F] px-4 py-2.5 text-[13px] text-[#F4F4F5]">
+            <div className="rounded-[12px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#191A1F] px-4 py-2.5 text-[13px] text-[#121313] dark:text-[#F4F4F5]">
               Unable to reach Firestore right now. Check your network connection or Firebase configuration.
             </div>
           </div>

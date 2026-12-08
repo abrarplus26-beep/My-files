@@ -29,13 +29,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   // Secondary (30% Primary): Violet #6A00F4 fill, white text
   secondary:
     'bg-[#6A00F4] text-white font-semibold border border-white/10 hover:bg-[#7A18FA] shadow-[0_6px_22px_rgba(106,0,244,0.28)]',
-  // Outline: dark elevated surface, off-white text
+  // Outline: light/dark neutral surface
   outline:
-    'bg-[#191A1F] text-[#F4F4F5] font-medium border border-white/20 hover:border-white/40 hover:bg-[#22232B]',
+    'bg-white dark:bg-[#191A1F] text-[#121313] dark:text-[#F4F4F5] font-medium border border-black/20 dark:border-white/20 hover:border-black/40 dark:hover:border-white/40 hover:bg-[#F3F4F6] dark:hover:bg-[#22232B]',
 };
 
 const BASE_CLASSES =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6FF2E] cursor-pointer select-none min-h-[44px]';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] cursor-pointer select-none min-h-[44px]';
 
 export function Button({
   variant = 'primary',

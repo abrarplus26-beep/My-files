@@ -14,19 +14,19 @@ export function TalkToMeSection({ onOpenBook }: TalkToMeSectionProps) {
       className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid grid-cols-1 items-center gap-8 rounded-[28px] border border-white/10 bg-[#18191E] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+        <div className="grid grid-cols-1 items-center gap-8 rounded-[28px] border border-black/[0.09] dark:border-white/10 bg-white dark:bg-[#18191E] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
           {/* Portrait */}
           <div className="lg:col-span-5 flex justify-center lg:justify-start">
             <div className="relative w-full max-w-[360px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] opacity-55 blur-2xl"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] opacity-25 dark:opacity-55 blur-2xl"
                 style={{
                   background:
                     'radial-gradient(circle at 50% 45%, rgba(106, 0, 244, 0.45), transparent 72%)',
                 }}
               />
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-white/12 bg-[#251A40]">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-black/10 dark:border-white/12 bg-[#EFE8FF] dark:bg-[#251A40]">
                 <PortraitImage
                   className="h-full w-full"
                   imgClassName="h-full w-full"
@@ -39,13 +39,13 @@ export function TalkToMeSection({ onOpenBook }: TalkToMeSectionProps) {
           <div className="lg:col-span-7 flex flex-col items-start">
             <h2
               id="talk-to-me-heading"
-              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#F4F4F5]"
+              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#121313] dark:text-[#F4F4F5]"
               style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)' }}
             >
               {TALK_TO_ME_DATA.heading}
             </h2>
 
-            <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.7] text-[#B4B4BD] sm:text-[17px]">
+            <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.7] text-[#52525B] dark:text-[#B4B4BD] sm:text-[17px]">
               {TALK_TO_ME_DATA.intro}
             </p>
 

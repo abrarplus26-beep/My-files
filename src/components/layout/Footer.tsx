@@ -45,7 +45,7 @@ export function Footer({
   };
 
   return (
-    <footer className="mt-8 border-t border-white/[0.08] bg-[#16171B] px-4 pb-10 pt-10 sm:px-6 lg:px-8">
+    <footer className="mt-8 border-t border-black/[0.08] dark:border-white/[0.08] bg-[#F3F4F6] dark:bg-[#16171B] px-4 pb-10 pt-10 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Brand + Tagline */}
@@ -56,11 +56,11 @@ export function Footer({
                 e.preventDefault();
                 scrollToSection('#home');
               }}
-              className="inline-flex items-center font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[0.08em] text-[#F4F4F5] hover:text-[#B6FF2E] transition-colors"
+              className="inline-flex items-center font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[0.08em] text-[#121313] dark:text-[#F4F4F5] hover:text-[#6A00F4] dark:hover:text-[#B6FF2E] transition-colors"
             >
               {SITE_CONFIG.brandName}
             </a>
-            <p className="mt-2.5 text-[13px] leading-[1.6] text-[#B4B4BD]">
+            <p className="mt-2.5 text-[13px] leading-[1.6] text-[#52525B] dark:text-[#B4B4BD]">
               {CONTACT_LINKS.tagline}
             </p>
           </div>
@@ -78,7 +78,7 @@ export function Footer({
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="text-[13px] font-medium text-[#B4B4BD] hover:text-[#F4F4F5] transition-colors whitespace-nowrap"
+                className="text-[13px] font-medium text-[#52525B] dark:text-[#B4B4BD] hover:text-[#121313] dark:hover:text-[#F4F4F5] transition-colors whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -91,7 +91,7 @@ export function Footer({
                   onOpenBook();
                 }
               }}
-              className="text-[13px] font-semibold text-[#B6FF2E] hover:underline transition-colors whitespace-nowrap"
+              className="text-[13px] font-semibold text-[#5B00D6] dark:text-[#B6FF2E] hover:underline transition-colors whitespace-nowrap"
             >
               Book a Call
             </a>
@@ -106,7 +106,7 @@ export function Footer({
                 target={social.key === 'email' ? undefined : '_blank'}
                 rel={social.key === 'email' ? undefined : 'noopener noreferrer'}
                 aria-label={social.label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#121313] text-[#F4F4F5] hover:border-[#B6FF2E] hover:bg-[#B6FF2E] hover:text-[#121313] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/12 dark:border-white/12 bg-white dark:bg-[#121313] text-[#121313] dark:text-[#F4F4F5] hover:border-[#B6FF2E] hover:bg-[#B6FF2E] hover:text-[#121313] transition-colors"
               >
                 <SocialIcon iconKey={social.key} />
               </a>
@@ -116,7 +116,7 @@ export function Footer({
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/12 bg-[#121313] px-3.5 text-[13px] font-medium text-[#F4F4F5] hover:border-white/30 hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/12 dark:border-white/12 bg-white dark:bg-[#121313] px-3.5 text-[13px] font-medium text-[#121313] dark:text-[#F4F4F5] hover:border-black/30 dark:hover:border-white/30 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
             >
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Top</span>
@@ -125,7 +125,7 @@ export function Footer({
         </div>
 
         {/* Bottom Copyright + Discreet Admin Link */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-5 text-[12px] text-[#B4B4BD] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-5 text-[12px] text-[#52525B] dark:text-[#B4B4BD] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {SITE_CONFIG.fullName}. All rights reserved.
           </p>
@@ -138,7 +138,7 @@ export function Footer({
                 onOpenAdmin();
               }
             }}
-            className="text-[12px] text-[#B4B4BD] hover:text-[#F4F4F5] transition-colors self-start sm:self-auto"
+            className="text-[12px] text-[#52525B] dark:text-[#B4B4BD] hover:text-[#121313] dark:hover:text-[#F4F4F5] transition-colors self-start sm:self-auto"
           >
             Admin
           </a>

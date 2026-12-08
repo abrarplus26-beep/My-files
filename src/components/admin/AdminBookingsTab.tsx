@@ -460,7 +460,7 @@ export function AdminBookingsTab({
                           <button
                             type="button"
                             onClick={() => handleOpenConfirmModal(booking)}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--navy)] px-3 text-[12px] font-semibold text-[#121313] hover:bg-[var(--navy-hover)] cursor-pointer"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--accent-lime)] px-3 text-[12px] font-semibold text-[#121313] hover:bg-[var(--accent-lime-hover)] cursor-pointer"
                           >
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Confirm</span>

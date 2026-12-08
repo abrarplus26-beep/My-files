@@ -21,7 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const CONTACT_LINKS = {
   tagline: 'Online booking, AI voice agents, and Instagram DM automation for US salons and med spas.',
   socials: [
-    { label: 'Email Abrar', href: 'mailto:abrarplus@outlook.com', key: 'email' as const },
+    { label: 'Email Abrar', href: 'mailto:abrarplus26@gmail.com', key: 'email' as const },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/abrar-shahariar-95b956445/',
@@ -29,7 +29,7 @@ export const CONTACT_LINKS = {
     },
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/abrarplus.site/',
+      href: 'https://www.instagram.com/abrar1.designer/',
       key: 'instagram' as const,
     },
   ],

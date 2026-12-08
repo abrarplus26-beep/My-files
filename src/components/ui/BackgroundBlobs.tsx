@@ -5,11 +5,11 @@ export function BackgroundBlobs() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#121313]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#F9FAFB] dark:bg-[#121313]"
     >
       {/* Top-right soft violet glow */}
       <div
-        className="animate-blob-a absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-40 blur-[120px] md:h-[580px] md:w-[580px]"
+        className="animate-blob-a absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-15 dark:opacity-40 blur-[120px] md:h-[580px] md:w-[580px]"
         style={{
           background:
             'radial-gradient(circle at 40% 40%, rgba(106, 0, 244, 0.45), rgba(106, 0, 244, 0.08) 65%, transparent 100%)',

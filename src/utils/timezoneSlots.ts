@@ -7,6 +7,7 @@ export interface UsCityOption {
   id: string;
   label: string;
   timeZone: string;
+  region?: 'US' | 'UK';
 }
 
 export const US_CITY_OPTIONS: readonly UsCityOption[] = [
@@ -38,14 +39,48 @@ export const US_CITY_OPTIONS: readonly UsCityOption[] = [
   { id: 'washington-dc', label: 'Washington, D.C.', timeZone: 'America/New_York' },
 ];
 
+export const UK_CITY_OPTIONS: readonly UsCityOption[] = [
+  { id: 'london', label: 'London, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'manchester', label: 'Manchester, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'birmingham', label: 'Birmingham, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'leeds', label: 'Leeds, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'glasgow', label: 'Glasgow, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'edinburgh', label: 'Edinburgh, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'liverpool', label: 'Liverpool, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'bristol', label: 'Bristol, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'sheffield', label: 'Sheffield, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'newcastle', label: 'Newcastle upon Tyne, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'cardiff', label: 'Cardiff, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'belfast', label: 'Belfast, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'nottingham', label: 'Nottingham, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'southampton', label: 'Southampton, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'oxford', label: 'Oxford, UK', timeZone: 'Europe/London', region: 'UK' },
+  { id: 'cambridge', label: 'Cambridge, UK', timeZone: 'Europe/London', region: 'UK' },
+];
+
+export const BOOKING_CITY_OPTIONS: readonly UsCityOption[] = [
+  ...US_CITY_OPTIONS.map((city) => ({ ...city, region: 'US' as const })),
+  ...UK_CITY_OPTIONS,
+];
+
 export function getUsCityById(id: string): UsCityOption {
   return (
     US_CITY_OPTIONS.find((city) => city.id === id) ?? US_CITY_OPTIONS[0]
   );
 }
 
+export function getBookingCityById(id: string): UsCityOption {
+  return (
+    BOOKING_CITY_OPTIONS.find((city) => city.id === id) ?? BOOKING_CITY_OPTIONS[0]
+  );
+}
+
 export function getUsCityByTimeZone(timeZone: string): UsCityOption | undefined {
   return US_CITY_OPTIONS.find((city) => city.timeZone === timeZone);
+}
+
+export function getBookingCityByTimeZone(timeZone: string): UsCityOption | undefined {
+  return BOOKING_CITY_OPTIONS.find((city) => city.timeZone === timeZone);
 }
 
 export function isValidTimeZone(timeZone: string): boolean {
@@ -231,7 +266,7 @@ export function formatZoneDisplayLabel(
   timeZone: string,
   refDate = new Date(),
 ): string {
-  const matchedCity = getUsCityByTimeZone(timeZone);
+  const matchedCity = getBookingCityByTimeZone(timeZone);
   const badge = getZoneBadgeLabel(timeZone, refDate);
   return matchedCity ? `${matchedCity.label} (${badge})` : `${timeZone} (${badge})`;
 }

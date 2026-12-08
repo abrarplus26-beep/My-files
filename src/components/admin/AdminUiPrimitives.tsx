@@ -32,7 +32,7 @@ export function ToastStack({
             key={toast.id}
             className={`glass-surface flex items-center justify-between gap-3 px-4 py-3 text-[13px] font-medium shadow-lg animate-reveal-up ${
               isDanger
-                ? 'border-red-500/35 bg-[#2A1519]/95 text-[var(--danger-muted)]'
+                ? 'border-red-500/35 bg-red-50 dark:bg-[#2A1519]/95 text-[var(--danger-muted)]'
                 : 'bg-[var(--white)]/95 text-[var(--navy)]'
             }`}
           >
@@ -178,7 +178,7 @@ export function ConfirmDialog({
             className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               destructive
                 ? 'bg-[#B91C1C] text-white hover:bg-[#991B1B]'
-                : 'bg-[var(--navy)] text-[#121313] hover:bg-[var(--navy-hover)]'
+                : 'bg-[var(--accent-lime)] text-[#121313] hover:bg-[var(--accent-lime-hover)]'
             }`}
           >
             {isBusy ? 'Processing...' : confirmLabel}

@@ -32,7 +32,7 @@ export function ToastStack({
             key={toast.id}
             className={`glass-surface flex items-center justify-between gap-3 px-4 py-3 text-[13px] font-medium shadow-lg animate-reveal-up ${
               isDanger
-                ? 'border-[#f5c2c2] bg-[#fef2f2]/95 text-[var(--danger-muted)]'
+                ? 'border-red-500/35 bg-[#2A1519]/95 text-[var(--danger-muted)]'
                 : 'bg-[var(--white)]/95 text-[var(--navy)]'
             }`}
           >
@@ -74,7 +74,7 @@ export function StatusBadge({
     Confirmed: 'bg-[var(--navy)] text-[var(--white)] border-transparent',
     Read: 'bg-[var(--pale-blue)] text-[var(--text-primary)] border-[var(--border)]',
     Replied: 'bg-[var(--light-blue)] text-[var(--navy)] border-[var(--border)]',
-    Cancelled: 'bg-[#fef2f2] text-[var(--danger-muted)] border-[#f5c2c2]',
+    Cancelled: 'bg-red-500/15 text-[var(--danger-muted)] border-red-500/35',
   };
 
   return (
@@ -175,10 +175,10 @@ export function ConfirmDialog({
             type="button"
             disabled={!phraseSatisfied || isBusy}
             onClick={onConfirm}
-            className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-medium text-white transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+            className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               destructive
-                ? 'bg-[var(--danger-muted)] hover:bg-[#991b1b]'
-                : 'bg-[var(--navy)] hover:bg-[var(--navy-hover)]'
+                ? 'bg-[#B91C1C] text-white hover:bg-[#991B1B]'
+                : 'bg-[var(--navy)] text-[#121313] hover:bg-[var(--navy-hover)]'
             }`}
           >
             {isBusy ? 'Processing...' : confirmLabel}

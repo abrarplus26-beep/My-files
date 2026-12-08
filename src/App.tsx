@@ -2,12 +2,13 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { BookMeetingPage } from './components/pages/BookMeetingPage';
-import { RealEstatePortfolioPage } from './components/pages/RealEstatePortfolioPage';
-import { AboutSection } from './components/sections/AboutSection';
-import { ContactBookingSection } from './components/sections/ContactBookingSection';
+import { FaqSection } from './components/sections/FaqSection';
+import { FinalCtaSection } from './components/sections/FinalCtaSection';
 import { HeroSection } from './components/sections/HeroSection';
+import { HowItWorksSection } from './components/sections/HowItWorksSection';
+import { ProblemSection } from './components/sections/ProblemSection';
 import { ServicesSection } from './components/sections/ServicesSection';
-import { WorkSection } from './components/sections/WorkSection';
+import { TalkToMeSection } from './components/sections/TalkToMeSection';
 import { BackgroundBlobs } from './components/ui/BackgroundBlobs';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { testFirestoreConnection } from './config/firebase';
@@ -18,15 +19,22 @@ const AdminPanel = lazy(() =>
   })),
 );
 
-const SECTION_IDS = ['home', 'about', 'services', 'work', 'contact'] as const;
+const SECTION_IDS = [
+  'home',
+  'problem',
+  'services',
+  'how-it-works',
+  'talk-to-me',
+  'faq',
+  'contact',
+] as const;
 
-type AppRoute = 'home' | 'book' | 'real-estate' | 'admin';
+type AppRoute = 'home' | 'book' | 'admin';
 
 function resolveRouteFromPath(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   if (normalized === '/admin') return 'admin';
   if (normalized === '/book') return 'book';
-  if (normalized === '/portfolio/real-estate') return 'real-estate';
   return 'home';
 }
 
@@ -92,12 +100,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openRealEstate = () => {
-    window.history.pushState({}, '', '/portfolio/real-estate');
-    setRoute('real-estate');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const openPublic = (sectionId?: string) => {
     if (route !== 'home') {
       const nextUrl = sectionId && sectionId !== 'home' ? `/#${sectionId}` : '/';
@@ -135,7 +137,7 @@ export default function App() {
           <BackgroundBlobs />
           <Suspense
             fallback={
-              <div className="flex min-h-screen items-center justify-center p-6 text-[14px] text-[#6e6e73]">
+              <div className="flex min-h-screen items-center justify-center p-6 text-[14px] text-[#B4B4BD]">
                 Loading Admin Control Panel...
               </div>
             }
@@ -154,7 +156,7 @@ export default function App() {
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#1d1d1f] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#B6FF2E] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#121313]"
         >
           Skip to content
         </a>
@@ -162,7 +164,6 @@ export default function App() {
         <Navbar
           activeSection={activeSection}
           isBookPage={route === 'book'}
-          isRealEstatePage={route === 'real-estate'}
           onNavigate={(id) => openPublic(id)}
           onOpenBook={openBook}
         />
@@ -172,7 +173,7 @@ export default function App() {
             role="alert"
             className="mx-auto mt-3 w-full max-w-[1200px] px-4 sm:px-6 lg:px-8"
           >
-            <div className="rounded-[12px] border border-black/10 bg-[#f5f5f7] px-4 py-2.5 text-[13px] text-[#1d1d1f]">
+            <div className="rounded-[12px] border border-white/15 bg-[#191A1F] px-4 py-2.5 text-[13px] text-[#F4F4F5]">
               Unable to reach Firestore right now. Check your network connection or Firebase configuration.
             </div>
           </div>
@@ -183,33 +184,24 @@ export default function App() {
             onBackToPortfolio={() => openPublic()}
             onGoToContact={() => openPublic('contact')}
           />
-        ) : route === 'real-estate' ? (
-          <RealEstatePortfolioPage
-            onBackToPortfolio={() => openPublic()}
-            onOpenBook={openBook}
-            onGoToContact={() => openPublic('contact')}
-          />
         ) : (
           <main id="main-content" className="flex-1">
             <HeroSection onOpenBook={openBook} />
-            <AboutSection />
-            <ServicesSection onOpenBook={openBook} />
-            <WorkSection
-              onOpenBook={openBook}
-              onOpenRealEstate={openRealEstate}
-            />
-            <ContactBookingSection onOpenBook={openBook} />
+            <ProblemSection />
+            <ServicesSection />
+            <HowItWorksSection />
+            <TalkToMeSection onOpenBook={openBook} />
+            <FaqSection />
+            <FinalCtaSection onOpenBook={openBook} />
           </main>
         )}
 
         <Footer
           onOpenAdmin={openAdmin}
           onOpenBook={openBook}
-          onOpenRealEstate={openRealEstate}
           onNavigate={(id) => openPublic(id)}
         />
       </div>
     </ErrorBoundary>
   );
 }
-

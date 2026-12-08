@@ -460,7 +460,7 @@ export function AdminBookingsTab({
                           <button
                             type="button"
                             onClick={() => handleOpenConfirmModal(booking)}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--navy)] px-3 text-[12px] font-semibold text-white hover:bg-[var(--navy-hover)] cursor-pointer"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--navy)] px-3 text-[12px] font-semibold text-[#121313] hover:bg-[var(--navy-hover)] cursor-pointer"
                           >
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Confirm</span>
@@ -490,7 +490,7 @@ export function AdminBookingsTab({
                           <button
                             type="button"
                             onClick={() => setCancellingBooking(booking)}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#f5c2c2] bg-[#fef2f2] px-3 text-[12px] font-semibold text-[var(--danger-muted)] hover:bg-[#fee2e2] cursor-pointer"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-red-500/35 bg-red-500/12 px-3 text-[12px] font-semibold text-[var(--danger-muted)] hover:bg-red-500/20 cursor-pointer"
                           >
                             <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Cancel</span>
@@ -501,7 +501,7 @@ export function AdminBookingsTab({
                           type="button"
                           onClick={() => setDeletingBooking(booking)}
                           aria-label={`Delete booking for ${booking.name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--white)] text-[var(--danger-muted)] hover:bg-[#fef2f2] cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--white)] text-[var(--danger-muted)] hover:bg-red-500/15 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

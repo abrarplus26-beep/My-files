@@ -21,9 +21,9 @@ export function PortraitImage({
       <div
         role="img"
         aria-label={SITE_CONFIG.portraitAlt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[var(--light-blue)] to-[var(--pale-blue)] text-[var(--navy)] ${className}`.trim()}
+        className={`flex flex-col items-center justify-center bg-[#251A40] text-[#F4F4F5] ${className}`.trim()}
       >
-        <User className="h-10 w-10 opacity-70" aria-hidden="true" />
+        <User className="h-10 w-10 opacity-80" aria-hidden="true" />
         <span className="mt-2 text-xs font-medium tracking-wide">ABRAR</span>
       </div>
     );

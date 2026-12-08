@@ -203,7 +203,7 @@ export function AdminSettingsTab({
       </GlassCard>
 
       {/* Clear All Data */}
-      <GlassCard className="p-6 border-[#f5c2c2]">
+      <GlassCard className="p-6 border-red-500/35">
         <h3 className="font-[family-name:var(--font-display)] text-[17px] font-bold text-[var(--danger-muted)]">
           Clear Stored Data
         </h3>
@@ -216,7 +216,7 @@ export function AdminSettingsTab({
             type="button"
             disabled={messages.length === 0 && bookings.length === 0}
             onClick={() => setConfirmClearOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[13px] border border-[#f5c2c2] bg-[#fef2f2] px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--danger-muted)] hover:bg-[#fee2e2] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[13px] border border-red-500/35 bg-red-500/12 px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--danger-muted)] hover:bg-red-500/20 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             <span>Clear All Data</span>

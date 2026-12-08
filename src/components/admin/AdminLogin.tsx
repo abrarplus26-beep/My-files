@@ -186,7 +186,7 @@ export function AdminLogin({
         {visibleError && (
           <div
             role="alert"
-            className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-[#f5c2c2] bg-[#fef2f2] p-3.5 text-left text-[13px] leading-[1.55] text-[var(--danger-muted)]"
+            className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-red-500/35 bg-red-500/12 p-3.5 text-left text-[13px] leading-[1.55] text-[var(--danger-muted)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{visibleError}</span>

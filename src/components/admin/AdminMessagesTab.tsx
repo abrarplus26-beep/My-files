@@ -222,7 +222,7 @@ export function AdminMessagesTab({
                           type="button"
                           onClick={() => setMessageToDelete(msg)}
                           aria-label={`Delete message from ${msg.name}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] border border-[var(--border)] bg-[var(--white)] text-[var(--danger-muted)] hover:bg-[#fef2f2] cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] border border-[var(--border)] bg-[var(--white)] text-[var(--danger-muted)] hover:bg-red-500/15 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

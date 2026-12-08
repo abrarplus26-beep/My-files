@@ -23,19 +23,19 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Primary: Apple carbon black fill, pure white text
+  // Primary (10% Accent): Lime #B6FF2E fill, #121313 text
   primary:
-    'bg-[#1d1d1f] text-white border border-transparent hover:bg-black shadow-[0_6px_18px_rgba(0,0,0,0.14)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)]',
-  // Secondary: Apple soft platinum surface, carbon black text
+    'bg-[#B6FF2E] text-[#121313] font-semibold border border-transparent hover:bg-[#C6FF57] shadow-[0_6px_22px_rgba(182,255,46,0.2)] hover:shadow-[0_10px_28px_rgba(182,255,46,0.3)]',
+  // Secondary (30% Primary): Violet #6A00F4 fill, white text
   secondary:
-    'bg-[#f5f5f7] text-[#1d1d1f] border border-black/10 hover:bg-[#e8e8ed] shadow-[0_2px_10px_rgba(0,0,0,0.04)]',
-  // Outline: pure white fill, crisp dark border, carbon black text
+    'bg-[#6A00F4] text-white font-semibold border border-white/10 hover:bg-[#7A18FA] shadow-[0_6px_22px_rgba(106,0,244,0.28)]',
+  // Outline: dark elevated surface, off-white text
   outline:
-    'bg-white text-[#1d1d1f] border border-black/20 hover:border-black/40 hover:bg-[#f5f5f7] shadow-[0_2px_10px_rgba(0,0,0,0.03)]',
+    'bg-[#191A1F] text-[#F4F4F5] font-medium border border-white/20 hover:border-white/40 hover:bg-[#22232B]',
 };
 
 const BASE_CLASSES =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-medium font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f] cursor-pointer select-none min-h-[44px]';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6FF2E] cursor-pointer select-none min-h-[44px]';
 
 export function Button({
   variant = 'primary',

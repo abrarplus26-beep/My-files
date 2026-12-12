@@ -145,7 +145,7 @@ export function Navbar({
                 handleBookClick();
               }}
             >
-              Book a Call
+              Book a Meeting
             </Button>
           </div>
 
@@ -206,7 +206,7 @@ export function Navbar({
                   handleBookClick();
                 }}
               >
-                Book a Call
+                Book a Meeting
               </Button>
             </div>
           </div>

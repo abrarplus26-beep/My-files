@@ -130,7 +130,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
 export const FOOTER_DATA = {
   tagline: 'Designing clear digital experiences and booking-ready systems.',
   socials: [
-    { label: 'Email Abrar', href: 'mailto:abrarplus26@gmail.com', key: 'email' as const },
+    { label: 'Email Abrar', href: 'mailto:info@abrar1.site', key: 'email' as const },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/abrar-shahariar-95b956445/',

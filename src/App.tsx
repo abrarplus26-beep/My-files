@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { BookMeetingPage } from './components/pages/BookMeetingPage';
+import { ContactSection } from './components/sections/ContactSection';
 import { FaqSection } from './components/sections/FaqSection';
 import { FinalCtaSection } from './components/sections/FinalCtaSection';
 import { HeroSection } from './components/sections/HeroSection';
@@ -11,6 +12,7 @@ import { ServicesSection } from './components/sections/ServicesSection';
 import { TalkToMeSection } from './components/sections/TalkToMeSection';
 import { BackgroundBlobs } from './components/ui/BackgroundBlobs';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { ThemeChoiceModal } from './components/ui/ThemeChoiceModal';
 import { testFirestoreConnection } from './config/firebase';
 
 const AdminPanel = lazy(() =>
@@ -34,7 +36,7 @@ export type ThemeMode = 'dark' | 'light';
 
 const THEME_STORAGE_KEY = 'abrar-theme';
 
-function getInitialTheme(): ThemeMode {
+function getSavedTheme(): ThemeMode | null {
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') {
@@ -43,7 +45,11 @@ function getInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage restrictions
   }
-  return 'dark';
+  return null;
+}
+
+function getInitialTheme(): ThemeMode {
+  return getSavedTheme() ?? 'dark';
 }
 
 function resolveRouteFromPath(pathname: string): AppRoute {
@@ -59,6 +65,9 @@ export default function App() {
     resolveRouteFromPath(window.location.pathname),
   );
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [showThemeModal, setShowThemeModal] = useState<boolean>(
+    () => getSavedTheme() === null,
+  );
   const [connectionOffline, setConnectionOffline] = useState<boolean>(false);
 
   useEffect(() => {
@@ -68,15 +77,20 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
+  }, [theme]);
+
+  const persistThemeChoice = (nextTheme: ThemeMode) => {
+    setTheme(nextTheme);
+    setShowThemeModal(false);
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
       // Ignore storage restrictions
     }
-  }, [theme]);
+  };
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    persistThemeChoice(theme === 'dark' ? 'light' : 'dark');
   };
 
   useEffect(() => {
@@ -228,6 +242,7 @@ export default function App() {
             <HowItWorksSection />
             <TalkToMeSection onOpenBook={openBook} />
             <FaqSection />
+            <ContactSection onOpenBook={openBook} />
             <FinalCtaSection onOpenBook={openBook} />
           </main>
         )}
@@ -236,6 +251,13 @@ export default function App() {
           onOpenAdmin={openAdmin}
           onOpenBook={openBook}
           onNavigate={(id) => openPublic(id)}
+        />
+
+        <ThemeChoiceModal
+          open={showThemeModal}
+          currentTheme={theme}
+          onSelectTheme={persistThemeChoice}
+          onDismiss={() => persistThemeChoice(theme)}
         />
       </div>
     </ErrorBoundary>

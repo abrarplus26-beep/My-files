@@ -116,10 +116,10 @@ export function ContactFormCard() {
         </div>
         <div>
           <h3 className="font-[family-name:var(--font-display)] text-[22px] font-bold text-[var(--text-primary)]">
-            Contact
+            Send a Message
           </h3>
           <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-            Prefer to send a quick brief first? Drop a message and I&apos;ll reply by email.
+            Share a few details about your business and I&apos;ll reply from info@abrar1.site.
           </p>
         </div>
       </div>
@@ -178,7 +178,7 @@ export function ContactFormCard() {
           {errors.form && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-[12px] border border-[#f5c2c2] bg-[#fef2f2] p-3 text-[13px] text-[var(--danger-muted)]"
+              className="flex items-start gap-2 rounded-[12px] border border-red-500/35 bg-red-50 dark:bg-[#2A1519]/90 p-3 text-[13px] text-[var(--danger-muted)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{errors.form}</span>
@@ -205,7 +205,7 @@ export function ContactFormCard() {
               placeholder="Your full name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
-              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#6A00F4] dark:focus:border-[#B6FF2E] focus:ring-2 focus:ring-[#6A00F4]/15 dark:focus:ring-[#B6FF2E]/20 focus:outline-none"
             />
             {errors.name && (
               <p
@@ -235,10 +235,10 @@ export function ContactFormCard() {
                   setEmail(e.target.value);
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                 }}
-                placeholder="you@company.com"
+                placeholder="you@salonname.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#6A00F4] dark:focus:border-[#B6FF2E] focus:ring-2 focus:ring-[#6A00F4]/15 dark:focus:ring-[#B6FF2E]/20 focus:outline-none"
               />
               {errors.email && (
                 <p
@@ -263,8 +263,8 @@ export function ContactFormCard() {
                 maxLength={VALIDATION_LIMITS.phoneMax}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+44 7700 900077"
-                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+                placeholder="(555) 019-2834"
+                className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#6A00F4] dark:focus:border-[#B6FF2E] focus:ring-2 focus:ring-[#6A00F4]/15 dark:focus:ring-[#B6FF2E]/20 focus:outline-none"
               />
             </div>
           </div>
@@ -274,19 +274,27 @@ export function ContactFormCard() {
               htmlFor="contact-service"
               className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
-              Service
+              What do you need help with?
             </label>
             <select
               id="contact-service"
               value={service}
               onChange={(e) => setService(e.target.value as ServiceCategory)}
-              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+              className="mt-1.5 w-full rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#6A00F4] dark:focus:border-[#B6FF2E] focus:ring-2 focus:ring-[#6A00F4]/15 dark:focus:ring-[#B6FF2E]/20 focus:outline-none"
             >
-              {SERVICE_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
+              {SERVICE_OPTIONS.map((option) => {
+                const labelMap: Record<ServiceCategory, string> = {
+                  'Web Design': 'Online Booking System',
+                  'AI Automation': 'AI Voice Agents & Instagram DM Automation',
+                  'Lead Generation': 'Full Salon & Med Spa Booking Setup',
+                  Other: 'Other Inquiry',
+                };
+                return (
+                  <option key={option} value={option}>
+                    {labelMap[option]}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -307,10 +315,10 @@ export function ContactFormCard() {
                 setMessage(e.target.value);
                 if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
               }}
-              placeholder="Tell me about your website, automation workflow, or timeline..."
+              placeholder="Tell me about your salon or med spa, your current booking setup, or questions you have..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              className="mt-1.5 w-full resize-y rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#1d1d1f] focus:ring-2 focus:ring-black/10 focus:outline-none"
+              className="mt-1.5 w-full resize-y rounded-[12px] border border-[var(--border)] bg-[var(--white)]/90 px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#6A00F4] dark:focus:border-[#B6FF2E] focus:ring-2 focus:ring-[#6A00F4]/15 dark:focus:ring-[#B6FF2E]/20 focus:outline-none"
             />
             {errors.message && (
               <p

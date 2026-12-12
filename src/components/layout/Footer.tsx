@@ -93,7 +93,7 @@ export function Footer({
               }}
               className="text-[13px] font-semibold text-[#5B00D6] dark:text-[#B6FF2E] hover:underline transition-colors whitespace-nowrap"
             >
-              Book a Call
+              Book a Meeting
             </a>
           </nav>
 

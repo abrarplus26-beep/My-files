@@ -40,7 +40,7 @@ export const HERO_DATA = {
   headline: 'Stop losing bookings to missed calls and unanswered DMs',
   subtext:
     'I set up online booking, AI voice agents and Instagram DM automation for salons and med spas.',
-  primaryCta: 'Book a Free Call',
+  primaryCta: 'Book a Meeting',
   secondaryCta: 'See How It Works',
   flowCaption: 'Example flow · How a late inquiry turns into a booked visit',
   flowSteps: [
@@ -182,7 +182,7 @@ export const TALK_TO_ME_DATA = {
     "I'm Abrar. I work directly with busy salon and med spa owners across the US to set up online booking, AI voice call handling, and Instagram DM replies that fit how you already run your shop.",
   promptLine:
     "Tell me how clients book with you now, and I'll show you where bookings may be slipping away.",
-  ctaLabel: 'Book a Call',
+  ctaLabel: 'Book a Meeting',
 };
 
 export const FAQ_DATA = {
@@ -216,9 +216,19 @@ export const FAQ_DATA = {
   ] satisfies FaqItem[],
 };
 
+export const CONTACT_SECTION_DATA = {
+  heading: 'Get in touch',
+  subheading:
+    'Send a message with details about your salon or med spa, or email directly at info@abrar1.site.',
+  bookPromptTitle: 'Prefer to talk live?',
+  bookPromptText:
+    'Pick a time on my calendar to walk through your current booking flow.',
+  bookCtaLabel: 'Book a Meeting',
+};
+
 export const FINAL_CTA_DATA = {
   heading: 'Ready to catch the bookings you have been missing?',
   subtext:
-    'Pick a time on my calendar for a short call. No pressure, just a clear look at your booking flow.',
-  ctaLabel: 'Book a Call',
+    'Pick a time on my calendar for a short meeting. No pressure, just a clear look at your booking flow.',
+  ctaLabel: 'Book a Meeting',
 };

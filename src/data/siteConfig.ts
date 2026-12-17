@@ -26,9 +26,9 @@ export const CONTACT_LINKS = {
   socials: [
     { label: 'Email Abrar', href: 'mailto:info@abrar1.site', key: 'email' as const },
     {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/abrar-shahariar-95b956445/',
-      key: 'linkedin' as const,
+      label: 'X',
+      href: 'https://x.com/abrarshl6',
+      key: 'x' as const,
     },
     {
       label: 'Instagram',

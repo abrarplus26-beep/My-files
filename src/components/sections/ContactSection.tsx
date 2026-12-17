@@ -1,4 +1,4 @@
-import { Calendar, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Calendar, Instagram, Mail } from 'lucide-react';
 import { CONTACT_SECTION_DATA } from '../../data/landingData';
 import { CONTACT_LINKS, SITE_CONFIG } from '../../data/siteConfig';
 import { Button } from '../ui/Button';
@@ -12,9 +12,9 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
   const instagramLink =
     CONTACT_LINKS.socials.find((item) => item.key === 'instagram')?.href ??
     'https://www.instagram.com/abrar1.designer/';
-  const linkedinLink =
-    CONTACT_LINKS.socials.find((item) => item.key === 'linkedin')?.href ??
-    'https://www.linkedin.com/in/abrar-shahariar-95b956445/';
+  const xLink =
+    CONTACT_LINKS.socials.find((item) => item.key === 'x')?.href ??
+    'https://x.com/abrarshl6';
 
   return (
     <section
@@ -82,20 +82,27 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
                 </a>
 
                 <a
-                  href={linkedinLink}
+                  href={xLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 rounded-[16px] border border-black/10 dark:border-white/10 bg-[#F9FAFB] dark:bg-[#121313] p-4 transition-colors hover:border-[#6A00F4] dark:hover:border-[#B6FF2E]"
                 >
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFE8FF] dark:bg-[#251A40] text-[#5B00D6] dark:text-[#B6FF2E]">
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-3.5 w-3.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
                   </span>
                   <div className="min-w-0">
                     <span className="block text-[12px] text-[#52525B] dark:text-[#B4B4BD]">
-                      LinkedIn
+                      X
                     </span>
                     <span className="block truncate font-[family-name:var(--font-display)] text-[15px] font-semibold text-[#121313] dark:text-[#F4F4F5]">
-                      Abrar Shahariar
+                      @abrarshl6
                     </span>
                   </div>
                 </a>

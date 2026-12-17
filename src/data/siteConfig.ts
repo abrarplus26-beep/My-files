@@ -16,6 +16,7 @@ export const SITE_CONFIG = {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'how-it-works', label: 'How It Works', href: '#how-it-works' },
+  { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
   { id: 'faq', label: 'FAQ', href: '#faq' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];

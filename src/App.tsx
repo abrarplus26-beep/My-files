@@ -10,6 +10,7 @@ import { HowItWorksSection } from './components/sections/HowItWorksSection';
 import { ProblemSection } from './components/sections/ProblemSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { TalkToMeSection } from './components/sections/TalkToMeSection';
+import { WorkSection } from './components/sections/WorkSection';
 import { BackgroundBlobs } from './components/ui/BackgroundBlobs';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { ThemeChoiceModal } from './components/ui/ThemeChoiceModal';
@@ -26,6 +27,7 @@ const SECTION_IDS = [
   'problem',
   'services',
   'how-it-works',
+  'portfolio',
   'talk-to-me',
   'faq',
   'contact',
@@ -240,6 +242,7 @@ export default function App() {
             <ProblemSection />
             <ServicesSection />
             <HowItWorksSection />
+            <WorkSection onOpenBook={openBook} />
             <TalkToMeSection onOpenBook={openBook} />
             <FaqSection />
             <ContactSection onOpenBook={openBook} />

@@ -23,19 +23,19 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Primary: Stark high-contrast monochrome button
+  // Primary: Operator.X signature Blaze Orange (#FC5102) action button
   primary:
-    'bg-[#0A0A0A] dark:bg-[#F5F5F5] text-[#FAFAFA] dark:text-[#0A0A0A] font-semibold border border-[#0A0A0A] dark:border-[#F5F5F5] hover:bg-[#26262A] dark:hover:bg-[#E2E2E5]',
-  // Secondary: Clean muted tonal surface
+    'bg-[#FC5102] text-[#FFFFFF] font-semibold border border-[#FC5102] hover:bg-[#C23D00] hover:border-[#C23D00]',
+  // Secondary: Clean high-contrast neutral surface
   secondary:
-    'bg-[#EFEFF2] dark:bg-[#1C1C20] text-[#0A0A0A] dark:text-[#F5F5F5] font-medium border border-black/15 dark:border-white/15 hover:bg-[#E4E4E8] dark:hover:bg-[#27272C]',
-  // Outline: Minimal hairline border button
+    'bg-[#F5F5F5] dark:bg-[#191715] text-[#0D0D0D] dark:text-[#FFFFFF] font-medium border border-black/15 dark:border-white/20 hover:bg-[#EAEAEA] dark:hover:bg-[#262320]',
+  // Outline: Minimal sharp hairline border button
   outline:
-    'bg-transparent text-[#0A0A0A] dark:text-[#F5F5F5] font-medium border border-black/25 dark:border-white/25 hover:border-[#0A0A0A] dark:hover:border-[#F5F5F5] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]',
+    'bg-transparent text-[#0D0D0D] dark:text-[#FFFFFF] font-medium border border-black/25 dark:border-white/25 hover:border-[#FC5102] dark:hover:border-[#FC5102] hover:text-[#FC5102] dark:hover:text-[#FC5102]',
 };
 
 const BASE_CLASSES =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-[4px] px-5 py-2.5 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] cursor-pointer select-none min-h-[44px]';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-[4px] px-5 py-2.5 text-[14px] font-[family-name:var(--font-display)] tracking-[0.01em] transition-all duration-150 ease-[var(--ease-calm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FC5102] cursor-pointer select-none min-h-[44px]';
 
 export function Button({
   variant = 'primary',

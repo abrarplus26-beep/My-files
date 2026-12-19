@@ -20,104 +20,107 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-section-heading"
-      className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-10"
+      className="section-pad scroll-mt-24 border-b border-black/[0.12] bg-[#FFFFFF] text-[#0D0D0D] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1320px]">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
+              Contact
+            </p>
             <h2
               id="contact-section-heading"
-              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.08]"
-              style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)' }}
+              className="mt-2 font-[family-name:var(--font-display)] font-semibold tracking-[-0.035em] text-[#0D0D0D] leading-[1.04]"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
               {CONTACT_SECTION_DATA.heading}
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[16px]">
+            <p className="text-[15px] leading-[1.65] text-[#52525B] sm:text-[16px]">
               {CONTACT_SECTION_DATA.subheading}
             </p>
           </div>
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          {/* Left Column: Minimal Direct Channels + Book a Meeting Callout */}
+          {/* Left Column: Direct Channels + Book a Meeting Dark Contrast Card */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
-            <div className="border-t border-black/[0.14] dark:border-white/[0.14] divide-y divide-black/[0.14] dark:divide-white/[0.14]">
+            <div className="border-t border-black/[0.12] divide-y divide-black/[0.12]">
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="group flex items-center justify-between gap-4 py-5 transition-opacity hover:opacity-75"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-[#FC5102]"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <Mail className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#FC5102]" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#59595E] dark:text-[#9C9CA3]">
+                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#52525B]">
                       Email
                     </span>
-                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0A0A0A] dark:text-[#F5F5F5]">
+                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0D0D0D] group-hover:text-[#FC5102] transition-colors">
                       {SITE_CONFIG.contactEmail}
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FC5102]" aria-hidden="true" />
               </a>
 
               <a
                 href={instagramLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-opacity hover:opacity-75"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-[#FC5102]"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <Instagram className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3]" aria-hidden="true" />
+                  <Instagram className="h-4 w-4 shrink-0 text-[#FC5102]" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#59595E] dark:text-[#9C9CA3]">
+                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#52525B]">
                       Instagram
                     </span>
-                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0A0A0A] dark:text-[#F5F5F5]">
+                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0D0D0D] group-hover:text-[#FC5102] transition-colors">
                       @abrar1.designer
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FC5102]" aria-hidden="true" />
               </a>
 
               <a
                 href={xLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-opacity hover:opacity-75"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:text-[#FC5102]"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="h-3.5 w-3.5 shrink-0 text-[#59595E] dark:text-[#9C9CA3]"
+                    className="h-3.5 w-3.5 shrink-0 text-[#FC5102]"
                     aria-hidden="true"
                   >
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                   <div className="min-w-0">
-                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#59595E] dark:text-[#9C9CA3]">
+                    <span className="block font-[family-name:var(--font-mono)] text-[11px] text-[#52525B]">
                       X
                     </span>
-                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0A0A0A] dark:text-[#F5F5F5]">
+                    <span className="block truncate font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#0D0D0D] group-hover:text-[#FC5102] transition-colors">
                       @abrarshl6
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#52525B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FC5102]" aria-hidden="true" />
               </a>
             </div>
 
             {/* Live Calendar Callout */}
-            <div className="flex flex-1 flex-col justify-between border border-black/[0.14] dark:border-white/[0.14] bg-white dark:bg-[#111113] p-6 sm:p-7">
+            <div className="flex flex-1 flex-col justify-between rounded-[4px] bg-[#0D0D0D] p-6 sm:p-7 text-[#FFFFFF]">
               <div>
-                <Calendar className="h-5 w-5 text-[#0A0A0A] dark:text-[#F5F5F5]" aria-hidden="true" />
-                <h3 className="mt-4 font-[family-name:var(--font-display)] text-[22px] font-bold tracking-[-0.02em] text-[#0A0A0A] dark:text-[#F5F5F5]">
+                <Calendar className="h-5 w-5 text-[#FC5102]" aria-hidden="true" />
+                <h3 className="mt-4 font-[family-name:var(--font-display)] text-[22px] font-semibold tracking-[-0.02em] text-[#FFFFFF]">
                   {CONTACT_SECTION_DATA.bookPromptTitle}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#59595E] dark:text-[#9C9CA3]">
+                <p className="mt-2 text-[14px] leading-[1.6] text-white/70">
                   {CONTACT_SECTION_DATA.bookPromptText}
                 </p>
               </div>

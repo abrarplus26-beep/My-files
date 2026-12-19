@@ -206,7 +206,7 @@ export default function App() {
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[4px] focus:bg-[#0A0A0A] dark:focus:bg-[#F5F5F5] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#FAFAFA] dark:focus:text-[#0A0A0A]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[4px] focus:bg-[#FC5102] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#FFFFFF]"
         >
           Skip to content
         </a>

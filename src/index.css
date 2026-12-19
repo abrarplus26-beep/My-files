@@ -7,7 +7,7 @@
     font-family: var(--font-body);
     color: var(--text-primary);
     background-color: var(--bg-base);
-    scroll-padding-top: 88px;
+    scroll-padding-top: 84px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -27,7 +27,6 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    color: var(--text-primary);
     text-wrap: balance;
   }
 
@@ -38,7 +37,7 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL MONOCHROME SURFACES
+   OPERATOR.X SHARP ARCHITECTURAL SURFACES (4px corners)
    ========================================================================== */
 
 .glass-surface {
@@ -71,11 +70,10 @@
 
 .glass-interactive:hover {
   transform: translateY(-2px);
-  border-color: var(--text-primary);
+  border-color: var(--accent-orange);
   box-shadow: var(--glass-shadow-hover);
 }
 
-/* Section spacing helper matching generous editorial rhythm */
 .section-pad {
   padding-top: var(--space-5);
   padding-bottom: var(--space-5);
@@ -86,21 +84,6 @@
     padding-top: var(--space-6);
     padding-bottom: var(--space-6);
   }
-}
-
-/* Subtle architectural grid backdrop */
-.editorial-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.dark .editorial-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 72px 72px;
 }
 
 /* ==========================================================================

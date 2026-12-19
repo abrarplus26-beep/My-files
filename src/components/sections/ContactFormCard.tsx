@@ -111,11 +111,11 @@ export function ContactFormCard() {
   return (
     <GlassCard className="p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--light-blue)] text-[var(--navy)]">
+        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-[#FC5102]/12 text-[#FC5102]">
           <Mail className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="font-[family-name:var(--font-display)] text-[22px] font-bold text-[var(--text-primary)]">
+          <h3 className="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[var(--text-primary)]">
             Send a Message
           </h3>
           <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
@@ -127,9 +127,9 @@ export function ContactFormCard() {
       {!firebaseReady && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] p-3.5 text-[13px] text-[var(--navy)]"
+          className="mt-5 flex items-start gap-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--pale-blue)] p-3.5 text-[13px] text-[var(--text-primary)]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FC5102]" aria-hidden="true" />
           <span>
             Firebase configuration is missing. Contact submissions require active Firestore settings.
           </span>
@@ -139,12 +139,12 @@ export function ContactFormCard() {
       {isSubmitted ? (
         <div
           role="status"
-          className="mt-6 rounded-[16px] border border-[var(--border)] bg-[var(--pale-blue)] p-6 text-center animate-reveal-up"
+          className="mt-6 rounded-[4px] border border-[var(--border)] bg-[var(--pale-blue)] p-6 text-center animate-reveal-up"
         >
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--light-blue)] text-[var(--navy)]">
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#FC5102]/12 text-[#FC5102]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h4 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-bold text-[var(--navy)]">
+          <h4 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-semibold text-[var(--text-primary)]">
             Message Sent
           </h4>
           <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
@@ -178,7 +178,7 @@ export function ContactFormCard() {
           {errors.form && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-[12px] border border-red-500/35 bg-red-50 dark:bg-[#2A1519]/90 p-3 text-[13px] text-[var(--danger-muted)]"
+              className="flex items-start gap-2 rounded-[4px] border border-red-500/35 bg-red-50 dark:bg-[#2A1519]/90 p-3 text-[13px] text-[var(--danger-muted)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{errors.form}</span>
@@ -190,7 +190,7 @@ export function ContactFormCard() {
               htmlFor="contact-name"
               className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
-              Name <span className="text-[var(--navy)]">*</span>
+              Name <span className="text-[#FC5102]">*</span>
             </label>
             <input
               id="contact-name"
@@ -205,7 +205,7 @@ export function ContactFormCard() {
               placeholder="Your full name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
-              className="mt-1.5 w-full rounded-[6px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0A0A0A] dark:focus:border-[#F5F5F5] focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:outline-none"
+              className="mt-1.5 w-full rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
             />
             {errors.name && (
               <p
@@ -223,7 +223,7 @@ export function ContactFormCard() {
                 htmlFor="contact-email"
                 className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
               >
-                Email <span className="text-[var(--navy)]">*</span>
+                Email <span className="text-[#FC5102]">*</span>
               </label>
               <input
                 id="contact-email"
@@ -238,7 +238,7 @@ export function ContactFormCard() {
                 placeholder="you@salonname.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className="mt-1.5 w-full rounded-[6px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0A0A0A] dark:focus:border-[#F5F5F5] focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:outline-none"
+                className="mt-1.5 w-full rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
               />
               {errors.email && (
                 <p
@@ -264,7 +264,7 @@ export function ContactFormCard() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="(555) 019-2834"
-                className="mt-1.5 w-full rounded-[6px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0A0A0A] dark:focus:border-[#F5F5F5] focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:outline-none"
+                className="mt-1.5 w-full rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
               />
             </div>
           </div>
@@ -280,7 +280,7 @@ export function ContactFormCard() {
               id="contact-service"
               value={service}
               onChange={(e) => setService(e.target.value as ServiceCategory)}
-              className="mt-1.5 w-full rounded-[6px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#0A0A0A] dark:focus:border-[#F5F5F5] focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:outline-none"
+              className="mt-1.5 w-full rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
             >
               {SERVICE_OPTIONS.map((option) => {
                 const labelMap: Record<ServiceCategory, string> = {
@@ -303,7 +303,7 @@ export function ContactFormCard() {
               htmlFor="contact-message"
               className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
             >
-              Message <span className="text-[var(--navy)]">*</span>
+              Message <span className="text-[#FC5102]">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -318,7 +318,7 @@ export function ContactFormCard() {
               placeholder="Tell me about your salon or med spa, your current booking setup, or questions you have..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              className="mt-1.5 w-full resize-y rounded-[6px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0A0A0A] dark:focus:border-[#F5F5F5] focus:ring-2 focus:ring-black/10 dark:focus:ring-white/15 focus:outline-none"
+              className="mt-1.5 w-full resize-y rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
             />
             {errors.message && (
               <p

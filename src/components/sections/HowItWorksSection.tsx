@@ -5,27 +5,30 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="section-pad scroll-mt-24 border-b border-black/[0.12] dark:border-white/[0.12] px-4 sm:px-6 lg:px-10"
+      className="section-pad scroll-mt-24 border-b border-white/[0.12] bg-[#000000] text-[#FFFFFF] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1320px]">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
+              Process
+            </p>
             <h2
               id="how-it-works-heading"
-              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.08]"
-              style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)' }}
+              className="mt-2 font-[family-name:var(--font-display)] font-semibold tracking-[-0.035em] text-[#FFFFFF] leading-[1.04]"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
             >
               {HOW_IT_WORKS_DATA.heading}
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[16px]">
+            <p className="text-[15px] leading-[1.65] text-white/65 sm:text-[16px]">
               {HOW_IT_WORKS_DATA.subheading}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 border border-black/[0.14] dark:border-white/[0.14] divide-y divide-black/[0.12] dark:divide-white/[0.12] sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 lg:divide-x">
+        <div className="mt-12 grid grid-cols-1 rounded-[4px] border border-white/[0.14] divide-y divide-white/[0.14] sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 lg:divide-x overflow-hidden">
           {HOW_IT_WORKS_DATA.steps.map((step, idx) => {
             const isFinalStep = idx === HOW_IT_WORKS_DATA.steps.length - 1;
             return (
@@ -33,34 +36,24 @@ export function HowItWorksSection() {
                 key={step.id}
                 className={`flex flex-col justify-between p-7 sm:p-8 ${
                   isFinalStep
-                    ? 'bg-[#0A0A0A] text-[#FAFAFA] dark:bg-[#F5F5F5] dark:text-[#0A0A0A]'
-                    : 'bg-white dark:bg-[#111113] text-[#0A0A0A] dark:text-[#F5F5F5]'
+                    ? 'bg-[#FC5102] text-[#FFFFFF]'
+                    : 'bg-[#0D0D0D] text-[#FFFFFF]'
                 }`}
               >
                 <div>
                   <span
-                    className={`font-[family-name:var(--font-mono)] text-[12px] font-medium tabular-nums ${
-                      isFinalStep
-                        ? 'text-[#FAFAFA]/65 dark:text-[#0A0A0A]/65'
-                        : 'text-[#59595E] dark:text-[#9C9CA3]'
+                    className={`font-[family-name:var(--font-mono)] text-[12px] font-semibold tabular-nums ${
+                      isFinalStep ? 'text-white/90' : 'text-[#FC5102]'
                     }`}
                   >
-                    {step.stepNumber}
+                    ({step.stepNumber})
                   </span>
-                  <h3
-                    className={`mt-10 font-[family-name:var(--font-display)] text-[26px] font-bold tracking-[-0.025em] ${
-                      isFinalStep
-                        ? 'text-[#FAFAFA] dark:text-[#0A0A0A]'
-                        : 'text-[#0A0A0A] dark:text-[#F5F5F5]'
-                    }`}
-                  >
+                  <h3 className="mt-10 font-[family-name:var(--font-display)] text-[26px] font-semibold tracking-[-0.025em] text-[#FFFFFF]">
                     {step.title}
                   </h3>
                   <p
                     className={`mt-3 text-[14px] leading-[1.65] ${
-                      isFinalStep
-                        ? 'text-[#FAFAFA]/85 dark:text-[#0A0A0A]/80'
-                        : 'text-[#59595E] dark:text-[#9C9CA3]'
+                      isFinalStep ? 'text-white/95' : 'text-white/65'
                     }`}
                   >
                     {step.description}

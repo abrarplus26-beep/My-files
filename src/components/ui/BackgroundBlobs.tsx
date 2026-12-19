@@ -1,13 +1,11 @@
 /**
- * Minimal architectural canvas backdrop matching the Operator.X editorial aesthetic.
+ * Clean solid canvas backdrop matching Operator.X pure black (#000) and white (#FFF) bases.
  */
 export function BackgroundBlobs() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FAFAFA] dark:bg-[#0A0A0A] transition-colors duration-200"
-    >
-      <div className="editorial-grid-bg h-full w-full opacity-70" />
-    </div>
+      className="pointer-events-none fixed inset-0 -z-10 bg-[#FFFFFF] dark:bg-[#000000] transition-colors duration-200"
+    />
   );
 }

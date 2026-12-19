@@ -9,24 +9,27 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="section-pad scroll-mt-24 border-b border-black/[0.12] dark:border-white/[0.12] px-4 sm:px-6 lg:px-10"
+      className="section-pad scroll-mt-24 border-b border-white/[0.12] bg-[#000000] text-[#FFFFFF] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1320px]">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
+              FAQ
+            </p>
             <h2
               id="faq-heading"
-              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.08]"
-              style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)' }}
+              className="mt-2 font-[family-name:var(--font-display)] font-semibold tracking-[-0.035em] text-[#FFFFFF] leading-[1.04]"
+              style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)' }}
             >
               {FAQ_DATA.heading}
             </h2>
-            <p className="mt-3 text-[15px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[16px]">
+            <p className="mt-3 text-[15px] leading-[1.65] text-white/65 sm:text-[16px]">
               {FAQ_DATA.subheading}
             </p>
           </div>
 
-          <div className="lg:col-span-8 border-t border-black/[0.14] dark:border-white/[0.14] divide-y divide-black/[0.14] dark:divide-white/[0.14]">
+          <div className="lg:col-span-8 border-t border-white/[0.14] divide-y divide-white/[0.14]">
             {FAQ_DATA.items.map((item, idx) => {
               const isOpen = openId === item.id;
               return (
@@ -36,25 +39,25 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={`${item.id}-panel`}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="flex w-full min-h-[68px] items-center justify-between gap-6 py-5 text-left cursor-pointer transition-opacity hover:opacity-80"
+                    className="flex w-full min-h-[68px] items-center justify-between gap-6 py-5 text-left cursor-pointer transition-opacity hover:opacity-85"
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="hidden sm:inline font-[family-name:var(--font-mono)] text-[11px] font-medium tabular-nums text-[#59595E] dark:text-[#9C9CA3]">
-                        {String(idx + 1).padStart(2, '0')}
+                      <span className="hidden sm:inline font-[family-name:var(--font-mono)] text-[11px] font-semibold tabular-nums text-[#FC5102]">
+                        ({String(idx + 1).padStart(2, '0')})
                       </span>
-                      <span className="font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.01em] text-[#0A0A0A] dark:text-[#F5F5F5] sm:text-[19px]">
+                      <span className="font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.01em] text-[#FFFFFF] sm:text-[19px]">
                         {item.question}
                       </span>
                     </div>
                     {isOpen ? (
                       <Minus
                         aria-hidden="true"
-                        className="h-4 w-4 shrink-0 text-[#0A0A0A] dark:text-[#F5F5F5]"
+                        className="h-4 w-4 shrink-0 text-[#FC5102]"
                       />
                     ) : (
                       <Plus
                         aria-hidden="true"
-                        className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3]"
+                        className="h-4 w-4 shrink-0 text-white/65"
                       />
                     )}
                   </button>
@@ -62,7 +65,7 @@ export function FaqSection() {
                   {isOpen && (
                     <div
                       id={`${item.id}-panel`}
-                      className="pb-6 sm:pl-9 max-w-[66ch] text-[14px] leading-[1.7] text-[#59595E] dark:text-[#9C9CA3] sm:text-[15px]"
+                      className="pb-6 sm:pl-11 max-w-[66ch] text-[14px] leading-[1.7] text-white/70 sm:text-[15px]"
                     >
                       {item.answer}
                     </div>

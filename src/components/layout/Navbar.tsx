@@ -57,8 +57,8 @@ export function Navbar({
   const isDark = theme === 'dark';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-black/[0.12] dark:border-white/[0.12] bg-[#FAFAFA]/92 dark:bg-[#0A0A0A]/92 backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-40 w-full border-b border-black/[0.12] dark:border-white/[0.12] bg-[#FFFFFF]/95 dark:bg-[#000000]/95 backdrop-blur-md transition-colors duration-200">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-10">
         {/* Zone 1: Circular Profile Picture + Wordmark */}
         <a
           href="/#home"
@@ -66,12 +66,12 @@ export function Navbar({
             e.preventDefault();
             handleAnchorClick('#home');
           }}
-          className="group inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[0.06em] text-[#0A0A0A] dark:text-[#F5F5F5] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+          className="group inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[0.06em] text-[#0D0D0D] dark:text-[#FFFFFF] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
         >
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/15 dark:border-white/20 bg-[#EAEAEF] dark:bg-[#1C1C20]">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/15 dark:border-white/25 bg-[#F5F5F5] dark:bg-[#191715]">
             {avatarError ? (
               <User
-                className="h-4 w-4 text-[#0A0A0A] dark:text-[#F5F5F5]"
+                className="h-4 w-4 text-[#0D0D0D] dark:text-[#FFFFFF]"
                 aria-hidden="true"
               />
             ) : (
@@ -89,10 +89,10 @@ export function Navbar({
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 
-        {/* Zone 2: Minimal Editorial Nav Links */}
+        {/* Zone 2: Minimal Operator.X Editorial Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = !isBookPage && activeSection === item.id;
@@ -107,8 +107,8 @@ export function Navbar({
                 aria-current={isActive ? 'page' : undefined}
                 className={`py-1 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 border-b ${
                   isActive
-                    ? 'border-[#0A0A0A] dark:border-[#F5F5F5] text-[#0A0A0A] dark:text-[#F5F5F5]'
-                    : 'border-transparent text-[#59595E] dark:text-[#9C9CA3] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
+                    ? 'border-[#FC5102] text-[#0D0D0D] dark:text-[#FFFFFF]'
+                    : 'border-transparent text-[#52525B] dark:text-white/65 hover:text-[#FC5102] dark:hover:text-[#FC5102]'
                 }`}
               >
                 {item.label}
@@ -117,7 +117,7 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Theme Toggle + Action + Mobile Toggle */}
+        {/* Zone 3: Theme Toggle + Blaze Orange CTA + Mobile Menu */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
@@ -125,7 +125,7 @@ export function Navbar({
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-pressed={!isDark}
             title={isDark ? 'Light mode' : 'Dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 bg-transparent text-[#0A0A0A] dark:text-[#F5F5F5] hover:border-[#0A0A0A] dark:hover:border-[#F5F5F5] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 bg-transparent text-[#0D0D0D] dark:text-[#FFFFFF] hover:border-[#FC5102] hover:text-[#FC5102] transition-colors cursor-pointer shrink-0"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function Navbar({
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 text-[#0A0A0A] dark:text-[#F5F5F5] hover:bg-black/5 dark:hover:bg-white/10 md:hidden cursor-pointer shrink-0"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 text-[#0D0D0D] dark:text-[#FFFFFF] hover:border-[#FC5102] md:hidden cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -170,9 +170,9 @@ export function Navbar({
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-black/[0.12] dark:border-white/[0.12] bg-[#FAFAFA] dark:bg-[#0A0A0A] px-4 py-4 md:hidden animate-reveal-up"
+          className="border-t border-black/[0.12] dark:border-white/[0.12] bg-[#FFFFFF] dark:bg-[#000000] px-4 py-4 md:hidden animate-reveal-up"
         >
-          <div className="mx-auto flex max-w-[1280px] flex-col">
+          <div className="mx-auto flex max-w-[1320px] flex-col">
             {NAV_ITEMS.map((item) => {
               const isActive = !isBookPage && activeSection === item.id;
               return (
@@ -186,13 +186,13 @@ export function Navbar({
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-[46px] items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] px-2 text-[15px] font-medium ${
                     isActive
-                      ? 'text-[#0A0A0A] dark:text-[#F5F5F5]'
-                      : 'text-[#59595E] dark:text-[#9C9CA3]'
+                      ? 'text-[#FC5102]'
+                      : 'text-[#0D0D0D] dark:text-white/80'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="font-mono text-[11px] text-[#0A0A0A] dark:text-[#F5F5F5]">
+                    <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#FC5102]">
                       Current
                     </span>
                   )}

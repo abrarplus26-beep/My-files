@@ -782,11 +782,11 @@ export function BookingCalendarCard() {
                               }}
                               className={`relative flex h-10 w-full items-center justify-center rounded-[10px] text-[13px] font-medium tabular-nums transition-colors ${
                                 isSelected
-                                  ? 'bg-[var(--navy)] text-[var(--white)] shadow-sm cursor-pointer'
+                                  ? 'bg-[var(--navy)] text-[var(--on-accent)] shadow-sm cursor-pointer'
                                   : isAvailable
-                                    ? 'bg-[var(--light-blue)] text-[var(--navy)] hover:bg-black/10 cursor-pointer'
+                                    ? 'bg-[var(--light-blue)] text-[var(--navy)] hover:bg-black/10 dark:hover:bg-white/15 cursor-pointer'
                                     : 'text-[var(--text-secondary)]/45 cursor-not-allowed'
-                              } ${cell.isToday && !isSelected ? 'ring-1 ring-black/35' : ''}`}
+                              } ${cell.isToday && !isSelected ? 'ring-1 ring-black/35 dark:ring-white/35' : ''}`}
                             >
                               {cell.dayNum}
                             </button>

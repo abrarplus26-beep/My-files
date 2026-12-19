@@ -3,12 +3,12 @@ import { SERVICES_DATA, type ServiceOffering } from '../../data/landingData';
 
 function ServiceIcon({ icon }: { icon: ServiceOffering['icon'] }) {
   if (icon === 'booking') {
-    return <CalendarCheck2 className="h-5 w-5" aria-hidden="true" />;
+    return <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />;
   }
   if (icon === 'voice') {
-    return <PhoneCall className="h-5 w-5" aria-hidden="true" />;
+    return <PhoneCall className="h-4 w-4" aria-hidden="true" />;
   }
-  return <Instagram className="h-5 w-5" aria-hidden="true" />;
+  return <Instagram className="h-4 w-4" aria-hidden="true" />;
 }
 
 export function ServicesSection() {
@@ -16,68 +16,76 @@ export function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-8"
+      className="section-pad scroll-mt-24 border-b border-black/[0.12] dark:border-white/[0.12] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[1200px]">
-        <div className="max-w-2xl">
-          <h2
-            id="services-heading"
-            className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#121313] dark:text-[#F4F4F5]"
-            style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)' }}
-          >
-            {SERVICES_DATA.heading}
-          </h2>
-          <p className="mt-3 text-[15px] leading-[1.65] text-[#52525B] dark:text-[#B4B4BD] sm:text-[17px]">
-            {SERVICES_DATA.subheading}
-          </p>
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2
+              id="services-heading"
+              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.08]"
+              style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)' }}
+            >
+              {SERVICES_DATA.heading}
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[15px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[16px]">
+              {SERVICES_DATA.subheading}
+            </p>
+          </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Full-width Editorial Index Rows */}
+        <div className="mt-12 border-t border-black/[0.14] dark:border-white/[0.14] divide-y divide-black/[0.14] dark:divide-white/[0.14]">
           {SERVICES_DATA.items.map((service) => (
             <article
               key={service.id}
               id={service.id}
-              className="flex flex-col justify-between rounded-[24px] border border-black/[0.09] dark:border-white/10 bg-white dark:bg-[#18191E] p-6 sm:p-7"
+              className="grid grid-cols-1 gap-6 py-9 lg:grid-cols-12 lg:gap-10 lg:py-12"
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6A00F4] text-white">
-                    <ServiceIcon icon={service.icon} />
-                  </div>
-                  <span className="font-mono text-[12px] font-semibold tabular-nums text-[#52525B] dark:text-[#B4B4BD]">
+              {/* Index & Title */}
+              <div className="lg:col-span-4 flex flex-col justify-between gap-4">
+                <div className="flex items-center gap-3 text-[#59595E] dark:text-[#9C9CA3]">
+                  <span className="font-[family-name:var(--font-mono)] text-[12px] font-medium tabular-nums">
                     {service.index}
                   </span>
+                  <span className="h-px w-6 bg-black/20 dark:bg-white/20" aria-hidden="true" />
+                  <ServiceIcon icon={service.icon} />
                 </div>
-
-                <h3 className="mt-5 font-[family-name:var(--font-display)] text-[21px] font-bold tracking-[-0.015em] text-[#121313] dark:text-[#F4F4F5]">
+                <h3 className="font-[family-name:var(--font-display)] text-[26px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0A0A0A] dark:text-[#F5F5F5] sm:text-[30px]">
                   {service.title}
                 </h3>
+              </div>
 
-                <div className="mt-4 space-y-4">
-                  <div>
-                    <p className="text-[12px] font-semibold text-[#5B00D6] dark:text-[#B6FF2E]">
-                      What it does
-                    </p>
-                    <p className="mt-1 text-[14px] leading-[1.6] text-[#121313] dark:text-[#F4F4F5]">
-                      {service.whatItDoes}
-                    </p>
-                  </div>
+              {/* What it does & What you get */}
+              <div className="lg:col-span-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
+                <div>
+                  <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.04em] text-[#59595E] dark:text-[#9C9CA3]">
+                    What it does
+                  </p>
+                  <p className="mt-1.5 text-[15px] leading-[1.65] text-[#0A0A0A] dark:text-[#F5F5F5]">
+                    {service.whatItDoes}
+                  </p>
+                </div>
 
-                  <div>
-                    <p className="text-[12px] font-semibold text-[#5B00D6] dark:text-[#B6FF2E]">
-                      What you get
-                    </p>
-                    <p className="mt-1 text-[14px] leading-[1.6] text-[#52525B] dark:text-[#B4B4BD]">
-                      {service.whatOwnerGets}
-                    </p>
-                  </div>
+                <div>
+                  <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.04em] text-[#59595E] dark:text-[#9C9CA3]">
+                    What you get
+                  </p>
+                  <p className="mt-1.5 text-[14px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[15px]">
+                    {service.whatOwnerGets}
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-6 rounded-[16px] bg-[#6A00F4] p-4 text-white">
-                <p className="text-[13px] leading-[1.55] text-white">
-                  {service.example}
-                </p>
+              {/* Minimal Example Note */}
+              <div className="lg:col-span-3 flex items-start">
+                <div className="w-full border border-black/[0.12] dark:border-white/[0.12] bg-[#F3F3F5] dark:bg-[#141417] p-5">
+                  <p className="text-[13px] leading-[1.6] text-[#0A0A0A] dark:text-[#E5E5E7]">
+                    {service.example}
+                  </p>
+                </div>
               </div>
             </article>
           ))}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { FAQ_DATA } from '../../data/landingData';
 
 export function FaqSection() {
@@ -9,65 +9,68 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-8"
+      className="section-pad scroll-mt-24 border-b border-black/[0.12] dark:border-white/[0.12] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[900px]">
-        <div className="max-w-2xl">
-          <h2
-            id="faq-heading"
-            className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#121313] dark:text-[#F4F4F5]"
-            style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)' }}
-          >
-            {FAQ_DATA.heading}
-          </h2>
-          <p className="mt-3 text-[15px] leading-[1.65] text-[#52525B] dark:text-[#B4B4BD] sm:text-[17px]">
-            {FAQ_DATA.subheading}
-          </p>
-        </div>
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2
+              id="faq-heading"
+              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.08]"
+              style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)' }}
+            >
+              {FAQ_DATA.heading}
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[16px]">
+              {FAQ_DATA.subheading}
+            </p>
+          </div>
 
-        <div className="mt-8 space-y-3">
-          {FAQ_DATA.items.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div
-                key={item.id}
-                className={`rounded-[20px] border transition-colors ${
-                  isOpen
-                    ? 'border-[#6A00F4]/50 dark:border-[#6A00F4]/70 bg-[#F5F0FF] dark:bg-[#1B1926]'
-                    : 'border-black/[0.09] dark:border-white/10 bg-white dark:bg-[#18191E] hover:border-black/20 dark:hover:border-white/20'
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`${item.id}-panel`}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer sm:px-6"
-                >
-                  <span className="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#121313] dark:text-[#F4F4F5] sm:text-[17px]">
-                    {item.question}
-                  </span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
-                      isOpen
-                        ? 'rotate-180 text-[#6A00F4] dark:text-[#B6FF2E]'
-                        : 'text-[#52525B] dark:text-[#B4B4BD]'
-                    }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div
-                    id={`${item.id}-panel`}
-                    className="border-t border-black/[0.08] dark:border-white/[0.08] px-5 pb-5 pt-4 text-[14px] leading-[1.7] text-[#3F3F46] dark:text-[#B4B4BD] sm:px-6 sm:text-[15px]"
+          <div className="lg:col-span-8 border-t border-black/[0.14] dark:border-white/[0.14] divide-y divide-black/[0.14] dark:divide-white/[0.14]">
+            {FAQ_DATA.items.map((item, idx) => {
+              const isOpen = openId === item.id;
+              return (
+                <div key={item.id}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${item.id}-panel`}
+                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                    className="flex w-full min-h-[68px] items-center justify-between gap-6 py-5 text-left cursor-pointer transition-opacity hover:opacity-80"
                   >
-                    {item.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                    <div className="flex items-baseline gap-4">
+                      <span className="hidden sm:inline font-[family-name:var(--font-mono)] text-[11px] font-medium tabular-nums text-[#59595E] dark:text-[#9C9CA3]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.01em] text-[#0A0A0A] dark:text-[#F5F5F5] sm:text-[19px]">
+                        {item.question}
+                      </span>
+                    </div>
+                    {isOpen ? (
+                      <Minus
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-[#0A0A0A] dark:text-[#F5F5F5]"
+                      />
+                    ) : (
+                      <Plus
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-[#59595E] dark:text-[#9C9CA3]"
+                      />
+                    )}
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      id={`${item.id}-panel`}
+                      className="pb-6 sm:pl-9 max-w-[66ch] text-[14px] leading-[1.7] text-[#59595E] dark:text-[#9C9CA3] sm:text-[15px]"
+                    >
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

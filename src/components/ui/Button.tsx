@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline';
 
@@ -23,19 +23,19 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Primary (10% Accent): Lime #B6FF2E fill, #121313 text
+  // Primary: Stark high-contrast monochrome button
   primary:
-    'bg-[#B6FF2E] text-[#121313] font-semibold border border-transparent hover:bg-[#C6FF57] shadow-[0_6px_22px_rgba(182,255,46,0.2)] hover:shadow-[0_10px_28px_rgba(182,255,46,0.3)]',
-  // Secondary (30% Primary): Violet #6A00F4 fill, white text
+    'bg-[#0A0A0A] dark:bg-[#F5F5F5] text-[#FAFAFA] dark:text-[#0A0A0A] font-semibold border border-[#0A0A0A] dark:border-[#F5F5F5] hover:bg-[#26262A] dark:hover:bg-[#E2E2E5]',
+  // Secondary: Clean muted tonal surface
   secondary:
-    'bg-[#6A00F4] text-white font-semibold border border-white/10 hover:bg-[#7A18FA] shadow-[0_6px_22px_rgba(106,0,244,0.28)]',
-  // Outline: light/dark neutral surface
+    'bg-[#EFEFF2] dark:bg-[#1C1C20] text-[#0A0A0A] dark:text-[#F5F5F5] font-medium border border-black/15 dark:border-white/15 hover:bg-[#E4E4E8] dark:hover:bg-[#27272C]',
+  // Outline: Minimal hairline border button
   outline:
-    'bg-white dark:bg-[#191A1F] text-[#121313] dark:text-[#F4F4F5] font-medium border border-black/20 dark:border-white/20 hover:border-black/40 dark:hover:border-white/40 hover:bg-[#F3F4F6] dark:hover:bg-[#22232B]',
+    'bg-transparent text-[#0A0A0A] dark:text-[#F5F5F5] font-medium border border-black/25 dark:border-white/25 hover:border-[#0A0A0A] dark:hover:border-[#F5F5F5] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]',
 };
 
 const BASE_CLASSES =
-  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full px-6 py-3 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] cursor-pointer select-none min-h-[44px]';
+  'group inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-[4px] px-5 py-2.5 text-[14px] font-[family-name:var(--font-display)] tracking-[-0.01em] transition-all duration-150 ease-[var(--ease-calm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] cursor-pointer select-none min-h-[44px]';
 
 export function Button({
   variant = 'primary',
@@ -50,9 +50,9 @@ export function Button({
     <>
       <span>{children}</span>
       {withArrow && (
-        <ArrowRight
+        <ArrowUpRight
           aria-hidden="true"
-          className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-calm)] group-hover:translate-x-1"
+          className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-calm)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
     </>

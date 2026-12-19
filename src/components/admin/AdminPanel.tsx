@@ -280,7 +280,7 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
                   onClick={() => selectTab(item.id)}
                   className={`flex w-full items-center justify-between rounded-[12px] px-3.5 py-2.5 text-[14px] font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#B6FF2E] text-[#121313] shadow-sm'
+                      ? 'bg-[#F5F5F5] text-[#0A0A0A] shadow-sm'
                       : 'text-white/85 hover:bg-white/12 hover:text-white'
                   }`}
                 >
@@ -292,8 +292,8 @@ export function AdminPanel({ onBackToPortfolio }: AdminPanelProps) {
                     <span
                       className={`inline-flex min-w-[22px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${
                         isActive
-                          ? 'bg-[#121313] text-[#F4F4F5]'
-                          : 'bg-[#6A00F4] text-white'
+                          ? 'bg-[#0A0A0A] text-[#F5F5F5]'
+                          : 'bg-white/20 text-white'
                       }`}
                     >
                       {item.badge}

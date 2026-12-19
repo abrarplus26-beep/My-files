@@ -69,9 +69,9 @@ export function StatusBadge({
 }) {
   // Status colors strictly use monochrome carbon/platinum tints plus muted red only for Cancelled
   const styles: Record<MessageStatus | BookingStatus, string> = {
-    New: 'bg-[var(--navy)] text-[var(--white)] border-transparent',
-    Pending: 'bg-[var(--light-blue)] text-[var(--navy)] border-black/15',
-    Confirmed: 'bg-[var(--navy)] text-[var(--white)] border-transparent',
+    New: 'bg-[var(--navy)] text-[var(--on-accent)] border-transparent',
+    Pending: 'bg-[var(--light-blue)] text-[var(--navy)] border-[var(--border)]',
+    Confirmed: 'bg-[var(--navy)] text-[var(--on-accent)] border-transparent',
     Read: 'bg-[var(--pale-blue)] text-[var(--text-primary)] border-[var(--border)]',
     Replied: 'bg-[var(--light-blue)] text-[var(--navy)] border-[var(--border)]',
     Cancelled: 'bg-red-500/15 text-[var(--danger-muted)] border-red-500/35',
@@ -178,7 +178,7 @@ export function ConfirmDialog({
             className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               destructive
                 ? 'bg-[#B91C1C] text-white hover:bg-[#991B1B]'
-                : 'bg-[var(--accent-lime)] text-[#121313] hover:bg-[var(--accent-lime-hover)]'
+                : 'bg-[var(--accent-lime)] text-[var(--on-accent)] hover:bg-[var(--accent-lime-hover)]'
             }`}
           >
             {isBusy ? 'Processing...' : confirmLabel}

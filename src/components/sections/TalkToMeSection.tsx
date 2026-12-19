@@ -11,51 +11,42 @@ export function TalkToMeSection({ onOpenBook }: TalkToMeSectionProps) {
     <section
       id="talk-to-me"
       aria-labelledby="talk-to-me-heading"
-      className="section-pad scroll-mt-24 px-4 sm:px-6 lg:px-8"
+      className="section-pad scroll-mt-24 border-b border-black/[0.12] dark:border-white/[0.12] px-4 sm:px-6 lg:px-10"
     >
-      <div className="mx-auto max-w-[1200px]">
-        <div className="grid grid-cols-1 items-center gap-8 rounded-[28px] border border-black/[0.09] dark:border-white/10 bg-white dark:bg-[#18191E] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Portrait */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="relative w-full max-w-[360px]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] opacity-25 dark:opacity-55 blur-2xl"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 45%, rgba(106, 0, 244, 0.45), transparent 72%)',
-                }}
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-black/[0.14] dark:border-white/[0.14] bg-[#F0F0F2] dark:bg-[#141416]">
+              <PortraitImage
+                className="h-full w-full"
+                imgClassName="h-full w-full"
               />
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-black/10 dark:border-white/12 bg-[#EFE8FF] dark:bg-[#251A40]">
-                <PortraitImage
-                  className="h-full w-full"
-                  imgClassName="h-full w-full"
-                />
-              </div>
             </div>
           </div>
 
-          {/* First-person copy & direct CTA */}
+          {/* First-person editorial statement */}
           <div className="lg:col-span-7 flex flex-col items-start">
+            <p className="font-[family-name:var(--font-mono)] text-[12px] tracking-[0.04em] text-[#59595E] dark:text-[#9C9CA3]">
+              About Abrar
+            </p>
             <h2
               id="talk-to-me-heading"
-              className="font-[family-name:var(--font-display)] font-bold tracking-[-0.025em] text-[#121313] dark:text-[#F4F4F5]"
-              style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)' }}
+              className="mt-3 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[1.06]"
+              style={{ fontSize: 'clamp(2rem, 3.8vw, 3.1rem)' }}
             >
               {TALK_TO_ME_DATA.heading}
             </h2>
 
-            <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.7] text-[#52525B] dark:text-[#B4B4BD] sm:text-[17px]">
+            <p className="mt-5 max-w-[56ch] text-[16px] leading-[1.7] text-[#59595E] dark:text-[#9C9CA3] sm:text-[18px]">
               {TALK_TO_ME_DATA.intro}
             </p>
 
-            <div className="mt-6 w-full rounded-[18px] bg-[#6A00F4] p-5 text-white sm:p-6">
-              <p className="font-[family-name:var(--font-display)] text-[17px] font-semibold leading-[1.5] text-white sm:text-[19px]">
-                &ldquo;{TALK_TO_ME_DATA.promptLine}&rdquo;
-              </p>
-            </div>
+            <blockquote className="mt-8 w-full border-t border-b border-black/[0.14] dark:border-white/[0.14] py-6 font-[family-name:var(--font-display)] text-[20px] font-semibold leading-[1.4] tracking-[-0.015em] text-[#0A0A0A] dark:text-[#F5F5F5] sm:text-[23px]">
+              &ldquo;{TALK_TO_ME_DATA.promptLine}&rdquo;
+            </blockquote>
 
-            <div className="mt-7 w-full sm:w-auto">
+            <div className="mt-8 w-full sm:w-auto">
               <Button
                 variant="primary"
                 withArrow

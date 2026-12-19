@@ -57,21 +57,21 @@ export function Navbar({
   const isDark = theme === 'dark';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-black/[0.08] dark:border-white/[0.08] bg-white/90 dark:bg-[#121313]/90 backdrop-blur-xl transition-colors duration-200">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Circular Avatar + Single-line Brand Wordmark */}
+    <header className="sticky top-0 z-40 w-full border-b border-black/[0.12] dark:border-white/[0.12] bg-[#FAFAFA]/92 dark:bg-[#0A0A0A]/92 backdrop-blur-md transition-colors duration-200">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-10">
+        {/* Zone 1: Circular Profile Picture + Wordmark */}
         <a
           href="/#home"
           onClick={(e) => {
             e.preventDefault();
             handleAnchorClick('#home');
           }}
-          className="group inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[0.08em] text-[#121313] dark:text-[#F4F4F5] whitespace-nowrap shrink-0 hover:text-[#6A00F4] dark:hover:text-[#B6FF2E] transition-colors"
+          className="group inline-flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[0.06em] text-[#0A0A0A] dark:text-[#F5F5F5] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
         >
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/15 dark:border-white/20 bg-[#EFE8FF] dark:bg-[#251A40] transition-colors group-hover:border-[#6A00F4] dark:group-hover:border-[#B6FF2E]">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/15 dark:border-white/20 bg-[#EAEAEF] dark:bg-[#1C1C20]">
             {avatarError ? (
               <User
-                className="h-4 w-4 text-[#121313] dark:text-[#F4F4F5]"
+                className="h-4 w-4 text-[#0A0A0A] dark:text-[#F5F5F5]"
                 aria-hidden="true"
               />
             ) : (
@@ -89,10 +89,10 @@ export function Navbar({
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 
-        {/* Zone 2: Clean single-line text links */}
+        {/* Zone 2: Minimal Editorial Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-8 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = !isBookPage && activeSection === item.id;
@@ -105,10 +105,10 @@ export function Navbar({
                   handleAnchorClick(item.href);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`py-1 text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 border-b ${
+                className={`py-1 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 border-b ${
                   isActive
-                    ? 'border-[#6A00F4] dark:border-[#B6FF2E] text-[#121313] dark:text-[#F4F4F5]'
-                    : 'border-transparent text-[#52525B] dark:text-[#B4B4BD] hover:text-[#121313] dark:hover:text-[#F4F4F5]'
+                    ? 'border-[#0A0A0A] dark:border-[#F5F5F5] text-[#0A0A0A] dark:text-[#F5F5F5]'
+                    : 'border-transparent text-[#59595E] dark:text-[#9C9CA3] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
                 }`}
               >
                 {item.label}
@@ -117,7 +117,7 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Theme Toggle + Primary Action + Mobile Menu Toggle */}
+        {/* Zone 3: Theme Toggle + Action + Mobile Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
@@ -125,7 +125,7 @@ export function Navbar({
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-pressed={!isDark}
             title={isDark ? 'Light mode' : 'Dark mode'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 dark:border-white/15 bg-[#F4F4F6] dark:bg-[#191A1F] text-[#121313] dark:text-[#F4F4F5] hover:border-[#6A00F4] dark:hover:border-[#B6FF2E] transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 bg-transparent text-[#0A0A0A] dark:text-[#F5F5F5] hover:border-[#0A0A0A] dark:hover:border-[#F5F5F5] transition-colors cursor-pointer shrink-0"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function Navbar({
               variant={isBookPage ? 'outline' : 'primary'}
               withArrow={!isBookPage}
               href="/book"
-              className="!px-4 !py-2 !min-h-[38px] !text-[13px]"
+              className="!px-4 !py-1.5 !min-h-[36px] !text-[13px]"
               onClick={(e) => {
                 e.preventDefault();
                 handleBookClick();
@@ -155,12 +155,12 @@ export function Navbar({
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#121313] dark:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/10 md:hidden cursor-pointer shrink-0"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-black/15 dark:border-white/15 text-[#0A0A0A] dark:text-[#F5F5F5] hover:bg-black/5 dark:hover:bg-white/10 md:hidden cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -170,9 +170,9 @@ export function Navbar({
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-black/[0.08] dark:border-white/[0.08] bg-white/98 dark:bg-[#121313]/98 px-4 py-4 backdrop-blur-xl md:hidden animate-reveal-up"
+          className="border-t border-black/[0.12] dark:border-white/[0.12] bg-[#FAFAFA] dark:bg-[#0A0A0A] px-4 py-4 md:hidden animate-reveal-up"
         >
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-1">
+          <div className="mx-auto flex max-w-[1280px] flex-col">
             {NAV_ITEMS.map((item) => {
               const isActive = !isBookPage && activeSection === item.id;
               return (
@@ -184,18 +184,23 @@ export function Navbar({
                     handleAnchorClick(item.href);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-[12px] px-3.5 py-2 text-[15px] font-medium ${
+                  className={`flex min-h-[46px] items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] px-2 text-[15px] font-medium ${
                     isActive
-                      ? 'bg-[#EFE8FF] dark:bg-[#251A40] text-[#121313] dark:text-[#F4F4F5]'
-                      : 'text-[#121313] dark:text-[#F4F4F5] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
+                      ? 'text-[#0A0A0A] dark:text-[#F5F5F5]'
+                      : 'text-[#59595E] dark:text-[#9C9CA3]'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="font-mono text-[11px] text-[#0A0A0A] dark:text-[#F5F5F5]">
+                      Current
+                    </span>
+                  )}
                 </a>
               );
             })}
 
-            <div className="mt-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
+            <div className="mt-4">
               <Button
                 variant="primary"
                 withArrow

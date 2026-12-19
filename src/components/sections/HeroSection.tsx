@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CalendarCheck2, MessageSquare, PhoneCall } from 'lucide-react';
+import { ArrowUpRight, CalendarCheck2, MessageSquare, PhoneCall } from 'lucide-react';
 import { HERO_DATA } from '../../data/landingData';
 import { Button } from '../ui/Button';
 
@@ -47,162 +47,150 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="section-pad relative px-4 sm:px-6 lg:px-8"
+      className="relative border-b border-black/[0.12] dark:border-white/[0.12] px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24 lg:px-10 lg:pt-24 lg:pb-28"
     >
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Headline, Subtext & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          <p className="animate-reveal-up text-[13px] font-medium tracking-[0.01em] text-[#52525B] dark:text-[#B4B4BD] sm:text-[14px]">
+      <div className="mx-auto max-w-[1280px]">
+        {/* Top Monumental Editorial Headline */}
+        <div className="max-w-5xl">
+          <p className="animate-reveal-up font-[family-name:var(--font-mono)] text-[12px] tracking-[0.04em] text-[#59595E] dark:text-[#9C9CA3]">
             For US beauty salons &amp; med spas
           </p>
 
           <h1
             id="hero-heading"
-            className="animate-reveal-up mt-3 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#121313] dark:text-[#F4F4F5] leading-[1.06]"
+            className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] font-bold tracking-[-0.04em] text-[#0A0A0A] dark:text-[#F5F5F5] leading-[0.98]"
             style={{
-              fontSize: 'clamp(2.25rem, 4.7vw, 3.85rem)',
-              animationDelay: '70ms',
+              fontSize: 'clamp(2.5rem, 6.2vw, 5.15rem)',
+              animationDelay: '60ms',
             }}
           >
             {HERO_DATA.headline}
           </h1>
-
-          <p
-            className="animate-reveal-up mt-5 max-w-[54ch] text-[16px] leading-[1.65] text-[#52525B] dark:text-[#B4B4BD] sm:text-[18px]"
-            style={{ animationDelay: '130ms' }}
-          >
-            {HERO_DATA.subtext}
-          </p>
-
-          <div
-            className="animate-reveal-up mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
-            style={{ animationDelay: '190ms' }}
-          >
-            <Button
-              variant="primary"
-              withArrow
-              href="/book"
-              className="w-full sm:w-auto"
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenBook();
-              }}
-            >
-              {HERO_DATA.primaryCta}
-            </Button>
-
-            <Button
-              variant="secondary"
-              href="#how-it-works"
-              className="w-full sm:w-auto"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToHowItWorks();
-              }}
-            >
-              {HERO_DATA.secondaryCta}
-            </Button>
-          </div>
         </div>
 
-        {/* Right Column: Animated Booking Flow Visual (labeled as an example) */}
-        <div
-          className="animate-reveal-up lg:col-span-5"
-          style={{ animationDelay: '160ms' }}
-        >
-          <div className="relative overflow-hidden rounded-[26px] border border-[#6A00F4]/25 dark:border-[#6A00F4]/45 bg-[#F3EEFF] dark:bg-gradient-to-br dark:from-[#231144] dark:via-[#191822] dark:to-[#16171C] p-5 sm:p-7 shadow-[0_18px_48px_rgba(106,0,244,0.12)] dark:shadow-[0_24px_60px_rgba(106,0,244,0.22)]">
-            <div className="flex items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-4">
-              <p className="text-[12px] font-medium text-[#121313] dark:text-[#F4F4F5]">
-                {HERO_DATA.flowCaption}
-              </p>
-            </div>
+        {/* Hairline Split Grid: Statement & CTAs on left, Editorial Flow on right */}
+        <div className="mt-12 grid grid-cols-1 gap-10 border-t border-black/[0.12] dark:border-white/[0.12] pt-8 lg:mt-16 lg:grid-cols-12 lg:gap-12 lg:pt-10">
+          <div
+            className="animate-reveal-up lg:col-span-5 flex flex-col justify-between gap-8"
+            style={{ animationDelay: '120ms' }}
+          >
+            <p className="max-w-[46ch] text-[16px] leading-[1.65] text-[#59595E] dark:text-[#9C9CA3] sm:text-[18px]">
+              {HERO_DATA.subtext}
+            </p>
 
-            <div className="mt-5 space-y-3" aria-live="off">
-              {HERO_DATA.flowSteps.map((step, index) => {
-                const isActive = activeStep === index;
-                const isBookedStep = index === HERO_DATA.flowSteps.length - 1;
-                return (
-                  <div key={step.id}>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <Button
+                variant="primary"
+                withArrow
+                href="/book"
+                className="w-full sm:w-auto"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenBook();
+                }}
+              >
+                {HERO_DATA.primaryCta}
+              </Button>
+
+              <Button
+                variant="outline"
+                href="#how-it-works"
+                className="w-full sm:w-auto"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToHowItWorks();
+                }}
+              >
+                {HERO_DATA.secondaryCta}
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Column: Sharp Monochrome 3-Step Example Flow */}
+          <div
+            className="animate-reveal-up lg:col-span-7"
+            style={{ animationDelay: '180ms' }}
+          >
+            <div className="border border-black/[0.14] dark:border-white/[0.14] bg-white dark:bg-[#111113]">
+              <div className="flex items-center justify-between gap-3 border-b border-black/[0.12] dark:border-white/[0.12] px-5 py-3">
+                <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.02em] text-[#59595E] dark:text-[#9C9CA3]">
+                  {HERO_DATA.flowCaption}
+                </p>
+              </div>
+
+              <div
+                className="grid grid-cols-1 divide-y divide-black/[0.12] dark:divide-white/[0.12] sm:grid-cols-3 sm:divide-y-0 sm:divide-x"
+                aria-live="off"
+              >
+                {HERO_DATA.flowSteps.map((step, index) => {
+                  const isActive = activeStep === index;
+                  return (
                     <button
+                      key={step.id}
                       type="button"
                       onClick={() => setActiveStep(index)}
-                      className={`w-full rounded-[18px] border p-4 text-left transition-all duration-200 cursor-pointer ${
+                      className={`flex flex-col justify-between p-5 text-left transition-colors duration-200 cursor-pointer ${
                         isActive
-                          ? isBookedStep
-                            ? 'border-[#B6FF2E]/80 bg-[#B6FF2E] text-[#121313] shadow-[0_12px_30px_rgba(182,255,46,0.22)]'
-                            : 'border-white/25 bg-[#6A00F4] text-white shadow-[0_12px_28px_rgba(106,0,244,0.3)]'
-                          : 'border-black/10 dark:border-white/10 bg-white dark:bg-[#121313]/75 text-[#121313] dark:text-[#F4F4F5] hover:border-black/25 dark:hover:border-white/25'
+                          ? 'bg-[#0A0A0A] text-[#FAFAFA] dark:bg-[#F5F5F5] dark:text-[#0A0A0A]'
+                          : 'bg-transparent text-[#0A0A0A] dark:text-[#F5F5F5] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${
+                            className={`font-[family-name:var(--font-mono)] text-[11px] font-medium tabular-nums ${
                               isActive
-                                ? isBookedStep
-                                  ? 'bg-[#121313] text-[#B6FF2E]'
-                                  : 'bg-white/20 text-white'
-                                : 'bg-black/[0.06] dark:bg-white/[0.08] text-[#121313] dark:text-[#F4F4F5]'
+                                ? 'text-[#FAFAFA]/70 dark:text-[#0A0A0A]/70'
+                                : 'text-[#59595E] dark:text-[#9C9CA3]'
                             }`}
                           >
-                            <FlowIcon index={index} />
+                            {step.stepNumber}
                           </span>
-                          <div>
-                            <span
-                              className={`block text-[11px] font-medium ${
-                                isActive
-                                  ? isBookedStep
-                                    ? 'text-[#121313]/75'
-                                    : 'text-white/80'
-                                  : 'text-[#52525B] dark:text-[#B4B4BD]'
-                              }`}
-                            >
-                              {step.stepNumber} · {step.channel}
-                            </span>
-                            <h2
-                              className={`font-[family-name:var(--font-display)] text-[16px] font-bold ${
-                                isActive
-                                  ? isBookedStep
-                                    ? 'text-[#121313]'
-                                    : 'text-white'
-                                  : 'text-[#121313] dark:text-[#F4F4F5]'
-                              }`}
-                            >
-                              {step.title}
-                            </h2>
-                          </div>
+                          <FlowIcon index={index} />
                         </div>
 
-                        <ArrowRight
+                        <h2
+                          className={`mt-5 font-[family-name:var(--font-display)] text-[18px] font-bold tracking-[-0.02em] ${
+                            isActive
+                              ? 'text-[#FAFAFA] dark:text-[#0A0A0A]'
+                              : 'text-[#0A0A0A] dark:text-[#F5F5F5]'
+                          }`}
+                        >
+                          {step.title}
+                        </h2>
+
+                        <p
+                          className={`mt-2 text-[13px] leading-[1.55] ${
+                            isActive
+                              ? 'text-[#FAFAFA]/85 dark:text-[#0A0A0A]/80'
+                              : 'text-[#59595E] dark:text-[#9C9CA3]'
+                          }`}
+                        >
+                          {step.detail}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between pt-3 border-t border-current/15">
+                        <span
+                          className={`text-[11px] font-medium ${
+                            isActive
+                              ? 'text-[#FAFAFA]/75 dark:text-[#0A0A0A]/75'
+                              : 'text-[#59595E] dark:text-[#9C9CA3]'
+                          }`}
+                        >
+                          {step.channel}
+                        </span>
+                        <ArrowUpRight
                           aria-hidden="true"
-                          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                            isActive ? 'translate-x-0.5 opacity-100' : 'opacity-40'
+                          className={`h-3.5 w-3.5 transition-opacity ${
+                            isActive ? 'opacity-100' : 'opacity-30'
                           }`}
                         />
                       </div>
-
-                      <p
-                        className={`mt-2.5 text-[13px] leading-[1.5] ${
-                          isActive
-                            ? isBookedStep
-                              ? 'text-[#121313]/90'
-                              : 'text-white/90'
-                            : 'text-[#52525B] dark:text-[#B4B4BD]'
-                        }`}
-                      >
-                        {step.detail}
-                      </p>
                     </button>
-
-                    {index < HERO_DATA.flowSteps.length - 1 && (
-                      <div
-                        aria-hidden="true"
-                        className="ml-7 h-3 w-px bg-black/15 dark:bg-white/20"
-                      />
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { ArrowUpRight, Calendar, Instagram, Mail } from 'lucide-react';
 import { CONTACT_SECTION_DATA } from '../../data/landingData';
 import { CONTACT_LINKS, SITE_CONFIG } from '../../data/siteConfig';
 import { Button } from '../ui/Button';
+import { Reveal } from '../ui/Reveal';
 import { ContactFormCard } from './ContactFormCard';
 
 interface ContactSectionProps {
@@ -23,29 +24,31 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
       className="section-pad scroll-mt-24 border-b border-black/[0.12] bg-[#FFFFFF] text-[#0D0D0D] px-4 sm:px-6 lg:px-10"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
-              Contact
-            </p>
-            <h2
-              id="contact-section-heading"
-              className="mt-2 font-[family-name:var(--font-display)] font-semibold tracking-[-0.035em] text-[#0D0D0D] leading-[1.04]"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
-            >
-              {CONTACT_SECTION_DATA.heading}
-            </h2>
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
+                Contact
+              </p>
+              <h2
+                id="contact-section-heading"
+                className="mt-2 font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-[#0D0D0D] leading-[1.06]"
+                style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)' }}
+              >
+                {CONTACT_SECTION_DATA.heading}
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-[15px] leading-[1.65] text-[#52525B] sm:text-[16px]">
+                {CONTACT_SECTION_DATA.subheading}
+              </p>
+            </div>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-[15px] leading-[1.65] text-[#52525B] sm:text-[16px]">
-              {CONTACT_SECTION_DATA.subheading}
-            </p>
-          </div>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Left Column: Direct Channels + Book a Meeting Dark Contrast Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+          <Reveal delayMs={80} className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div className="border-t border-black/[0.12] divide-y divide-black/[0.12]">
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
@@ -117,10 +120,10 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
             <div className="flex flex-1 flex-col justify-between rounded-[4px] bg-[#0D0D0D] p-6 sm:p-7 text-[#FFFFFF]">
               <div>
                 <Calendar className="h-5 w-5 text-[#FC5102]" aria-hidden="true" />
-                <h3 className="mt-4 font-[family-name:var(--font-display)] text-[22px] font-semibold tracking-[-0.02em] text-[#FFFFFF]">
+                <h3 className="mt-4 font-[family-name:var(--font-display)] text-[22px] font-bold tracking-[-0.02em] text-[#FFFFFF]">
                   {CONTACT_SECTION_DATA.bookPromptTitle}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-white/70">
+                <p className="mt-2 text-[14px] leading-[1.6] text-white/75">
                   {CONTACT_SECTION_DATA.bookPromptText}
                 </p>
               </div>
@@ -140,12 +143,12 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
                 </Button>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Live Firestore Contact Form */}
-          <div className="lg:col-span-7">
+          <Reveal delayMs={150} className="lg:col-span-7">
             <ContactFormCard />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

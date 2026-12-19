@@ -39,7 +39,7 @@ export function ContactBookingSection({ onOpenBook }: ContactBookingSectionProps
                 Book a Discovery Call
               </h3>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#a1a1a6] sm:text-[15px]">
-                Pick a convenient time on my live calendar. We will map out your site architecture, AI automation workflows, and lead generation funnel.
+                Pick a convenient time on my live calendar. We will map out your site structure, visual direction, and launch timeline.
               </p>
 
               <div className="mt-7 space-y-3 border-t border-white/10 pt-6 text-[13px] text-[#f5f5f7]">

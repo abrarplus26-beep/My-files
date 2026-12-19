@@ -167,13 +167,15 @@ export function Footer({
 
         {/* Signature Oversized Operator.X Bottom Brand Lockup */}
         <div className="mt-10 overflow-hidden border-t border-white/[0.08] pt-6">
-          <p
-            aria-hidden="true"
-            className="font-[family-name:var(--font-display)] font-semibold uppercase tracking-[-0.04em] text-[#FFFFFF] leading-[0.88] select-none"
-            style={{ fontSize: 'clamp(3.25rem, 13vw, 11rem)' }}
-          >
-            abrar<span className="text-[#FC5102]">.</span>
-          </p>
+          <div className="animate-reveal-up">
+            <p
+              aria-hidden="true"
+              className="font-[family-name:var(--font-display)] font-bold uppercase tracking-[-0.04em] text-[#FFFFFF] leading-[0.88] select-none"
+              style={{ fontSize: 'clamp(3.25rem, 13vw, 11rem)' }}
+            >
+              abrar<span className="text-[#FC5102]">.</span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -13,6 +13,7 @@ import { TalkToMeSection } from './components/sections/TalkToMeSection';
 import { WorkSection } from './components/sections/WorkSection';
 import { BackgroundBlobs } from './components/ui/BackgroundBlobs';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { Preloader } from './components/ui/Preloader';
 import { ThemeChoiceModal } from './components/ui/ThemeChoiceModal';
 import { testFirestoreConnection } from './config/firebase';
 
@@ -67,6 +68,7 @@ export default function App() {
     resolveRouteFromPath(window.location.pathname),
   );
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [preloaderDone, setPreloaderDone] = useState<boolean>(false);
   const [showThemeModal, setShowThemeModal] = useState<boolean>(
     () => getSavedTheme() === null,
   );
@@ -256,8 +258,12 @@ export default function App() {
           onNavigate={(id) => openPublic(id)}
         />
 
+        {!preloaderDone && (
+          <Preloader onComplete={() => setPreloaderDone(true)} />
+        )}
+
         <ThemeChoiceModal
-          open={showThemeModal}
+          open={preloaderDone && showThemeModal}
           currentTheme={theme}
           onSelectTheme={persistThemeChoice}
           onDismiss={() => persistThemeChoice(theme)}

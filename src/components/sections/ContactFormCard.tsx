@@ -235,7 +235,7 @@ export function ContactFormCard() {
                   setEmail(e.target.value);
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                 }}
-                placeholder="you@salonname.com"
+                placeholder="you@yourcompany.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
                 className="mt-1.5 w-full rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"
@@ -284,10 +284,10 @@ export function ContactFormCard() {
             >
               {SERVICE_OPTIONS.map((option) => {
                 const labelMap: Record<ServiceCategory, string> = {
-                  'Web Design': 'Online Booking System',
-                  'AI Automation': 'AI Voice Agents & Instagram DM Automation',
-                  'Lead Generation': 'Full Salon & Med Spa Booking Setup',
-                  Other: 'Other Inquiry',
+                  'Web Design': 'Custom Website Design',
+                  'AI Automation': 'Website Redesign',
+                  'Lead Generation': 'Responsive Build & Launch',
+                  Other: 'Other Web Design Inquiry',
                 };
                 return (
                   <option key={option} value={option}>
@@ -315,7 +315,7 @@ export function ContactFormCard() {
                 setMessage(e.target.value);
                 if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
               }}
-              placeholder="Tell me about your salon or med spa, your current booking setup, or questions you have..."
+              placeholder="Tell me about your business, your current website, or the kind of site you want to build..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
               className="mt-1.5 w-full resize-y rounded-[4px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#FC5102] focus:ring-2 focus:ring-[#FC5102]/20 focus:outline-none"

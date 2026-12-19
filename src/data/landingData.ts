@@ -1,11 +1,3 @@
-export interface HeroFlowStep {
-  id: string;
-  stepNumber: string;
-  title: string;
-  detail: string;
-  channel: string;
-}
-
 export interface ProblemItem {
   id: string;
   index: string;
@@ -20,7 +12,7 @@ export interface ServiceOffering {
   whatItDoes: string;
   whatOwnerGets: string;
   example: string;
-  icon: 'booking' | 'voice' | 'instagram';
+  icon: 'design' | 'build' | 'redesign';
 }
 
 export interface ProcessStep {
@@ -37,141 +29,117 @@ export interface FaqItem {
 }
 
 export const HERO_DATA = {
-  headline: 'Stop losing bookings to missed calls and unanswered DMs',
+  headline: 'Websites designed to look sharp and win clients',
   subtext:
-    'I set up online booking, AI voice agents and Instagram DM automation for salons and med spas.',
+    'I design and build clean, fast, mobile-ready websites that make your business easy to trust and simple to contact.',
   primaryCta: 'Book a Meeting',
   secondaryCta: 'See How It Works',
-  flowCaption: 'Example flow · How a late inquiry turns into a booked visit',
-  flowSteps: [
-    {
-      id: 'flow-incoming',
-      stepNumber: '01',
-      title: 'Call or DM',
-      detail: 'A client calls while you are with a guest or sends an Instagram DM after hours.',
-      channel: 'Phone or Instagram',
-    },
-    {
-      id: 'flow-reply',
-      stepNumber: '02',
-      title: 'AI replies',
-      detail: 'Your assistant answers right away, checks service questions, and shares open times.',
-      channel: 'Instant response',
-    },
-    {
-      id: 'flow-booked',
-      stepNumber: '03',
-      title: 'Appointment booked',
-      detail: 'The client picks a slot on their phone and the visit lands on your calendar.',
-      channel: 'Confirmed slot',
-    },
-  ] satisfies HeroFlowStep[],
 };
 
 export const PROBLEM_DATA = {
-  heading: 'Where salon bookings quietly slip away',
+  heading: 'Why visitors leave most websites',
   subheading:
-    'When you and your team are hands-on with clients, slow replies send ready buyers to the next studio.',
+    'People decide in seconds whether your business feels trustworthy. A cluttered or slow site costs you real inquiries.',
   cards: [
     {
-      id: 'problem-phone',
+      id: 'problem-mobile',
       index: '01',
-      headline: "You're with a client and the phone rings",
+      headline: 'Your site looks outdated on phones',
       description:
-        'You cannot stop mid-treatment to answer. Most callers will not leave a voicemail and will call another salon instead.',
+        'Tiny text, awkward spacing, and slow loading make mobile visitors close the tab before they ever read what you offer.',
     },
     {
-      id: 'problem-dm',
+      id: 'problem-clarity',
       index: '02',
-      headline: 'A DM arrives at 11pm',
+      headline: 'Visitors cannot tell what you do fast',
       description:
-        'Someone sees your reel at night and asks about pricing or open times. By morning, they have already booked somewhere else.',
+        'When services, visuals, and calls to action are buried in clutter, people leave and click on the next business instead.',
     },
     {
-      id: 'problem-steps',
+      id: 'problem-action',
       index: '03',
-      headline: 'Booking takes too many steps',
+      headline: 'Taking the next step feels clunky',
       description:
-        'Back-and-forth texts, broken mobile forms, or waiting for a callback make busy clients give up before picking a time.',
+        'Confusing menus, hidden contact buttons, and broken forms stop interested visitors from reaching out or booking a meeting.',
     },
   ] satisfies ProblemItem[],
 };
 
 export const SERVICES_DATA = {
-  heading: 'What I set up for your business',
+  heading: 'Web design services',
   subheading:
-    'Three practical systems built around how US salon and med spa clients actually reach out and book.',
+    'Focused design and front-end build services structured around clarity, speed, and real client action.',
   items: [
     {
-      id: 'service-booking',
+      id: 'service-custom-design',
       index: '01',
-      title: 'Online Booking Systems',
+      title: 'Custom Website Design',
       whatItDoes:
-        'Gives your salon or med spa a fast, mobile-ready booking flow where clients pick their service, see real openings, and lock in a time.',
+        'Designs a clean, tailored layout with clear typography, strong visual hierarchy, and mobile-first screens built around your brand.',
       whatOwnerGets:
-        'A cleaner schedule, fewer back-and-forth texts, and bookings that come in while you focus on clients.',
+        'A modern website that looks distinct, communicates your offer immediately, and builds trust on desktop and phone.',
       example:
-        'Example: A visitor taps "Book" on their phone, chooses a HydraFacial, picks Thursday at 2:00 PM, and gets an instant confirmation.',
-      icon: 'booking',
+        'Example: A service business replaces a generic template with a bold homepage, clear service breakdown, and focused contact path.',
+      icon: 'design',
     },
     {
-      id: 'service-voice',
+      id: 'service-responsive-build',
       index: '02',
-      title: 'AI Voice Agents',
+      title: 'Responsive Web Development',
       whatItDoes:
-        'Answers incoming salon calls when you or your front desk cannot pick up, handles common questions, and guides callers to book.',
+        'Turns approved designs into fast, responsive pages with smooth interactions, clean navigation, and working contact forms.',
       whatOwnerGets:
-        'Fewer missed calls during busy hours and a clear summary of every caller without checking messy voicemails.',
+        'A finished, launch-ready website that loads cleanly across phones, tablets, and large screens without layout breaks.',
       example:
-        'Example: A client calls during a color session asking for Saturday balayage openings. The voice agent answers, shares available times, and books the slot.',
-      icon: 'voice',
+        'Example: Every section, image frame, popup preview, and inquiry form works smoothly on mobile screens right out of the box.',
+      icon: 'build',
     },
     {
-      id: 'service-dm',
+      id: 'service-redesign',
       index: '03',
-      title: 'Instagram DM Automation',
+      title: 'Website Redesign',
       whatItDoes:
-        'Replies to Instagram DMs right away, answers basic service questions, and sends your direct booking link inside the chat.',
+        'Reworks an existing website with sharper structure, updated visual direction, better readability, and clearer calls to action.',
       whatOwnerGets:
-        'Late-night and weekend inquiries handled automatically instead of sitting unread in your inbox.',
+        'A refreshed online presence that removes clutter and guides visitors smoothly toward contacting you.',
       example:
-        'Example: Someone messages "How much for lip filler and do you have Friday open?" at 11pm. The DM flow replies in seconds and sends your Friday booking link.',
-      icon: 'instagram',
+        'Example: An older multi-page site is tightened into a crisp editorial layout where visitors find your work and reach out in seconds.',
+      icon: 'redesign',
     },
   ] satisfies ServiceOffering[],
 };
 
 export const HOW_IT_WORKS_DATA = {
   heading: 'How it works',
-  subheading: 'Simple setup from first conversation to live bookings.',
+  subheading: 'A straightforward web design process from first meeting to launch.',
   steps: [
     {
       id: 'step-talk',
       stepNumber: '01',
       title: 'Talk',
       description:
-        'We get on a quick call. You walk me through how clients reach out now and where calls or DMs get missed.',
+        'We meet briefly to go over your business, your audience, and what your website needs to do.',
+    },
+    {
+      id: 'step-design',
+      stepNumber: '02',
+      title: 'Design',
+      description:
+        'I map out the page structure, typography, colors, and responsive layouts built around your content.',
     },
     {
       id: 'step-build',
-      stepNumber: '02',
+      stepNumber: '03',
       title: 'Build',
       description:
-        'I build your online booking flow, AI voice agent, or Instagram DM setup around your actual services and hours.',
+        'I build the site, polish mobile spacing, wire up forms and links, and test everything across screens.',
     },
     {
-      id: 'step-test',
-      stepNumber: '03',
-      title: 'Test',
-      description:
-        'We test calls, messages, and calendar slots together on a phone so every reply sounds right before clients use it.',
-    },
-    {
-      id: 'step-live',
+      id: 'step-launch',
       stepNumber: '04',
-      title: 'Go live',
+      title: 'Launch',
       description:
-        'We turn everything on. Missed calls and late DMs start turning into booked appointments.',
+        'Your new website goes live cleanly so visitors can explore your work and reach out right away.',
     },
   ] satisfies ProcessStep[],
 };
@@ -179,39 +147,39 @@ export const HOW_IT_WORKS_DATA = {
 export const TALK_TO_ME_DATA = {
   heading: 'Talk to me',
   intro:
-    "I'm Abrar. I work directly with busy salon and med spa owners across the US to set up online booking, AI voice call handling, and Instagram DM replies that fit how you already run your shop.",
+    "I'm Abrar, a web designer focused on clean layouts, strong typography, and responsive websites that feel sharp on every screen.",
   promptLine:
-    "Tell me how clients book with you now, and I'll show you where bookings may be slipping away.",
+    "Show me your current website or idea, and I'll walk you through how we can make it clearer and stronger.",
   ctaLabel: 'Book a Meeting',
 };
 
 export const FAQ_DATA = {
-  heading: 'Questions salon owners ask',
-  subheading: 'Straight answers before we get on a call.',
+  heading: 'Questions clients ask',
+  subheading: 'Straight answers before we meet.',
   items: [
     {
-      id: 'faq-software',
-      question: 'Will it work with my current booking software?',
+      id: 'faq-platform',
+      question: 'What tools or platforms do you build websites with?',
       answer:
-        'In many cases, yes. We can connect your voice and Instagram DM flows directly to your existing booking link or integrate with compatible calendars. [EDIT: List the specific salon/med spa software platforms you support directly, such as Vagaro, Boulevard, GlossGenius, Fresha, or Square.]',
+        'It depends on what your site needs and how you plan to update it after launch. [EDIT: List your preferred web design platforms or stacks, such as Framer, Webflow, React, or WordPress.]',
     },
     {
-      id: 'faq-fallback',
-      question: "What if the AI can't answer?",
+      id: 'faq-edits',
+      question: 'Can I request changes after launch?',
       answer:
-        'If a caller or DM asks something unusual or needs human help, the AI stops guessing and hands the conversation to you or your front desk with the client details. [EDIT: Specify how your handoff alerts are sent — e.g., SMS, email, or call transfer to your front desk number.]',
+        'Yes. You can update content yourself or reach out for design tweaks and new pages whenever your business grows. [EDIT: Specify whether post-launch support or monthly maintenance is included.]',
     },
     {
-      id: 'faq-transparency',
-      question: "Will clients know it's AI?",
+      id: 'faq-start',
+      question: 'What do you need from me to get started?',
       answer:
-        'Your setup can open with a clear, natural virtual assistant greeting or match the tone you prefer for your studio. [EDIT: Add your standard disclosure approach and voice/tone preference for client transparency.]',
+        'Just a short brief about your business, any brand assets or photos you already have, and examples of styles you like. [EDIT: Add any specific onboarding checklist items you send new clients.]',
     },
     {
       id: 'faq-timeline',
-      question: 'How long does setup take?',
+      question: 'How long does a website project take?',
       answer:
-        'Timeline depends on which systems we connect and how your calendar is set up today. We confirm the exact schedule on our call. [EDIT: Add your typical setup turnaround time here.]',
+        'Timeline depends on page count, custom sections, and how quickly content and feedback come together. We confirm the schedule during our meeting. [EDIT: Add your typical web design turnaround time here.]',
     },
   ] satisfies FaqItem[],
 };
@@ -219,16 +187,16 @@ export const FAQ_DATA = {
 export const CONTACT_SECTION_DATA = {
   heading: 'Get in touch',
   subheading:
-    'Send a message with details about your salon or med spa, or email directly at info@abrar1.site.',
+    'Send a message with details about your website project, or email directly at info@abrar1.site.',
   bookPromptTitle: 'Prefer to talk live?',
   bookPromptText:
-    'Pick a time on my calendar to walk through your current booking flow.',
+    'Pick a time on my calendar to talk through your website design goals.',
   bookCtaLabel: 'Book a Meeting',
 };
 
 export const FINAL_CTA_DATA = {
-  heading: 'Ready to catch the bookings you have been missing?',
+  heading: 'Ready for a website that actually fits your brand?',
   subtext:
-    'Pick a time on my calendar for a short meeting. No pressure, just a clear look at your booking flow.',
+    'Pick a time on my calendar for a short meeting. No pressure, just a clear plan for your site.',
   ctaLabel: 'Book a Meeting',
 };

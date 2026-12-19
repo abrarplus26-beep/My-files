@@ -87,13 +87,35 @@
 }
 
 /* ==========================================================================
-   SUBTLE MOTION KEYFRAMES & REDUCED MOTION
+   COMPOSITOR-ONLY CONTENT & SCROLL REVEAL MOTION
    ========================================================================== */
 
 @keyframes revealUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroBackdropSettle {
+  from {
+    opacity: 0.25;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 0.58;
+    transform: scale(1);
+  }
+}
+
+@keyframes accordionFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
   }
   to {
     opacity: 1;
@@ -102,7 +124,29 @@
 }
 
 .animate-reveal-up {
-  animation: revealUp 460ms var(--ease-calm) both;
+  animation: revealUp 520ms var(--ease-calm) both;
+}
+
+.animate-hero-bg {
+  animation: heroBackdropSettle 1100ms var(--ease-calm) both;
+}
+
+.animate-accordion {
+  animation: accordionFade 240ms var(--ease-calm) both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 540ms var(--ease-calm),
+    transform 540ms var(--ease-calm);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,8 +154,17 @@
     scroll-behavior: auto;
   }
 
-  .animate-reveal-up {
+  .animate-reveal-up,
+  .animate-hero-bg,
+  .animate-accordion {
     animation: none !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .glass-interactive,

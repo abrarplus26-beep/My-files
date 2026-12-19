@@ -30,36 +30,36 @@ export interface ProjectItem {
 
 export const ABOUT_DATA = {
   heading: 'About me',
-  lead: 'I design fast, trustworthy websites and connect them to automation systems that bring in qualified client calls.',
-  bio: 'Working as a freelance web designer, AI automation builder, and lead generation specialist, I focus on clarity, calm visual hierarchy, and measurable conversion. Every site is structured around one goal: helping visitors understand your offer quickly and book a conversation with zero friction.',
+  lead: 'I design clean, fast, modern websites built to stand out on every screen and turn visitors into inquiries.',
+  bio: 'Working as a freelance web designer, I focus on clarity, strong typography, responsive layouts, and smooth user flow. Every site is structured around one goal: helping visitors understand your business quickly and reach out with zero friction.',
   skills: [
     { id: 'web-design', label: 'Web Design' },
-    { id: 'ai-automation', label: 'AI Automation' },
-    { id: 'graphic-design', label: 'Graphic Design' },
-    { id: 'microsoft-365', label: 'Microsoft 365' },
+    { id: 'responsive-layout', label: 'Responsive Layouts' },
+    { id: 'graphic-design', label: 'Visual Direction' },
+    { id: 'redesign', label: 'Website Redesign' },
   ] satisfies SkillItem[],
 };
 
 export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'service-web-design',
-    title: 'Web Design',
+    title: 'Custom Website Design',
     description:
-      'Clean, responsive websites crafted with clear hierarchy and integrated booking flows that turn visitors into clients.',
+      'Clean, responsive websites crafted with clear hierarchy and sharp visual direction.',
     icon: 'web-design',
   },
   {
     id: 'service-ai-automation',
-    title: 'AI Automation',
+    title: 'Responsive Web Build',
     description:
-      'Custom AI workflows connecting your inbox, calendar, and CRM to eliminate manual follow-ups and save hours weekly.',
+      'Fast, mobile-ready front-end builds designed to load smoothly across phones, tablets, and desktops.',
     icon: 'ai-automation',
   },
   {
     id: 'service-lead-generation',
-    title: 'Lead Generation',
+    title: 'Website Redesign',
     description:
-      'Focused landing experiences and outreach funnels built to attract high-intent prospects and fill your discovery calendar.',
+      'Refreshed layouts and clearer calls to action that modernize older sites and improve inquiries.',
     icon: 'lead-generation',
   },
 ];
@@ -109,7 +109,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
 ];
 
 export const FOOTER_DATA = {
-  tagline: 'Designing clear digital experiences and booking-ready systems.',
+  tagline: 'Designing clear, modern, responsive websites.',
   socials: [
     { label: 'Email Abrar', href: 'mailto:info@abrar1.site', key: 'email' as const },
     {

@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   brandName: 'ABRAR',
   fullName: 'Abrar',
   portraitSrc: '/assets/aistudio/Cool_Purple-Blue_Studio_Portrait_af9a85fe.png',
-  portraitAlt: 'Portrait of Abrar, booking and AI automation specialist for salons and med spas',
+  portraitAlt: 'Portrait of Abrar, web designer',
   contactEmail: 'info@abrar1.site',
   adminEmail: 'abrarplus26@gmail.com',
 } as const;
@@ -22,7 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const CONTACT_LINKS = {
-  tagline: 'Online booking, AI voice agents, and Instagram DM automation for US salons and med spas.',
+  tagline: 'Custom web design, responsive builds, and redesigns built to turn visitors into clients.',
   socials: [
     { label: 'Email Abrar', href: 'mailto:info@abrar1.site', key: 'email' as const },
     {

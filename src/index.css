@@ -27,6 +27,7 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    color: var(--text-primary);
     text-wrap: balance;
   }
 
@@ -37,7 +38,7 @@
 }
 
 /* ==========================================================================
-   OPERATOR.X SHARP ARCHITECTURAL SURFACES (4px corners)
+   AIRFOLIO STUDIO SURFACES & ELEVATION
    ========================================================================== */
 
 .glass-surface {
@@ -70,7 +71,7 @@
 
 .glass-interactive:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-orange);
+  border-color: var(--accent-cobalt);
   box-shadow: var(--glass-shadow-hover);
 }
 
@@ -103,11 +104,11 @@
 
 @keyframes heroBackdropSettle {
   from {
-    opacity: 0.25;
-    transform: scale(1.06);
+    opacity: 0.35;
+    transform: scale(1.05);
   }
   to {
-    opacity: 0.58;
+    opacity: 1;
     transform: scale(1);
   }
 }
@@ -128,7 +129,7 @@
 }
 
 .animate-hero-bg {
-  animation: heroBackdropSettle 1100ms var(--ease-calm) both;
+  animation: heroBackdropSettle 950ms var(--ease-calm) both;
 }
 
 .animate-accordion {
@@ -137,7 +138,7 @@
 
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
     opacity 540ms var(--ease-calm),
     transform 540ms var(--ease-calm);

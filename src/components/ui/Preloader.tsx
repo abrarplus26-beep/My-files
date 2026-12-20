@@ -23,13 +23,12 @@ export function Preloader({ onComplete }: PreloaderProps) {
     }
 
     const start = performance.now();
-    const duration = 860;
+    const duration = 840;
     let rafId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const ratio = Math.min(1, elapsed / duration);
-      // Smooth easeOutQuart progression
       const eased = 1 - Math.pow(1 - ratio, 4);
       setProgress(Math.round(eased * 100));
 
@@ -62,45 +61,45 @@ export function Preloader({ onComplete }: PreloaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Loading ABRAR studio"
-      className={`fixed inset-0 z-[60] flex flex-col justify-between bg-[#000000] px-6 py-8 text-[#FFFFFF] transition-all duration-300 ease-[var(--ease-calm)] sm:px-10 sm:py-10 ${
+      className={`fixed inset-0 z-[60] flex flex-col justify-between bg-[#ECECEA] dark:bg-[#0C0C0E] px-6 py-8 text-[#111111] dark:text-[#F5F5F3] transition-all duration-300 ease-[var(--ease-calm)] sm:px-10 sm:py-10 ${
         isExiting
           ? 'pointer-events-none opacity-0 -translate-y-4'
           : 'opacity-100 translate-y-0'
       }`}
     >
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <span className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.08em] text-[#FC5102]">
+      <div className="flex items-center justify-between border-b border-[#111111]/12 dark:border-white/12 pb-4">
+        <span className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#6B6B6B] dark:text-[#A1A1AA]">
           Web Design Studio
         </span>
-        <span className="font-[family-name:var(--font-mono)] text-[12px] font-medium tabular-nums text-white/75">
+        <span className="font-[family-name:var(--font-mono)] text-[12px] font-medium tabular-nums text-[#0071E3] dark:text-[#2997FF]">
           {String(progress).padStart(3, '0')}%
         </span>
       </div>
 
       {/* Center Brand Reveal */}
-      <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start">
         <p
-          className="font-[family-name:var(--font-display)] font-bold uppercase tracking-[-0.04em] text-[#FFFFFF] leading-none"
-          style={{ fontSize: 'clamp(3rem, 11vw, 7.5rem)' }}
+          className="font-[family-name:var(--font-display)] font-bold tracking-[-0.04em] text-[#111111] dark:text-[#F5F5F3] leading-none"
+          style={{ fontSize: 'clamp(3rem, 10vw, 7rem)' }}
         >
-          {SITE_CONFIG.brandName.toLowerCase()}
-          <span className="text-[#FC5102]">.</span>
+          {SITE_CONFIG.fullName}
+          <span className="text-[#0071E3] dark:text-[#2997FF]">.</span>
         </p>
 
-        <div className="mt-6 h-[2px] w-full overflow-hidden bg-white/15">
+        <div className="mt-6 h-[2px] w-full overflow-hidden rounded-full bg-[#111111]/12 dark:bg-white/12">
           <div
-            className="h-full bg-[#FC5102] origin-left transition-transform duration-100 ease-out"
+            className="h-full bg-[#0071E3] dark:bg-[#2997FF] origin-left transition-transform duration-100 ease-out"
             style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>
       </div>
 
-      {/* Bottom Tagline */}
-      <div className="flex items-center justify-between text-[12px] text-white/55">
-        <span>Preparing experience</span>
-        <span className="font-[family-name:var(--font-mono)] text-[#FC5102]">
-          ABRAR
+      {/* Bottom Caption */}
+      <div className="flex items-center justify-between text-[12px] text-[#6B6B6B] dark:text-[#A1A1AA]">
+        <span>Preparing studio portfolio</span>
+        <span className="font-[family-name:var(--font-mono)] font-medium text-[#111111] dark:text-[#F5F5F3]">
+          {SITE_CONFIG.brandName}
         </span>
       </div>
     </div>

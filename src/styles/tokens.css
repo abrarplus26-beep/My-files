@@ -1,102 +1,107 @@
 /* ==========================================================================
-   ABRAR — OPERATOR.X DESIGN TOKENS
-   Pure Black (#000000 / #0D0D0D), Pure White (#FFFFFF / #F5F5F5),
-   and Blaze Orange (#FC5102 / #C23D00) with Clash Grotesk display typography.
-   Preserves full compatibility with booking calendar & admin CSS variables.
+   ABRAR — AIRFOLIO DESIGN TOKENS
+   Clean Swiss/Agency Gallery Palette inspired by airfoliodesign.framer.website:
+   - Light Mode: Pure White (#FFFFFF), Warm Stone (#ECECEA), Ink (#111111),
+     Muted Gray (#6B6B6B), Studio Cobalt Accent (#0071E3)
+   - Dark Mode: Obsidian (#0C0C0E), Card Slate (#151518), Warm Off-White (#F5F5F3),
+     Muted Zinc (#A1A1AA), Studio Cobalt Accent (#2997FF / #0071E3)
+   Preserves full compatibility with BookingCalendarCard & AdminPanel variables.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Light Mode Base Tokens */
+  /* Airfolio Light Canvas & Surfaces */
   --bg-base: #ffffff;
-  --surface-alt: #f5f5f5;
-  --surface-dark: #0d0d0d;
-  --surface-stone: #191715;
-  --accent-orange: #fc5102;
-  --accent-orange-hover: #c23d00;
+  --surface-alt: #ececea;
+  --surface-muted: #e2e2df;
+  --accent-cobalt: #0071e3;
+  --accent-cobalt-hover: #005bb8;
 
-  /* Shared Semantic Tokens (Booking Calendar & Admin Panel) */
-  --primary-violet: #fc5102;
-  --primary-violet-hover: #c23d00;
-  --accent-lime: #fc5102;
-  --accent-lime-hover: #c23d00;
-  --focus-ring: #fc5102;
+  /* Mapped Semantic Tokens (Booking Calendar & Admin Panel) */
+  --primary-violet: #0071e3;
+  --primary-violet-hover: #005bb8;
+  --accent-lime: #111111;
+  --accent-lime-hover: #0071e3;
+  --focus-ring: #0071e3;
 
   --white: #ffffff;
-  --sky: #e5e5e5;
-  --navy: #0d0d0d;
-  --navy-hover: #262626;
-  --light-blue: #f5f5f5;
-  --pale-blue: #f5f5f5;
-  --text-primary: #0d0d0d;
-  --text-secondary: #52525b;
-  --border: rgba(0, 0, 0, 0.12);
+  --sky: #e2e2df;
+  --navy: #111111;
+  --navy-hover: #2c2c2e;
+  --light-blue: #ececea;
+  --pale-blue: #f5f5f4;
+  --text-primary: #111111;
+  --text-secondary: #6b6b6b;
+  --border: rgba(17, 17, 17, 0.12);
   --danger-muted: #dc2626;
   --on-accent: #ffffff;
 
-  /* Soft UI Typography */
+  /* Soft Geometric Agency Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Nunito Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing scale */
+  /* Generous Gallery Spacing */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 40px;
   --space-5: 72px;
-  --space-6: 112px;
+  --space-6: 108px;
 
-  /* Sharp Operator.X 4px geometry */
-  --radius-input: 4px;
-  --radius-button: 4px;
-  --radius-glass-sm: 4px;
-  --radius-glass-md: 4px;
-  --radius-glass-lg: 4px;
+  /* Refined Airfolio Radii (11-12px cards, 999px action buttons) */
+  --radius-input: 8px;
+  --radius-button: 9999px;
+  --radius-glass-sm: 10px;
+  --radius-glass-md: 12px;
+  --radius-glass-lg: 14px;
 
-  /* Crisp surface elevation */
-  --glass-bg: rgba(255, 255, 255, 0.96);
+  /* Subtle Agency Elevation */
+  --glass-bg: rgba(239, 239, 240, 0.82);
   --glass-bg-strong: #ffffff;
-  --glass-border-inner: rgba(0, 0, 0, 0.08);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --glass-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.09);
-  --glass-blur: 12px;
+  --glass-border-inner: rgba(17, 17, 17, 0.08);
+  --glass-shadow: 0 1px 3px rgba(17, 17, 17, 0.04);
+  --glass-shadow-hover: 0 16px 36px rgba(17, 17, 17, 0.08);
+  --glass-blur: 14px;
 
   /* Motion */
   --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 160ms;
+  --duration-fast: 180ms;
   --duration-base: 320ms;
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Dark Mode Base Tokens (Default) */
-  --bg-base: #000000;
-  --surface-alt: #0d0d0d;
+  /* Airfolio Dark Studio Counterpart */
+  --bg-base: #0c0c0e;
+  --surface-alt: #151518;
+  --surface-muted: #1e1e22;
+  --accent-cobalt: #2997ff;
+  --accent-cobalt-hover: #0071e3;
 
-  --primary-violet: #fc5102;
-  --primary-violet-hover: #c23d00;
-  --accent-lime: #fc5102;
-  --accent-lime-hover: #c23d00;
-  --focus-ring: #fc5102;
+  --primary-violet: #2997ff;
+  --primary-violet-hover: #0071e3;
+  --accent-lime: #f5f5f3;
+  --accent-lime-hover: #2997ff;
+  --focus-ring: #2997ff;
 
-  --white: #0d0d0d;
-  --sky: #262626;
-  --navy: #ffffff;
-  --navy-hover: #e5e5e5;
-  --light-blue: #191715;
-  --pale-blue: #141414;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.65);
-  --border: rgba(255, 255, 255, 0.14);
+  --white: #141417;
+  --sky: #27272c;
+  --navy: #f5f5f3;
+  --navy-hover: #e4e4e7;
+  --light-blue: #1e1e22;
+  --pale-blue: #18181b;
+  --text-primary: #f5f5f3;
+  --text-secondary: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.12);
   --danger-muted: #f87171;
-  --on-accent: #ffffff;
+  --on-accent: #0c0c0e;
 
-  --glass-bg: rgba(13, 13, 13, 0.95);
-  --glass-bg-strong: #0d0d0d;
+  --glass-bg: rgba(18, 18, 22, 0.84);
+  --glass-bg-strong: #141417;
   --glass-border-inner: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --glass-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.65);
+  --glass-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --glass-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.55);
 }

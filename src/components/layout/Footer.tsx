@@ -54,10 +54,10 @@ export function Footer({
   };
 
   return (
-    <footer className="border-t border-white/[0.12] bg-[#000000] text-[#FFFFFF] px-4 pt-14 pb-8 sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand + Tagline */}
+    <footer className="border-t border-[#111111]/10 dark:border-white/10 bg-[#ECECEA] dark:bg-[#141417] text-[#111111] dark:text-[#F5F5F3] px-4 pt-14 pb-10 sm:px-6 lg:px-10 transition-colors duration-200">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12">
+          {/* Column 1: Brand + Tagline */}
           <div className="md:col-span-5 max-w-sm">
             <a
               href="/#home"
@@ -65,19 +65,19 @@ export function Footer({
                 e.preventDefault();
                 scrollToSection('#home');
               }}
-              className="inline-flex items-center font-[family-name:var(--font-display)] text-[18px] font-semibold tracking-[0.06em] text-[#FFFFFF] transition-opacity hover:text-[#FC5102]"
+              className="inline-flex items-center font-[family-name:var(--font-display)] text-[19px] font-bold tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F3] transition-colors hover:text-[#0071E3] dark:hover:text-[#2997FF]"
             >
               {SITE_CONFIG.brandName}
             </a>
-            <p className="mt-3 text-[14px] leading-[1.65] text-white/65">
+            <p className="mt-3 text-[14px] leading-[1.65] text-[#6B6B6B] dark:text-[#A1A1AA]">
               {CONTACT_LINKS.tagline}
             </p>
           </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-4">
-            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
-              Navigation
+          {/* Column 2: Menu */}
+          <div className="md:col-span-3">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#0071E3] dark:text-[#2997FF]">
+              Menu
             </p>
             <nav
               aria-label="Footer navigation"
@@ -91,7 +91,7 @@ export function Footer({
                     e.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="text-[14px] font-medium text-white/70 hover:text-[#FC5102] transition-colors self-start"
+                  className="text-[14px] font-medium text-[#6B6B6B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#F5F5F3] transition-colors self-start"
                 >
                   {item.label}
                 </a>
@@ -104,49 +104,56 @@ export function Footer({
                     onOpenBook();
                   }
                 }}
-                className="text-[14px] font-semibold text-[#FC5102] hover:underline underline-offset-4 transition-opacity self-start"
+                className="text-[14px] font-semibold text-[#0071E3] dark:text-[#2997FF] hover:underline underline-offset-4 transition-opacity self-start"
               >
                 Book a Meeting
               </a>
             </nav>
           </div>
 
-          {/* Connect Column & Top Button */}
-          <div className="md:col-span-3 flex flex-col justify-between gap-6">
-            <div>
-              <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
-                Connect
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {CONTACT_LINKS.socials.map((social) => (
-                  <a
-                    key={social.key}
-                    href={social.href}
-                    target={social.key === 'email' ? undefined : '_blank'}
-                    rel={social.key === 'email' ? undefined : 'noopener noreferrer'}
-                    aria-label={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-white/15 bg-transparent text-[#FFFFFF] hover:border-[#FC5102] hover:bg-[#FC5102] hover:text-[#FFFFFF] transition-colors"
-                  >
-                    <SocialIcon iconKey={social.key} />
-                  </a>
-                ))}
-
-                <button
-                  type="button"
-                  onClick={scrollToTop}
-                  aria-label="Back to top"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-white/15 bg-transparent px-3.5 text-[13px] font-medium text-[#FFFFFF] hover:border-[#FC5102] hover:text-[#FC5102] transition-colors cursor-pointer whitespace-nowrap"
+          {/* Column 3: Socials & Direct Email */}
+          <div className="md:col-span-2">
+            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#0071E3] dark:text-[#2997FF]">
+              Socials
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {CONTACT_LINKS.socials.map((social) => (
+                <a
+                  key={social.key}
+                  href={social.href}
+                  target={social.key === 'email' ? undefined : '_blank'}
+                  rel={social.key === 'email' ? undefined : 'noopener noreferrer'}
+                  aria-label={social.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#0C0C0E] text-[#111111] dark:text-[#F5F5F3] hover:border-[#0071E3] hover:bg-[#0071E3] hover:text-white dark:hover:border-[#2997FF] dark:hover:bg-[#2997FF] dark:hover:text-[#0C0C0E] transition-colors"
                 >
-                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Top</span>
-                </button>
-              </div>
+                  <SocialIcon iconKey={social.key} />
+                </a>
+              ))}
             </div>
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="mt-4 block text-[13px] font-medium text-[#6B6B6B] dark:text-[#A1A1AA] hover:text-[#111111] dark:hover:text-[#F5F5F3] transition-colors"
+            >
+              {SITE_CONFIG.contactEmail}
+            </a>
+          </div>
+
+          {/* Column 4: Back to Top */}
+          <div className="md:col-span-2 flex flex-col justify-between gap-4 md:items-end">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#111111]/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#0C0C0E] px-4 text-[13px] font-medium text-[#111111] dark:text-[#F5F5F3] hover:border-[#0071E3] hover:text-[#0071E3] dark:hover:border-[#2997FF] dark:hover:text-[#2997FF] transition-colors cursor-pointer whitespace-nowrap self-start md:self-end"
+            >
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Top</span>
+            </button>
           </div>
         </div>
 
         {/* Bottom Copyright + Discreet Admin Link */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.12] pt-6 text-[12px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#111111]/10 dark:border-white/10 pt-6 text-[12px] text-[#6B6B6B] dark:text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {SITE_CONFIG.fullName}. All rights reserved.
           </p>
@@ -159,23 +166,10 @@ export function Footer({
                 onOpenAdmin();
               }
             }}
-            className="text-[12px] text-white/55 hover:text-[#FC5102] transition-colors self-start sm:self-auto"
+            className="text-[12px] text-[#6B6B6B] dark:text-[#A1A1AA] hover:text-[#0071E3] dark:hover:text-[#2997FF] transition-colors self-start sm:self-auto"
           >
             Admin
           </a>
-        </div>
-
-        {/* Signature Oversized Operator.X Bottom Brand Lockup */}
-        <div className="mt-10 overflow-hidden border-t border-white/[0.08] pt-6">
-          <div className="animate-reveal-up">
-            <p
-              aria-hidden="true"
-              className="font-[family-name:var(--font-display)] font-bold uppercase tracking-[-0.04em] text-[#FFFFFF] leading-[0.88] select-none"
-              style={{ fontSize: 'clamp(3.25rem, 13vw, 11rem)' }}
-            >
-              abrar<span className="text-[#FC5102]">.</span>
-            </p>
-          </div>
         </div>
       </div>
     </footer>

@@ -11,17 +11,17 @@ export function BookMeetingPage({
   onBackToPortfolio,
 }: BookMeetingPageProps) {
   return (
-    <main id="main-content" className="flex-1 bg-[#FFFFFF] dark:bg-[#000000] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 transition-colors duration-200">
+    <main id="main-content" className="flex-1 bg-[#FFFFFF] dark:bg-[#0C0C0E] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 transition-colors duration-200">
       <div className="mx-auto max-w-[1160px]">
         {/* Top Back Navigation */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.12] dark:border-white/[0.12] pb-5">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#111111]/10 dark:border-white/10 pb-5">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onBackToPortfolio();
             }}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-black/15 dark:border-white/20 bg-transparent px-4 py-2 font-[family-name:var(--font-display)] text-[13px] font-medium text-[#0D0D0D] dark:text-[#FFFFFF] transition-colors hover:border-[#FC5102] hover:text-[#FC5102] whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-full border border-[#111111]/15 dark:border-white/15 bg-transparent px-4 py-2 font-[family-name:var(--font-display)] text-[13px] font-medium text-[#111111] dark:text-[#F5F5F3] transition-colors hover:border-[#0071E3] hover:text-[#0071E3] dark:hover:border-[#2997FF] dark:hover:text-[#2997FF] whitespace-nowrap"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
@@ -29,25 +29,25 @@ export function BookMeetingPage({
 
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] dark:text-white/65 hover:text-[#FC5102] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6B6B6B] dark:text-[#A1A1AA] hover:text-[#0071E3] dark:hover:text-[#2997FF] transition-colors whitespace-nowrap"
           >
-            <Mail className="h-3.5 w-3.5 text-[#FC5102]" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 text-[#0071E3] dark:text-[#2997FF]" aria-hidden="true" />
             <span>Questions? Email {SITE_CONFIG.contactEmail}</span>
           </a>
         </div>
 
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-[#FC5102]">
-            Free Discovery Meeting
+          <p className="font-[family-name:var(--font-mono)] text-[12px] font-medium tracking-[0.04em] text-[#0071E3] dark:text-[#2997FF]">
+            (Free Discovery Meeting)
           </p>
           <h1
-            className="mt-3 font-[family-name:var(--font-display)] font-semibold tracking-[-0.04em] text-[#0D0D0D] dark:text-[#FFFFFF] leading-[0.98]"
-            style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}
+            className="mt-3 font-[family-name:var(--font-display)] font-bold tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F3] leading-[1.03]"
+            style={{ fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)' }}
           >
             Book a Meeting.
           </h1>
-          <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.7] text-[#52525B] dark:text-white/70 sm:text-[17px]">
+          <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.7] text-[#6B6B6B] dark:text-[#A1A1AA] sm:text-[17px]">
             Select an available date and time below. Every slot defaults to Eastern Time (EST, UTC-5) and updates instantly for any US or UK city you pick.
           </p>
         </div>

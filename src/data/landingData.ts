@@ -29,9 +29,9 @@ export interface FaqItem {
 }
 
 export const HERO_DATA = {
-  headline: 'Websites designed to look sharp and win clients',
+  headline: 'Websites That Build Your Brand',
   subtext:
-    'I design and build clean, fast, mobile-ready websites that make your business easy to trust and simple to contact.',
+    'Modern, mobile-friendly designs that help your business stand out, earn trust and win customers.',
   primaryCta: 'Book a Meeting',
   secondaryCta: 'See How It Works',
 };

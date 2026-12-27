@@ -5,6 +5,7 @@
 @layer base {
   html {
     font-family: var(--font-body);
+    font-size: 17px;
     color: var(--text-primary);
     background-color: var(--bg-base);
     scroll-padding-top: 84px;
@@ -15,6 +16,8 @@
   body {
     min-height: 100vh;
     margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
     color: var(--text-primary);
     background-color: var(--bg-base);
     overflow-x: hidden;
@@ -38,7 +41,7 @@
 }
 
 /* ==========================================================================
-   AIRFOLIO STUDIO SURFACES & ELEVATION
+   APPLE MONOCHROME SURFACES & ELEVATION
    ========================================================================== */
 
 .glass-surface {
@@ -71,7 +74,7 @@
 
 .glass-interactive:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-cobalt);
+  border-color: var(--text-primary);
   box-shadow: var(--glass-shadow-hover);
 }
 

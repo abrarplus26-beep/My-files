@@ -28,22 +28,18 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="border-b border-[#111111]/10 dark:border-white/10 bg-[#FFFFFF] dark:bg-[#0C0C0E] px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-24 transition-colors duration-200"
+      className="border-b border-black/10 dark:border-white/12 bg-[#FFFFFF] dark:bg-[#000000] px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8 lg:pt-16 lg:pb-20 transition-colors duration-200"
     >
-      <div className="mx-auto max-w-[1280px]">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Airfolio Editorial Typography + Dual CTAs */}
+      <div className="w-full">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Oversized Apple Display Headline + Bigger Body Copy */}
           <div className="lg:col-span-6 flex flex-col justify-between gap-8 py-2">
             <div>
-              <p className="animate-reveal-up font-[family-name:var(--font-mono)] text-[12px] font-medium tracking-[0.04em] text-[#0071E3] dark:text-[#2997FF]">
-                (Web Design Studio)
-              </p>
-
               <h1
                 id="hero-heading"
-                className="animate-reveal-up mt-4 font-[family-name:var(--font-display)] font-bold tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F3] leading-[1.03]"
+                className="animate-reveal-up font-[family-name:var(--font-display)] font-extrabold tracking-[-0.04em] text-[#1D1D1F] dark:text-[#F5F5F7] leading-[1.01]"
                 style={{
-                  fontSize: 'clamp(2.45rem, 4.5vw, 4rem)',
+                  fontSize: 'clamp(2.85rem, 5.4vw, 5.1rem)',
                   animationDelay: '70ms',
                 }}
               >
@@ -51,20 +47,20 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
               </h1>
 
               <p
-                className="animate-reveal-up mt-6 max-w-[50ch] text-[16px] leading-[1.68] text-[#6B6B6B] dark:text-[#A1A1AA] sm:text-[18px]"
+                className="animate-reveal-up mt-6 max-w-[54ch] text-[18px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6] sm:text-[21px]"
                 style={{ animationDelay: '130ms' }}
               >
                 {HERO_DATA.subtext}
               </p>
 
               <div
-                className="animate-reveal-up mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+                className="animate-reveal-up mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
                 style={{ animationDelay: '180ms' }}
               >
                 <Button
                   variant="primary"
                   withArrow
-                  href="/book"
+                  href="#contact"
                   className="w-full sm:w-auto"
                   onClick={(e) => {
                     e.preventDefault();
@@ -88,16 +84,16 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Clean unboxed Airfolio discipline row */}
+            {/* Clean unboxed Apple discipline row */}
             <div
-              className="animate-reveal-up flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#111111]/10 dark:border-white/10 pt-5 text-[13px] font-medium text-[#6B6B6B] dark:text-[#A1A1AA]"
+              className="animate-reveal-up flex flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-black/10 dark:border-white/12 pt-5 text-[15px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]"
               style={{ animationDelay: '220ms' }}
             >
               {HERO_CAPABILITIES.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-3">
+                <span key={item} className="inline-flex items-center gap-3.5">
                   <span>{item}</span>
                   {idx < HERO_CAPABILITIES.length - 1 && (
-                    <span aria-hidden="true" className="text-[#111111]/25 dark:text-white/25">
+                    <span aria-hidden="true" className="text-black/25 dark:text-white/25">
                       ·
                     </span>
                   )}
@@ -106,12 +102,12 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Equal-height Airfolio Framed Workspace Showcase */}
+          {/* Right Column: Edge-to-Edge Apple Workspace Frame */}
           <div
             className="animate-reveal-up lg:col-span-6"
             style={{ animationDelay: '140ms' }}
           >
-            <div className="group relative h-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] w-full overflow-hidden rounded-[14px] border border-[#111111]/10 dark:border-white/12 bg-[#ECECEA] dark:bg-[#141417] shadow-[0_14px_40px_rgba(17,17,17,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+            <div className="group relative h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px] border border-black/10 dark:border-white/12 bg-[#F5F5F7] dark:bg-[#161617] shadow-[0_18px_48px_rgba(0,0,0,0.06)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
               {!imgFailed ? (
                 <img
                   src={heroTechOfficeImg}
@@ -124,18 +120,18 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center p-8 text-center">
-                  <span className="font-[family-name:var(--font-display)] text-[20px] font-bold text-[#111111] dark:text-[#F5F5F3]">
+                  <span className="font-[family-name:var(--font-display)] text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     Abrar Web Design Studio
                   </span>
                 </div>
               )}
 
-              {/* Subtle bottom scrim caption */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-6 sm:p-7">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.06em] text-white/75">
+              {/* Subtle monochrome bottom scrim caption */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 sm:p-8">
+                <p className="font-[family-name:var(--font-mono)] text-[12px] font-medium uppercase tracking-[0.06em] text-white/75">
                   Abrar Studio
                 </p>
-                <p className="mt-1 font-[family-name:var(--font-display)] text-[17px] font-semibold text-white">
+                <p className="mt-1 font-[family-name:var(--font-display)] text-[19px] sm:text-[21px] font-bold text-white">
                   Clean layouts built to stand out on every screen
                 </p>
               </div>

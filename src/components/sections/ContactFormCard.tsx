@@ -1,17 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
-import { isFirebaseConfigured } from '../../config/firebase';
-import { submitContactMessage } from '../../services/firestoreService';
-import type { ServiceCategory } from '../../types/booking';
 import {
   checkContactRateLimit,
   isValidEmailFormat,
   markContactSubmitted,
-  SERVICE_OPTIONS,
   VALIDATION_LIMITS,
 } from '../../utils/validation';
 import { Button } from '../ui/Button';
-import { GlassCard } from '../ui/GlassCard';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = 'e85e2916-bca1-407c-8a96-c351c8891c66';
 
 interface FormErrors {
   name?: string;
@@ -23,17 +21,12 @@ interface FormErrors {
 export function ContactFormCard() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [service, setService] = useState<ServiceCategory>('Web Design');
   const [message, setMessage] = useState('');
-  // Honeypot anti-spam field (must stay empty)
-  const [websiteHoneypot, setWebsiteHoneypot] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const firebaseReady = isFirebaseConfigured();
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -63,8 +56,7 @@ export function ContactFormCard() {
     event.preventDefault();
     setErrors({});
 
-    // Silently ignore bot submissions that fill the honeypot
-    if (websiteHoneypot.trim().length > 0) {
+    if (botcheck) {
       setIsSubmitted(true);
       return;
     }
@@ -85,19 +77,35 @@ export function ContactFormCard() {
 
     setIsSubmitting(true);
     try {
-      await submitContactMessage({
-        name,
-        email,
-        phone,
-        service,
-        message,
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: 'New Website Inquiry — ABRAR',
+          from_name: 'ABRAR Portfolio',
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
       });
+
+      const payload = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !payload.success) {
+        throw new Error(payload.message || 'Submission failed');
+      }
+
       markContactSubmitted();
       setIsSubmitted(true);
       setName('');
       setEmail('');
-      setPhone('');
-      setService('Web Design');
       setMessage('');
     } catch {
       setErrors({
@@ -109,240 +117,195 @@ export function ContactFormCard() {
   };
 
   return (
-    <GlassCard className="p-6 sm:p-8">
-      <div className="flex items-start gap-4">
-        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[#0071E3] dark:text-[#2997FF]">
-          <Mail className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <div>
-          <h3 className="font-[family-name:var(--font-display)] text-[22px] font-semibold text-[var(--text-primary)]">
-            Send a Message
-          </h3>
-          <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-            Share a few details about your business and I&apos;ll reply from info@abrar1.site.
-          </p>
-        </div>
-      </div>
-
-      {!firebaseReady && (
-        <div
-          role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-[10px] border border-[var(--border)] bg-[var(--pale-blue)] p-3.5 text-[13px] text-[var(--text-primary)]"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3] dark:text-[#2997FF]" aria-hidden="true" />
-          <span>
-            Firebase configuration is missing. Contact submissions require active Firestore settings.
-          </span>
-        </div>
-      )}
-
-      {isSubmitted ? (
-        <div
-          role="status"
-          className="mt-6 rounded-[12px] border border-[var(--border)] bg-[var(--pale-blue)] p-6 text-center animate-reveal-up"
-        >
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[#0071E3] dark:text-[#2997FF]">
-            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+    <div className="flex h-full flex-col justify-between rounded-[22px] border border-black/10 dark:border-white/15 bg-[#F5F5F7] dark:bg-[#161617] p-7 sm:p-9 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+      <div>
+        <div className="flex items-start gap-4">
+          <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#FFFFFF] dark:bg-[#000000] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <Mail className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h4 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-semibold text-[var(--text-primary)]">
-            Message Sent
-          </h4>
-          <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-            Thanks for reaching out. Your note has been saved and Abrar will respond shortly.
-          </p>
-          <div className="mt-5">
-            <Button
-              variant="outline"
-              onClick={() => setIsSubmitted(false)}
-            >
-              Send another message
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-          {/* Honeypot field */}
-          <div className="sr-only" aria-hidden="true">
-            <label htmlFor="contact-website-hp">Website</label>
-            <input
-              id="contact-website-hp"
-              name="website"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              value={websiteHoneypot}
-              onChange={(e) => setWebsiteHoneypot(e.target.value)}
-            />
-          </div>
-
-          {errors.form && (
-            <div
-              role="alert"
-              className="flex items-start gap-2 rounded-[8px] border border-red-500/35 bg-red-50 dark:bg-[#2A1519]/90 p-3 text-[13px] text-[var(--danger-muted)]"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{errors.form}</span>
-            </div>
-          )}
-
           <div>
-            <label
-              htmlFor="contact-name"
-              className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
-            >
-              Name <span className="text-[#0071E3] dark:text-[#2997FF]">*</span>
-            </label>
-            <input
-              id="contact-name"
-              type="text"
-              required
-              maxLength={VALIDATION_LIMITS.nameMax}
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-              }}
-              placeholder="Your full name"
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? 'contact-name-error' : undefined}
-              className="mt-1.5 w-full rounded-[8px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0071E3] dark:focus:border-[#2997FF] focus:ring-2 focus:ring-[#0071E3]/15 dark:focus:ring-[#2997FF]/15 focus:outline-none"
-            />
-            {errors.name && (
-              <p
-                id="contact-name-error"
-                className="mt-1 text-[12px] text-[var(--danger-muted)]"
-              >
-                {errors.name}
-              </p>
-            )}
+            <h3 className="font-[family-name:var(--font-display)] text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Send a Message
+            </h3>
+            <p className="mt-1 text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Share a few details about your project and I&apos;ll reply from info@abrar1.site.
+            </p>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {isSubmitted ? (
+          <div
+            role="status"
+            className="mt-8 rounded-[16px] border border-black/10 dark:border-white/12 bg-[#FFFFFF] dark:bg-[#000000] p-8 text-center animate-reveal-up"
+          >
+            <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#000000] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#000000]">
+              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h4 className="mt-4 font-[family-name:var(--font-display)] text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Message Sent
+            </h4>
+            <p className="mt-2 text-[16px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+              Thanks for reaching out. Your message has been delivered and Abrar will reply shortly.
+            </p>
+            <div className="mt-6">
+              <Button variant="outline" onClick={() => setIsSubmitted(false)}>
+                Send another message
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <form
+            action={WEB3FORMS_ENDPOINT}
+            method="POST"
+            onSubmit={handleSubmit}
+            noValidate
+            className="mt-7 space-y-5"
+          >
+            <input
+              type="hidden"
+              name="access_key"
+              value={WEB3FORMS_ACCESS_KEY}
+            />
+            <input
+              type="hidden"
+              name="subject"
+              value="New Website Inquiry — ABRAR"
+            />
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+
+            {errors.form && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-[12px] border border-red-500/35 bg-red-50 dark:bg-[#2A1519]/90 p-4 text-[15px] text-[var(--danger-muted)]"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{errors.form}</span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-[family-name:var(--font-display)] text-[15px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]"
+                >
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  maxLength={VALIDATION_LIMITS.nameMax}
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                  }}
+                  placeholder="Your full name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                  className="mt-2 w-full rounded-[12px] border border-black/15 dark:border-white/20 bg-[#FFFFFF] dark:bg-[#000000] px-4 py-3.5 text-[16px] text-[#1D1D1F] dark:text-[#F5F5F7] placeholder:text-[#6E6E73]/75 dark:placeholder:text-[#A1A1A6]/70 focus:border-[#000000] dark:focus:border-[#FFFFFF] focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15 focus:outline-none"
+                />
+                {errors.name && (
+                  <p
+                    id="contact-name-error"
+                    className="mt-1.5 text-[14px] text-[var(--danger-muted)]"
+                  >
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-[family-name:var(--font-display)] text-[15px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]"
+                >
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={VALIDATION_LIMITS.emailMax}
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                  }}
+                  placeholder="you@yourcompany.com"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                  className="mt-2 w-full rounded-[12px] border border-black/15 dark:border-white/20 bg-[#FFFFFF] dark:bg-[#000000] px-4 py-3.5 text-[16px] text-[#1D1D1F] dark:text-[#F5F5F7] placeholder:text-[#6E6E73]/75 dark:placeholder:text-[#A1A1A6]/70 focus:border-[#000000] dark:focus:border-[#FFFFFF] focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15 focus:outline-none"
+                />
+                {errors.email && (
+                  <p
+                    id="contact-email-error"
+                    className="mt-1.5 text-[14px] text-[var(--danger-muted)]"
+                  >
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+            </div>
+
             <div>
               <label
-                htmlFor="contact-email"
-                className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
+                htmlFor="contact-message"
+                className="block font-[family-name:var(--font-display)] text-[15px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]"
               >
-                Email <span className="text-[#0071E3] dark:text-[#2997FF]">*</span>
+                Message
               </label>
-              <input
-                id="contact-email"
-                type="email"
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
                 required
-                maxLength={VALIDATION_LIMITS.emailMax}
-                value={email}
+                maxLength={VALIDATION_LIMITS.messageMax}
+                value={message}
                 onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                  setMessage(e.target.value);
+                  if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                 }}
-                placeholder="you@yourcompany.com"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className="mt-1.5 w-full rounded-[8px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0071E3] dark:focus:border-[#2997FF] focus:ring-2 focus:ring-[#0071E3]/15 dark:focus:ring-[#2997FF]/15 focus:outline-none"
+                placeholder="Tell me about your business, your current website, or the kind of site you want to build..."
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                className="mt-2 w-full resize-y rounded-[12px] border border-black/15 dark:border-white/20 bg-[#FFFFFF] dark:bg-[#000000] px-4 py-3.5 text-[16px] text-[#1D1D1F] dark:text-[#F5F5F7] placeholder:text-[#6E6E73]/75 dark:placeholder:text-[#A1A1A6]/70 focus:border-[#000000] dark:focus:border-[#FFFFFF] focus:ring-2 focus:ring-black/15 dark:focus:ring-white/15 focus:outline-none"
               />
-              {errors.email && (
+              {errors.message && (
                 <p
-                  id="contact-email-error"
-                  className="mt-1 text-[12px] text-[var(--danger-muted)]"
+                  id="contact-message-error"
+                  className="mt-1.5 text-[14px] text-[var(--danger-muted)]"
                 >
-                  {errors.email}
+                  {errors.message}
                 </p>
               )}
             </div>
 
-            <div>
-              <label
-                htmlFor="contact-phone"
-                className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
+            <div className="pt-2">
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isSubmitting}
+                className="w-full"
               >
-                Phone <span className="font-normal text-[var(--text-secondary)]">(optional)</span>
-              </label>
-              <input
-                id="contact-phone"
-                type="tel"
-                maxLength={VALIDATION_LIMITS.phoneMax}
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="(555) 019-2834"
-                className="mt-1.5 w-full rounded-[8px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0071E3] dark:focus:border-[#2997FF] focus:ring-2 focus:ring-[#0071E3]/15 dark:focus:ring-[#2997FF]/15 focus:outline-none"
-              />
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>{isSubmitting ? 'Submitting...' : 'Submit Form'}</span>
+              </Button>
             </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="contact-service"
-              className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
-            >
-              What do you need help with?
-            </label>
-            <select
-              id="contact-service"
-              value={service}
-              onChange={(e) => setService(e.target.value as ServiceCategory)}
-              className="mt-1.5 w-full rounded-[8px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] focus:border-[#0071E3] dark:focus:border-[#2997FF] focus:ring-2 focus:ring-[#0071E3]/15 dark:focus:ring-[#2997FF]/15 focus:outline-none"
-            >
-              {SERVICE_OPTIONS.map((option) => {
-                const labelMap: Record<ServiceCategory, string> = {
-                  'Web Design': 'Custom Website Design',
-                  'AI Automation': 'Website Redesign',
-                  'Lead Generation': 'Responsive Build & Launch',
-                  Other: 'Other Web Design Inquiry',
-                };
-                return (
-                  <option key={option} value={option}>
-                    {labelMap[option]}
-                  </option>
-                );
-              })}
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="contact-message"
-              className="block font-[family-name:var(--font-display)] text-[13px] font-semibold text-[var(--text-primary)]"
-            >
-              Message <span className="text-[#0071E3] dark:text-[#2997FF]">*</span>
-            </label>
-            <textarea
-              id="contact-message"
-              rows={4}
-              required
-              maxLength={VALIDATION_LIMITS.messageMax}
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value);
-                if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-              }}
-              placeholder="Tell me about your business, your current website, or the kind of site you want to build..."
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              className="mt-1.5 w-full resize-y rounded-[8px] border border-[var(--border)] bg-[var(--white)] px-3.5 py-2.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[#0071E3] dark:focus:border-[#2997FF] focus:ring-2 focus:ring-[#0071E3]/15 dark:focus:ring-[#2997FF]/15 focus:outline-none"
-            />
-            {errors.message && (
-              <p
-                id="contact-message-error"
-                className="mt-1 text-[12px] text-[var(--danger-muted)]"
-              >
-                {errors.message}
-              </p>
-            )}
-          </div>
-
-          <div className="pt-2">
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={isSubmitting || !firebaseReady}
-              className="w-full"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-            </Button>
-          </div>
-        </form>
-      )}
-    </GlassCard>
+          </form>
+        )}
+      </div>
+    </div>
   );
 }

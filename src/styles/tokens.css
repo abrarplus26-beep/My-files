@@ -1,69 +1,69 @@
 /* ==========================================================================
-   ABRAR — AIRFOLIO DESIGN TOKENS
-   Clean Swiss/Agency Gallery Palette inspired by airfoliodesign.framer.website:
-   - Light Mode: Pure White (#FFFFFF), Warm Stone (#ECECEA), Ink (#111111),
-     Muted Gray (#6B6B6B), Studio Cobalt Accent (#0071E3)
-   - Dark Mode: Obsidian (#0C0C0E), Card Slate (#151518), Warm Off-White (#F5F5F3),
-     Muted Zinc (#A1A1AA), Studio Cobalt Accent (#2997FF / #0071E3)
-   Preserves full compatibility with BookingCalendarCard & AdminPanel variables.
+   ABRAR — MONOCHROME APPLE DESIGN TOKENS
+   Pure minimal monochrome palette:
+   - Light Mode: Pure White (#FFFFFF), Apple Light Gray (#F5F5F7), Ink (#1D1D1F),
+     Muted Gray (#6E6E73), Solid Black Accent (#000000)
+   - Dark Mode: Pure Obsidian (#000000), Apple Card Dark (#161617), Off-White (#F5F5F7),
+     Muted Slate (#A1A1A6), Solid White Accent (#FFFFFF)
+   Zero blue tones anywhere; preserves compatibility with AdminPanel tokens.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Airfolio Light Canvas & Surfaces */
+  /* Apple Monochrome Light Canvas & Surfaces */
   --bg-base: #ffffff;
-  --surface-alt: #ececea;
-  --surface-muted: #e2e2df;
-  --accent-cobalt: #0071e3;
-  --accent-cobalt-hover: #005bb8;
+  --surface-alt: #f5f5f7;
+  --surface-muted: #e8e8ed;
+  --accent-mono: #000000;
+  --accent-mono-hover: #1d1d1f;
 
-  /* Mapped Semantic Tokens (Booking Calendar & Admin Panel) */
-  --primary-violet: #0071e3;
-  --primary-violet-hover: #005bb8;
-  --accent-lime: #111111;
-  --accent-lime-hover: #0071e3;
-  --focus-ring: #0071e3;
+  /* Mapped Semantic Tokens (Admin Panel & Shared Controls) */
+  --primary-violet: #1d1d1f;
+  --primary-violet-hover: #000000;
+  --accent-lime: #000000;
+  --accent-lime-hover: #1d1d1f;
+  --focus-ring: #1d1d1f;
 
   --white: #ffffff;
-  --sky: #e2e2df;
-  --navy: #111111;
-  --navy-hover: #2c2c2e;
-  --light-blue: #ececea;
-  --pale-blue: #f5f5f4;
-  --text-primary: #111111;
-  --text-secondary: #6b6b6b;
-  --border: rgba(17, 17, 17, 0.12);
+  --sky: #e5e5ea;
+  --navy: #1d1d1f;
+  --navy-hover: #000000;
+  --light-blue: #f5f5f7;
+  --pale-blue: #f5f5f7;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --border: rgba(0, 0, 0, 0.1);
   --danger-muted: #dc2626;
   --on-accent: #ffffff;
 
-  /* Soft Geometric Agency Typography */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Nunito Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Crisp Geometric Agency Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Generous Gallery Spacing */
+  /* Generous Vertical Cadence */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 40px;
-  --space-5: 72px;
-  --space-6: 108px;
+  --space-5: 64px;
+  --space-6: 96px;
 
-  /* Refined Airfolio Radii (11-12px cards, 999px action buttons) */
-  --radius-input: 8px;
+  /* Apple Smooth Hardware Radii */
+  --radius-input: 12px;
   --radius-button: 9999px;
-  --radius-glass-sm: 10px;
-  --radius-glass-md: 12px;
-  --radius-glass-lg: 14px;
+  --radius-glass-sm: 14px;
+  --radius-glass-md: 18px;
+  --radius-glass-lg: 22px;
 
-  /* Subtle Agency Elevation */
-  --glass-bg: rgba(239, 239, 240, 0.82);
+  /* Subtle Monochrome Elevation */
+  --glass-bg: rgba(255, 255, 255, 0.82);
   --glass-bg-strong: #ffffff;
-  --glass-border-inner: rgba(17, 17, 17, 0.08);
-  --glass-shadow: 0 1px 3px rgba(17, 17, 17, 0.04);
-  --glass-shadow-hover: 0 16px 36px rgba(17, 17, 17, 0.08);
-  --glass-blur: 14px;
+  --glass-border-inner: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --glass-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.08);
+  --glass-blur: 18px;
 
   /* Motion */
   --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
@@ -74,34 +74,34 @@
 .dark {
   color-scheme: dark;
 
-  /* Airfolio Dark Studio Counterpart */
-  --bg-base: #0c0c0e;
-  --surface-alt: #151518;
-  --surface-muted: #1e1e22;
-  --accent-cobalt: #2997ff;
-  --accent-cobalt-hover: #0071e3;
+  /* Apple Monochrome Dark Studio Counterpart */
+  --bg-base: #000000;
+  --surface-alt: #161617;
+  --surface-muted: #242426;
+  --accent-mono: #ffffff;
+  --accent-mono-hover: #e5e5ea;
 
-  --primary-violet: #2997ff;
-  --primary-violet-hover: #0071e3;
-  --accent-lime: #f5f5f3;
-  --accent-lime-hover: #2997ff;
-  --focus-ring: #2997ff;
+  --primary-violet: #f5f5f7;
+  --primary-violet-hover: #ffffff;
+  --accent-lime: #ffffff;
+  --accent-lime-hover: #e5e5ea;
+  --focus-ring: #ffffff;
 
-  --white: #141417;
-  --sky: #27272c;
-  --navy: #f5f5f3;
-  --navy-hover: #e4e4e7;
-  --light-blue: #1e1e22;
-  --pale-blue: #18181b;
-  --text-primary: #f5f5f3;
-  --text-secondary: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.12);
+  --white: #161617;
+  --sky: #2c2c2e;
+  --navy: #f5f5f7;
+  --navy-hover: #ffffff;
+  --light-blue: #242426;
+  --pale-blue: #1c1c1e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --border: rgba(255, 255, 255, 0.14);
   --danger-muted: #f87171;
-  --on-accent: #0c0c0e;
+  --on-accent: #000000;
 
-  --glass-bg: rgba(18, 18, 22, 0.84);
-  --glass-bg-strong: #141417;
-  --glass-border-inner: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --glass-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.55);
+  --glass-bg: rgba(12, 12, 14, 0.82);
+  --glass-bg-strong: #161617;
+  --glass-border-inner: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --glass-shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.65);
 }

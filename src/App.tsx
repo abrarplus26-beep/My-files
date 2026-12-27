@@ -9,13 +9,11 @@ import { HeroSection } from './components/sections/HeroSection';
 import { HowItWorksSection } from './components/sections/HowItWorksSection';
 import { ProblemSection } from './components/sections/ProblemSection';
 import { ServicesSection } from './components/sections/ServicesSection';
-import { TalkToMeSection } from './components/sections/TalkToMeSection';
 import { WorkSection } from './components/sections/WorkSection';
 import { BackgroundBlobs } from './components/ui/BackgroundBlobs';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { Preloader } from './components/ui/Preloader';
 import { ThemeChoiceModal } from './components/ui/ThemeChoiceModal';
-import { testFirestoreConnection } from './config/firebase';
 
 const AdminPanel = lazy(() =>
   import('./components/admin/AdminPanel').then((mod) => ({
@@ -29,7 +27,6 @@ const SECTION_IDS = [
   'services',
   'how-it-works',
   'portfolio',
-  'talk-to-me',
   'faq',
   'contact',
 ] as const;
@@ -72,7 +69,6 @@ export default function App() {
   const [showThemeModal, setShowThemeModal] = useState<boolean>(
     () => getSavedTheme() === null,
   );
-  const [connectionOffline, setConnectionOffline] = useState<boolean>(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -96,14 +92,6 @@ export default function App() {
   const toggleTheme = () => {
     persistThemeChoice(theme === 'dark' ? 'light' : 'dark');
   };
-
-  useEffect(() => {
-    void testFirestoreConnection().then((res) => {
-      if (res.offline) {
-        setConnectionOffline(true);
-      }
-    });
-  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -189,7 +177,7 @@ export default function App() {
           <BackgroundBlobs />
           <Suspense
             fallback={
-              <div className="flex min-h-screen items-center justify-center p-6 text-[14px] text-[#52525B] dark:text-[#B4B4BD]">
+              <div className="flex min-h-screen items-center justify-center p-6 text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]">
                 Loading Admin Control Panel...
               </div>
             }
@@ -208,7 +196,7 @@ export default function App() {
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0071E3] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#FFFFFF]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#000000] dark:focus:bg-[#FFFFFF] focus:px-5 focus:py-2.5 focus:font-bold focus:text-[#FFFFFF] dark:focus:text-[#000000]"
         >
           Skip to content
         </a>
@@ -222,17 +210,6 @@ export default function App() {
           onOpenBook={openBook}
         />
 
-        {connectionOffline && (
-          <div
-            role="alert"
-            className="mx-auto mt-3 w-full max-w-[1200px] px-4 sm:px-6 lg:px-8"
-          >
-            <div className="rounded-[12px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#191A1F] px-4 py-2.5 text-[13px] text-[#121313] dark:text-[#F4F4F5]">
-              Unable to reach Firestore right now. Check your network connection or Firebase configuration.
-            </div>
-          </div>
-        )}
-
         {route === 'book' ? (
           <BookMeetingPage
             onBackToPortfolio={() => openPublic()}
@@ -245,7 +222,6 @@ export default function App() {
             <ServicesSection />
             <HowItWorksSection />
             <WorkSection onOpenBook={openBook} />
-            <TalkToMeSection onOpenBook={openBook} />
             <FaqSection />
             <ContactSection onOpenBook={openBook} />
             <FinalCtaSection onOpenBook={openBook} />

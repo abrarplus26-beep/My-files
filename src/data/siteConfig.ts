@@ -7,6 +7,8 @@ export interface NavItem {
 export const SITE_CONFIG = {
   brandName: 'ABRAR',
   fullName: 'Abrar',
+  logoSrc: '/assets/aistudio/abrar1_in_Bold_White_Type_8f1f9511.png',
+  faviconSrc: '/assets/aistudio/Minimal_Abrar1_Logo_and_Favicon_29e7c7fa.png',
   portraitSrc: '/assets/aistudio/Cool_Purple-Blue_Studio_Portrait_af9a85fe.png',
   portraitAlt: 'Portrait of Abrar, web designer',
   contactEmail: 'info@abrar1.site',

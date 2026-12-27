@@ -38,7 +38,7 @@ export function ProjectModal({ project, onClose, onOpenBook }: ProjectModalProps
       onOpenBook();
       return;
     }
-    const target = document.getElementById('contact');
+    const target = document.getElementById('book-calendar') ?? document.getElementById('contact');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -54,17 +54,17 @@ export function ProjectModal({ project, onClose, onOpenBook }: ProjectModalProps
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[14px] border border-[#111111]/12 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#141417] p-6 sm:p-8 shadow-2xl animate-reveal-up"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[22px] border border-black/12 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#161617] p-6 sm:p-9 shadow-2xl animate-reveal-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#111111]/10 dark:border-white/10 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-black/10 dark:border-white/12 pb-5">
           <div>
-            <p className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.05em] text-[#0071E3] dark:text-[#2997FF]">
+            <p className="font-[family-name:var(--font-mono)] text-[12px] font-semibold uppercase tracking-[0.05em] text-[#6E6E73] dark:text-[#A1A1A6]">
               {project.tags.join(' · ')}
             </p>
             <h3
               id="project-modal-title"
-              className="mt-1.5 font-[family-name:var(--font-display)] text-[24px] sm:text-[28px] font-bold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F3]"
+              className="mt-1.5 font-[family-name:var(--font-display)] text-[26px] sm:text-[30px] font-extrabold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]"
             >
               {project.title}
             </h3>
@@ -75,25 +75,25 @@ export function ProjectModal({ project, onClose, onOpenBook }: ProjectModalProps
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#111111]/15 dark:border-white/15 bg-transparent text-[#111111] dark:text-[#F5F5F3] hover:border-[#0071E3] hover:text-[#0071E3] dark:hover:border-[#2997FF] dark:hover:text-[#2997FF] cursor-pointer transition-colors"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 dark:border-white/20 bg-transparent text-[#1D1D1F] dark:text-[#F5F5F7] hover:border-[#000000] dark:hover:border-[#FFFFFF] cursor-pointer transition-colors"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Preview Visual */}
-        <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[#111111]/10 dark:border-white/10 bg-[#ECECEA] dark:bg-[#0C0C0E]">
+        <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-black/10 dark:border-white/12 bg-[#F5F5F7] dark:bg-[#000000]">
           {project.imageSrc && !imgFailed ? (
             <img
               src={project.imageSrc}
               alt={project.imageAlt}
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-center"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center p-6 text-center">
-              <span className="font-[family-name:var(--font-display)] text-[18px] font-bold text-[#111111] dark:text-[#F5F5F3]">
+              <span className="font-[family-name:var(--font-display)] text-[20px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {project.title}
               </span>
             </div>
@@ -101,25 +101,25 @@ export function ProjectModal({ project, onClose, onOpenBook }: ProjectModalProps
         </div>
 
         {/* Extended Description */}
-        <p className="mt-6 text-[15px] leading-[1.7] text-[#111111] dark:text-[#F5F5F3]/90">
+        <p className="mt-6 text-[16px] sm:text-[18px] leading-[1.68] text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
           {project.extendedDetails}
         </p>
 
         {/* Key Highlights */}
-        <ul className="mt-6 space-y-2.5 border-t border-[#111111]/10 dark:border-white/10 pt-5">
+        <ul className="mt-6 space-y-3 border-t border-black/10 dark:border-white/12 pt-5">
           {project.highlights.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2.5 text-[14px] text-[#6B6B6B] dark:text-[#A1A1AA]"
+              className="flex items-start gap-3 text-[15px] sm:text-[16px] text-[#6E6E73] dark:text-[#A1A1A6]"
             >
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3] dark:text-[#2997FF]" aria-hidden="true" />
+              <Check className="mt-1 h-4 w-4 shrink-0 text-[#1D1D1F] dark:text-[#F5F5F7]" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
         {/* Actions */}
-        <div className="mt-7 flex flex-wrap items-center gap-3 pt-5 border-t border-[#111111]/10 dark:border-white/10">
+        <div className="mt-7 flex flex-wrap items-center gap-3 pt-5 border-t border-black/10 dark:border-white/12">
           <Button
             variant="primary"
             href={project.link}

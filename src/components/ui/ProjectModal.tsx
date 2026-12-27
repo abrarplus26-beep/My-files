@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import type { ProjectItem } from '../../data/portfolioData';
+import { SITE_CONFIG } from '../../data/siteConfig';
 import { useFocusTrap } from '../../utils/useFocusTrap';
 import { Button } from './Button';
 
@@ -130,7 +131,13 @@ export function ProjectModal({ project, onClose, onOpenBook }: ProjectModalProps
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Button>
 
-          <Button variant="outline" onClick={handleBookSimilar}>
+          <Button
+            variant="outline"
+            href={SITE_CONFIG.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+          >
             Book a Meeting
           </Button>
         </div>

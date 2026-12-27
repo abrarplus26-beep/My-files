@@ -13,6 +13,7 @@ export const SITE_CONFIG = {
   portraitAlt: 'Portrait of Abrar, web designer',
   contactEmail: 'info@abrar1.site',
   adminEmail: 'abrarplus26@gmail.com',
+  bookingUrl: 'https://cal.com/md-abrar-sahariar-rakib-axxydu/meeting',
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [

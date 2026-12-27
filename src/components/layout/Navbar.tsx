@@ -134,12 +134,10 @@ export function Navbar({
             <Button
               variant={isBookPage ? 'outline' : 'primary'}
               withArrow={!isBookPage}
-              href="/#contact"
+              href={SITE_CONFIG.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="!px-5 !py-2 !min-h-[42px] !text-[15px] !font-bold"
-              onClick={(e) => {
-                e.preventDefault();
-                handleBookClick();
-              }}
             >
               Book a Meeting
             </Button>
@@ -200,12 +198,11 @@ export function Navbar({
               <Button
                 variant="primary"
                 withArrow
-                href="/#contact"
+                href={SITE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleBookClick();
-                }}
+                onClick={() => setMobileMenuOpen(false)}
               >
                 Book a Meeting
               </Button>

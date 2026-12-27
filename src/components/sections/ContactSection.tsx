@@ -129,12 +129,10 @@ export function ContactSection({ onOpenBook }: ContactSectionProps) {
                 <Button
                   variant="primary"
                   withArrow
-                  href="/book"
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full !bg-[#FFFFFF] !text-[#000000] !border-[#FFFFFF] dark:!bg-[#000000] dark:!text-[#FFFFFF] dark:!border-[#000000] hover:opacity-85"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenBook();
-                  }}
                 >
                   Book Meeting
                 </Button>

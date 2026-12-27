@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import heroTechOfficeImg from '../../assets/images/hero_tech_office_1797705453349.jpg';
 import { HERO_DATA } from '../../data/landingData';
+import { SITE_CONFIG } from '../../data/siteConfig';
 import { Button } from '../ui/Button';
 
 interface HeroSectionProps {
@@ -60,12 +61,10 @@ export function HeroSection({ onOpenBook }: HeroSectionProps) {
                 <Button
                   variant="primary"
                   withArrow
-                  href="#contact"
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenBook();
-                  }}
                 >
                   {HERO_DATA.primaryCta}
                 </Button>

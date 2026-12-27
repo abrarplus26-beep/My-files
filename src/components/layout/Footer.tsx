@@ -97,13 +97,9 @@ export function Footer({
                 </a>
               ))}
               <a
-                href="#contact"
-                onClick={(e) => {
-                  if (onOpenBook) {
-                    e.preventDefault();
-                    onOpenBook();
-                  }
-                }}
+                href={SITE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-[family-name:var(--font-display)] text-[16px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7] hover:underline underline-offset-4 transition-opacity self-start"
               >
                 Book a Meeting

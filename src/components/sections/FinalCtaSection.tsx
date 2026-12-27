@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { FINAL_CTA_DATA } from '../../data/landingData';
+import { SITE_CONFIG } from '../../data/siteConfig';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 
@@ -35,12 +36,10 @@ export function FinalCtaSection({ onOpenBook }: FinalCtaSectionProps) {
                 <Button
                   variant="primary"
                   withArrow
-                  href="#contact"
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenBook();
-                  }}
                 >
                   {FINAL_CTA_DATA.ctaLabel}
                 </Button>
